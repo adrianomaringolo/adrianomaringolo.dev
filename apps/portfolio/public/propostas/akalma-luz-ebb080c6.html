@@ -82,6 +82,20 @@ p{color:var(--mutedfg)}
 .destaque{border-left:3px solid var(--primary-bright);padding:4px 0 4px 14px;margin-top:16px}
 .destaque p{color:var(--fg);font-size:13.5px}
 
+.pacote{background:#0f2a43;color:#fff;border-radius:8px;padding:18px 20px;margin-top:6px;break-inside:avoid}
+.pacote p{color:#cbd5e1}
+.pacote-linha{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:6px 0 10px}
+.pacote-val{font-family:var(--display);font-weight:900;font-size:44px;letter-spacing:-.04em;line-height:1}
+.pacote-de{font-size:17px;color:#94a3b8;text-decoration:line-through}
+.pacote-off{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:#0891b2;color:#fff;padding:4px 8px;border-radius:4px}
+.pacote-bonus{background:rgba(255,255,255,.1);border-left:3px solid #38bdf8;padding:9px 12px;font-size:14px;color:#fff;margin-bottom:10px}
+.pacote-cond{font-size:12px;line-height:1.5}
+.pacote-cond strong{color:#fff}
+.fase-l .val{font-size:20px}
+.fase-l .nome{font-size:14px}
+.fase-l{padding:5px 0}
+.fase-l .sub{display:block;font-size:12px;margin-top:0}
+
 /* proximos passos */
 .passos{list-style:none;margin-top:6px}
 .passos li{display:grid;grid-template-columns:34px 1fr;padding:14px 0;border-top:1px solid var(--border)}
@@ -97,6 +111,7 @@ p{color:var(--mutedfg)}
 .assin div{border-top:1px solid var(--fg);padding-top:6px;font-size:12px;color:var(--mutedfg)}
 
 @media (max-width:640px){
+  .pacote-val{font-size:36px}
   body{font-size:15px}
   .page{padding:28px 20px 20px;min-height:0;margin-bottom:12px}
   .capa{min-height:92vh;gap:40px}
@@ -262,33 +277,38 @@ p{color:var(--mutedfg)}
     <div class="corpo">
       <p class="label">05 · Investimento</p>
       <h2>Valores e condições</h2>
+      <div class="pacote">
+        <p class="label" style="color:#7dd3fc">Pacote completo · as 4 fases juntas</p>
+        <div class="pacote-linha"><span class="pacote-val">R$ 6.597,00</span><span class="pacote-de">R$ 7.330,00</span><span class="pacote-off">10% de desconto · economia de R$ 733,00</span></div>
+        <div class="pacote-bonus"><strong>+ Bônus:</strong> 2 meses do pacote de posts por nossa conta, com a implantação inclusa. <strong>Valor do bônus: R$ 935,00.</strong></div>
+        <p class="pacote-cond"><strong>Condição de pagamento sugerida:</strong> parcelado em até 10 vezes de R$ 659,70, a partir da assinatura do contrato, com o projeto executado nesse período. Fechar o pacote não significa pagar ou executar a qualquer momento; fora do período combinado, valem os valores de tabela.</p>
+      </div>
+      <p class="label" style="margin:18px 0 2px">Valores por fase (fases contratadas separadamente)</p>
       
-      <div class="inv-linha">
-        <div class="nome">Fase 1 · Site de serviços e viagens<span class="sub">Manutenção mensal depois de concluída: R$ 40,00</span></div>
+      <div class="inv-linha fase-l">
+        <div class="nome">Fase 1 · Site de serviços e viagens<span class="sub">Manutenção depois de concluída: R$ 40,00/mês</span></div>
         <div class="val">R$ 945,00</div>
       </div>
-      <div class="inv-linha">
-        <div class="nome">Fase 2 · Catálogo de produtos e painel<span class="sub">Manutenção mensal depois de concluída: R$ 80,00</span></div>
+      <div class="inv-linha fase-l">
+        <div class="nome">Fase 2 · Catálogo de produtos e painel<span class="sub">Manutenção depois de concluída: R$ 80,00/mês</span></div>
         <div class="val">R$ 1.305,00</div>
       </div>
-      <div class="inv-linha">
-        <div class="nome">Fase 3 · Pedidos, estoque e integrações<span class="sub">Manutenção mensal depois de concluída: R$ 190,00</span></div>
+      <div class="inv-linha fase-l">
+        <div class="nome">Fase 3 · Pedidos, estoque e integrações<span class="sub">Manutenção depois de concluída: R$ 190,00/mês</span></div>
         <div class="val">R$ 2.855,00</div>
       </div>
-      <div class="inv-linha">
-        <div class="nome">Fase 4 · Área do aluno<span class="sub">Manutenção mensal depois de concluída: R$ 250,00</span></div>
+      <div class="inv-linha fase-l">
+        <div class="nome">Fase 4 · Área do aluno<span class="sub">Manutenção depois de concluída: R$ 250,00/mês</span></div>
         <div class="val">R$ 2.225,00</div>
       </div>
-      <div class="inv-linha total"><div class="nome">Total das 4 fases<span class="sub">Valores de tabela, fases contratadas separadamente</span></div><div class="val">R$ 7.330,00</div></div>
-      <div class="destaque"><p><strong>Pacote fechado: R$ 6.597,00</strong>, com 10% de desconto (economia de R$ 733,00) e o bônus de posts. Vale ao confirmar as quatro fases juntas. <strong>Fechar o pacote não significa pagar ou executar a qualquer momento:</strong> o valor é parcelado em até 10 vezes de R$ 659,70, a partir da assinatura do contrato, e as quatro fases são realizadas nesse período. Fora dele, as fases restantes seguem o valor de tabela vigente.</p></div>
 
-      <div class="sempre" style="margin-top:20px">
+      <div class="sempre" style="margin-top:14px">
         <p class="label" style="margin-bottom:6px">Como funciona a manutenção mensal</p>
-        <p style="font-size:13px;color:var(--fg)">Ela inclui a hospedagem, o monitoramento, as correções e o suporte. Se for preciso contratar outros serviços, como um banco de dados pago, o custo é acrescentado por adendo ao contrato. <strong>O valor não se soma: ele sobe conforme o sistema cresce.</strong> Vai de R$ 40,00 → R$ 80,00 → R$ 190,00 → R$ 250,00 conforme cada fase é concluída. Novas funcionalidades são orçadas à parte.</p>
+        <p style="font-size:13px;color:var(--fg)">Inclui hospedagem, monitoramento, correções e suporte. Serviços adicionais, como um banco de dados pago, entram por adendo ao contrato. <strong>O valor não se soma, ele sobe</strong> conforme cada fase é concluída: R$ 40,00 → R$ 80,00 → R$ 190,00 → R$ 250,00. Novas funcionalidades são orçadas à parte.</p>
       </div>
 
       <p class="label" style="margin-top:20px">Opcional · Pacote mensal de posts (Essencial)</p>
-      <div class="inv-linha" style="margin-top:6px"><div class="nome">Implantação<span class="sub">Pagamento <strong>único</strong>, uma só vez. Marca já definida: organizo o conteúdo e crio os templates.</span></div><div class="val">R$ 305,00<small> uma vez</small></div></div>
+      <div class="inv-linha" style="margin-top:6px"><div class="nome">Implantação<span class="sub">Pagamento <strong>único</strong>, uma só vez. Marca já definida: conteúdo e templates.</span></div><div class="val">R$ 305,00<small> uma vez</small></div></div>
       <div class="inv-linha" style="border-top:1px dashed var(--border)"><div class="nome">Mensalidade<span class="sub">8 posts e 1 reel por mês. Valor garantido por 10 meses.</span></div><div class="val">R$ 315,00<small> /mês</small></div></div>
 
     </div>
