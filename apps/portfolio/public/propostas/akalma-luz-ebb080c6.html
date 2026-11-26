@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Proposta 2026-001 · Akalma Luz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Geist:wght@700;800;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff; --fg:#0f172a; --muted:#f1f5f9; --mutedfg:#4b5563; --primary:#0e7490; --primary-bright:#0891b2;
+  --border:#e5e7eb; --navy:#1e3969;
+  --sans:'Manrope',system-ui,sans-serif; --display:'Geist','Manrope',sans-serif; --mono:'Geist Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--sans);color:var(--fg);background:#eef1f5;line-height:1.55;font-size:15px}
+.page{background:var(--bg);width:min(100%,210mm);margin:0 auto 24px;padding:20mm 18mm 16mm;min-height:297mm;display:flex;flex-direction:column;position:relative}
+.page>.corpo{flex:1}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--primary);font-weight:500}
+h1,h2{font-family:var(--display);letter-spacing:-.035em;line-height:1.02}
+h2{font-size:30px;font-weight:800;margin:10px 0 22px}
+h3{font-size:15px;font-weight:700}
+p{color:var(--mutedfg)}
+.sep{border-top:1px solid var(--border)}
+.num{font-family:var(--mono);font-size:12px;color:#94a3b8;font-variant-numeric:tabular-nums}
+.rodape{display:flex;justify-content:space-between;gap:12px;font-size:11px;color:#94a3b8;border-top:1px solid var(--border);padding-top:10px;margin-top:28px;font-family:var(--mono)}
+.rodape .pg{min-width:16px;text-align:right}
+
+/* capa */
+.capa{justify-content:space-between}
+.capa img.logo{height:34px;width:auto;display:block}
+.capa .topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.capa .meta{font-family:var(--mono);font-size:11px;color:var(--mutedfg);text-align:right;line-height:1.7}
+.capa h1{font-size:clamp(48px,11vw,84px);font-weight:900;letter-spacing:-.045em;line-height:.92;margin:14px 0 24px}
+.capa .sub{font-size:19px;color:var(--fg);max-width:30ch;font-weight:500;line-height:1.35}
+.capa .linha{height:2px;width:72px;background:var(--primary-bright);margin:30px 0 22px}
+.capa .para{font-size:14px;max-width:46ch}
+.capa .base{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--border);padding-top:16px}
+.capa .base dt{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#94a3b8;margin-bottom:3px}
+.capa .base dd{font-size:14px;font-weight:600}
+
+/* entendimento */
+.objetivos{list-style:none;margin-top:18px}
+.objetivos li{display:grid;grid-template-columns:34px 1fr;padding:8px 0;border-top:1px solid var(--border);color:var(--fg);font-weight:500}
+.objetivos li:last-child{border-bottom:1px solid var(--border)}
+.lead{font-size:16.5px;color:var(--fg);max-width:60ch}
+
+/* modulos */
+.mod{margin-top:26px;break-inside:avoid}
+.mod header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:4px}
+.mod header h3{font-size:19px;font-family:var(--display);letter-spacing:-.02em}
+.mod .res{font-size:14px;margin-bottom:10px}
+.lista{list-style:none;columns:2;column-gap:28px}
+.lista li{break-inside:avoid;padding:5px 0 5px 18px;position:relative;font-size:13.5px;color:var(--fg)}
+.lista li::before{content:'';position:absolute;left:0;top:13px;width:8px;height:1.5px;background:var(--primary-bright)}
+.sempre{margin-top:20px;background:var(--muted);padding:12px 16px;border-radius:6px;break-inside:avoid}
+.sempre .lista li{font-size:12.5px;padding:3px 0 3px 18px}.sempre .lista li::before{top:11px}
+
+/* etapas */
+.etapa{display:grid;grid-template-columns:34px 1fr auto;gap:0 6px;padding:11px 0;border-top:1px solid var(--border);align-items:baseline}
+.etapa:last-child{border-bottom:1px solid var(--border)}
+.etapa h4{font-size:14.5px;font-weight:700;color:var(--fg)}
+.etapa p{font-size:13px;grid-column:2}
+.etapa .prazo{font-family:var(--mono);font-size:12px;color:var(--primary);white-space:nowrap}
+.mod-t{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--fg);margin:24px 0 6px;font-weight:500}
+.nota{font-size:12.5px;margin-top:16px;color:var(--mutedfg)}
+
+/* investimento */
+.inv-linha{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:baseline;padding:6px 0;border-top:1px solid var(--border)}
+.inv-linha .nome{font-weight:700;color:var(--fg)}
+.inv-linha .sub{font-size:12.5px;color:var(--mutedfg);font-weight:400;display:block;margin-top:2px}
+.inv-linha .val{font-family:var(--display);font-weight:800;font-size:26px;letter-spacing:-.03em;text-align:right;white-space:nowrap}
+.inv-linha .val small{font-family:var(--sans);font-size:12px;font-weight:500;color:var(--mutedfg);letter-spacing:0}
+.total{border-top:2px solid var(--fg);border-bottom:none}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:20px}
+.cols2 h3{margin-bottom:8px}
+.cols2 .lista{columns:1}
+.cond p{font-size:13px;margin-bottom:6px}
+.destaque{border-left:3px solid var(--primary-bright);padding:4px 0 4px 14px;margin-top:16px}
+.destaque p{color:var(--fg);font-size:13.5px}
+
+/* proximos passos */
+.passos{list-style:none;margin-top:6px}
+.passos li{display:grid;grid-template-columns:34px 1fr;padding:14px 0;border-top:1px solid var(--border)}
+.passos li:last-child{border-bottom:1px solid var(--border)}
+.passos strong{display:block;color:var(--fg);font-size:15px}
+.passos span{font-size:13.5px;color:var(--mutedfg)}
+.cta{display:inline-flex;align-items:center;gap:8px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 20px;border-radius:6px;margin-top:22px}
+.sobre{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:30px}
+.sobre p{font-size:13.5px}
+.contato{font-size:13.5px;line-height:1.9;color:var(--fg)}
+.contato a{color:var(--primary);text-decoration:none;font-weight:600}
+.assin{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.assin div{border-top:1px solid var(--fg);padding-top:6px;font-size:12px;color:var(--mutedfg)}
+
+@media (max-width:640px){
+  body{font-size:15px}
+  .page{padding:28px 20px 20px;min-height:0;margin-bottom:12px}
+  .capa{min-height:92vh;gap:40px}
+  .capa .base,.cols2,.sobre,.assin{grid-template-columns:1fr}
+  .lista{columns:1}
+  h2{font-size:26px}
+  .inv-linha .val{font-size:22px}
+  .etapa{grid-template-columns:30px 1fr}
+  .etapa .prazo{grid-column:2;grid-row:3}
+  .assin{display:none}
+}
+@media print{
+  body{background:#fff}
+  .page{margin:0;width:210mm;height:297mm;min-height:0;overflow:hidden;break-after:page;page-break-after:always}
+  .page:last-child{break-after:auto;page-break-after:auto}
+  .no-print{display:none!important}
+}
+@page{size:A4;margin:0}
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<section class="page capa">
+  <div class="topo">
+    <img class="logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDgyIDU0MCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJhZHJpYW5vbWFyaW5nb2xvLmRldiI+PGcgZmlsbD0iIzFFMzk2OSIgc3Ryb2tlPSIjMUUzOTY5IiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBzdHJva2UtbWl0ZXJsaW1pdD0iNCI+PHBhdGggZD0iTTEyNC41IDIyNyBMMjA1LjcgMjEuNSBMMzMzLjMgMjEuNSBMNDE0LjUgMjI3IE0yMjkgMTA2IEwxNjUgMjcxLjUgTDEwOCAyNzEuNSBMMTQgNTExIE0zMTAgMTA2IEwzNzQgMjcxLjUgTDQzMSAyNzEuNSBMNTI1IDUxMSBNMTgzLjUgMzc4IEwxMzEuNiA1MTAuNSBMNzEuNCA1MTAuNSBMMTQyIDMzNCBMMjAxLjIgMzM0IEwyNjkuNSAxNTkuMyBMMzM3LjggMzM0IEwzOTcgMzM0IEw0NjcuNiA1MTAuNSBMNDA3LjQgNTEwLjUgTDM1NS41IDM3OCIgZmlsbD0ibm9uZSIvPjxnIHN0cm9rZT0ibm9uZSI+PGNpcmNsZSBjeD0iMTI0LjUiIGN5PSIyMjciIHI9IjE0Ii8+PGNpcmNsZSBjeD0iNDE0LjUiIGN5PSIyMjciIHI9IjE0Ii8+PGNpcmNsZSBjeD0iMjI5IiBjeT0iMTA2IiByPSIxNCIvPjxjaXJjbGUgY3g9IjMxMCIgY3k9IjEwNiIgcj0iMTQiLz48Y2lyY2xlIGN4PSIxNCIgY3k9IjUxMSIgcj0iMTQiLz48Y2lyY2xlIGN4PSI1MjUiIGN5PSI1MTEiIHI9IjE0Ii8+PGNpcmNsZSBjeD0iMTgzLjUiIGN5PSIzNzgiIHI9IjE0Ii8+PGNpcmNsZSBjeD0iMzU1LjUiIGN5PSIzNzgiIHI9IjE0Ii8+PC9nPjwvZz48cGF0aCBmaWxsPSIjMUUzOTY5IiBkPSJNNzAwLjYgMzM1LjZRNjg3LjMgMzM1LjYgNjc4IDMzMC40UTY2OC43IDMyNS4zIDY2NCAzMTYuN1E2NTkuMiAzMDguMiA2NTkuMiAyOTcuOFE2NTkuMiAyODkuMiA2NjEuOCAyODIuMVE2NjQuNSAyNzQuOSA2NzAuNCAyNjkuNVE2NzYuMyAyNjQgNjg2LjMgMjYwLjNRNjkzLjIgMjU3LjggNzAyLjggMjU1LjlRNzEyLjMgMjUzLjkgNzI0LjQgMjUyLjFRNzMxLjUgMjUxIDczOS41IDI0OS45UTczOC41IDI0Mi4yIDczNC40IDIzOC4xUTcyOS4xIDIzMyA3MTYuNyAyMzNRNzA5LjggMjMzIDcwMi4zIDIzNi4zUTY5NC45IDIzOS42IDY5MS45IDI0OC4yTDY2My42IDIzOS4yUTY2OC4zIDIyMy44IDY4MS4zIDIxNC4xUTY5NC4zIDIwNC41IDcxNi43IDIwNC41UTczMy4xIDIwNC41IDc0NS45IDIwOS41UTc1OC43IDIxNC42IDc2NS4yIDIyN1E3NjguOSAyMzMuOSA3NjkuNiAyNDAuOFE3NzAuMyAyNDcuNyA3NzAuMyAyNTYuMkw3NzAuMyAzMzIuMUw3NDIuOSAzMzIuMUw3NDIuOSAzMTYuOFE3MzUuNiAzMjUuNSA3MjcuMyAzMjkuOVE3MTYuNyAzMzUuNiA3MDAuNiAzMzUuNk03MDcuMyAzMTAuOVE3MTUuOSAzMTAuOSA3MjEuOCAzMDcuOVE3MjcuNyAzMDQuOCA3MzEuMiAzMDAuOVE3MzQuOCAyOTcgNzM2IDI5NC40UTczOC40IDI4OS4zIDczOC45IDI4Mi41UTczOS4xIDI3OC41IDczOS4xIDI3NS4yUTczMS40IDI3Ni42IDcyNS45IDI3Ny41UTcxNy4zIDI3OS4xIDcxMiAyODAuNFE3MDYuNyAyODEuNiA3MDIuNyAyODMuMVE2OTguMSAyODUgNjk1LjMgMjg3LjFRNjkyLjQgMjg5LjIgNjkxLjEgMjkxLjdRNjg5LjggMjk0LjMgNjg5LjggMjk3LjRRNjg5LjggMzAxLjYgNjkxLjkgMzA0LjdRNjk0IDMwNy43IDY5OCAzMDkuM1E3MDEuOSAzMTAuOSA3MDcuMyAzMTAuOU04NDguMyAzMzUuNlE4MzEuMSAzMzUuNiA4MTguMiAzMjYuOVE4MDUuNCAzMTguMyA3OTguMiAzMDMuNVE3OTEgMjg4LjYgNzkxIDI3MFE3OTEgMjUxIDc5OC4zIDIzNi4yUTgwNS42IDIyMS41IDgxOC44IDIxM1E4MzIgMjA0LjUgODQ5LjkgMjA0LjVRODY2LjMgMjA0LjUgODc3LjkgMjExLjlMODc3LjkgMTY2LjVMOTA5LjQgMTY2LjVMOTA5LjQgMzMyLjFMODgxLjggMzMyLjFMODgxLjggMzI1UTg4MC42IDMyNiA4NzkuMiAzMjYuOVE4NjYuOCAzMzUuNiA4NDguMyAzMzUuNk04NTMuMyAzMDcuN1E4NjMuOCAzMDcuNyA4NzAuMSAzMDNRODc2LjMgMjk4LjMgODc5LjEgMjg5LjhRODgxLjggMjgxLjMgODgxLjggMjcwUTg4MS44IDI1OC43IDg3OS4xIDI1MC4yUTg3Ni4zIDI0MS43IDg3MC4zIDIzN1E4NjQuMiAyMzIuMyA4NTQuNSAyMzIuM1E4NDQgMjMyLjMgODM3LjMgMjM3LjRRODMwLjUgMjQyLjUgODI3LjMgMjUxLjFRODI0LjEgMjU5LjcgODI0LjEgMjcwUTgyNC4xIDI4MC41IDgyNy4yIDI4OVE4MzAuMyAyOTcuNiA4MzYuOCAzMDIuN1E4NDMuMiAzMDcuNyA4NTMuMyAzMDcuN005NzAuOSAzMzIuMUw5MzkuMyAzMzIuMUw5MzkuMyAyMDcuOUw5NjYuOSAyMDcuOUw5NjYuOSAyMjcuOVE5NjguNCAyMjUuMiA5NzAuNCAyMjIuNlE5NzQuNCAyMTcuMyA5ODAuMyAyMTMuOVE5ODQuOCAyMTEuMSA5OTAuMSAyMDkuNlE5OTUuMyAyMDggMTAwMSAyMDcuNlExMDA2LjYgMjA3LjIgMTAxMi4zIDIwNy45TDEwMTIuMyAyMzcuMVExMDA3LjEgMjM1LjUgMTAwMC4yIDIzNlE5OTMuNCAyMzYuNSA5ODcuOSAyMzkuMlE5ODIuNCAyNDEuNyA5NzguNiAyNDUuOVE5NzQuOCAyNTAuMSA5NzIuOCAyNTUuOFE5NzAuOSAyNjEuNSA5NzAuOSAyNjguNk0xMDY1LjQgMTkwLjdMMTAzNC4xIDE5MC43TDEwMzQuMSAxNjMuMUwxMDY1LjQgMTYzLjFMMTA2NS40IDE5MC43TTEwNjUuNCAzMzIuMUwxMDM0LjEgMzMyLjFMMTAzNC4xIDIwNy45TDEwNjUuNCAyMDcuOU0xMTMyLjEgMzM1LjZRMTExOC43IDMzNS42IDExMDkuNSAzMzAuNFExMTAwLjIgMzI1LjMgMTA5NS41IDMxNi43UTEwOTAuNyAzMDguMiAxMDkwLjcgMjk3LjhRMTA5MC43IDI4OS4yIDEwOTMuMyAyODIuMVExMDk2IDI3NC45IDExMDEuOSAyNjkuNVExMTA3LjggMjY0IDExMTcuOCAyNjAuM1ExMTI0LjcgMjU3LjggMTEzNC4zIDI1NS45UTExNDMuOCAyNTMuOSAxMTU1LjkgMjUyLjFRMTE2MyAyNTEgMTE3MSAyNDkuOVExMTcwIDI0Mi4yIDExNjUuOSAyMzguMVExMTYwLjYgMjMzIDExNDguMiAyMzNRMTE0MS4zIDIzMyAxMTMzLjggMjM2LjNRMTEyNi4zIDIzOS42IDExMjMuMyAyNDguMkwxMDk1IDIzOS4yUTEwOTkuOCAyMjMuOCAxMTEyLjggMjE0LjFRMTEyNS44IDIwNC41IDExNDguMiAyMDQuNVExMTY0LjYgMjA0LjUgMTE3Ny40IDIwOS41UTExOTAuMiAyMTQuNiAxMTk2LjcgMjI3UTEyMDAuNCAyMzMuOSAxMjAxLjEgMjQwLjhRMTIwMS44IDI0Ny43IDEyMDEuOCAyNTYuMkwxMjAxLjggMzMyLjFMMTE3NC40IDMzMi4xTDExNzQuNCAzMTYuOFExMTY3IDMyNS41IDExNTguOCAzMjkuOVExMTQ4LjIgMzM1LjYgMTEzMi4xIDMzNS42TTExMzguOCAzMTAuOVExMTQ3LjQgMzEwLjkgMTE1My4zIDMwNy45UTExNTkuMiAzMDQuOCAxMTYyLjcgMzAwLjlRMTE2Ni4yIDI5NyAxMTY3LjUgMjk0LjRRMTE2OS45IDI4OS4zIDExNzAuNCAyODIuNVExMTcwLjYgMjc4LjUgMTE3MC42IDI3NS4yUTExNjIuOSAyNzYuNiAxMTU3LjQgMjc3LjVRMTE0OC44IDI3OS4xIDExNDMuNSAyODAuNFExMTM4LjIgMjgxLjYgMTEzNC4yIDI4My4xUTExMjkuNSAyODUgMTEyNi43IDI4Ny4xUTExMjMuOSAyODkuMiAxMTIyLjYgMjkxLjdRMTEyMS4zIDI5NC4zIDExMjEuMyAyOTcuNFExMTIxLjMgMzAxLjYgMTEyMy40IDMwNC43UTExMjUuNSAzMDcuNyAxMTI5LjQgMzA5LjNRMTEzMy4zIDMxMC45IDExMzguOCAzMTAuOU0xMzQ1LjggMzMyLjFMMTMxNCAzMzIuMUwxMzE0IDI3My41UTEzMTQgMjY5LjIgMTMxMy41IDI2Mi42UTEzMTMuMSAyNTYgMTMxMC43IDI0OS4zUTEzMDguMyAyNDIuNiAxMzAyLjggMjM4LjFRMTI5Ny4zIDIzMy43IDEyODcuMyAyMzMuN1ExMjgzLjMgMjMzLjcgMTI3OC43IDIzNC45UTEyNzQuMSAyMzYuMiAxMjcwLjEgMjM5LjhRMTI2Ni4xIDI0My40IDEyNjMuNSAyNTAuNVExMjYwLjkgMjU3LjUgMTI2MC45IDI2OS4xTDEyNjAuOSAzMzIuMUwxMjI5LjEgMzMyLjFMMTIyOS4xIDIwNy45TDEyNTcgMjA3LjlMMTI1NyAyMjAuN1ExMjYxLjIgMjE1LjggMTI2NyAyMTIuMlExMjc4LjkgMjA0LjIgMTI5Ny4yIDIwNC4yUTEzMTEuOCAyMDQuMiAxMzIxIDIwOS4yUTEzMzAuMiAyMTQuMSAxMzM1LjMgMjIxLjdRMTM0MC41IDIyOS4zIDEzNDIuNiAyMzcuNVExMzQ0LjggMjQ1LjcgMTM0NS4zIDI1Mi41UTEzNDUuOCAyNTkuMyAxMzQ1LjggMjYyLjRNMTQyOS4yIDMzNS42UTE0MTAuNSAzMzUuNiAxMzk2LjMgMzI3LjJRMTM4Mi4yIDMxOC44IDEzNzQuMyAzMDRRMTM2Ni41IDI4OS4yIDEzNjYuNSAyNzBRMTM2Ni41IDI1MC42IDEzNzQuNSAyMzUuOFExMzgyLjUgMjIxIDEzOTYuNyAyMTIuN1ExNDEwLjggMjA0LjUgMTQyOS4yIDIwNC41UTE0NDggMjA0LjUgMTQ2Mi4yIDIxMi44UTE0NzYuNCAyMjEuMiAxNDg0LjMgMjM2UTE0OTIuMyAyNTAuOCAxNDkyLjMgMjcwUTE0OTIuMyAyODkuMyAxNDg0LjMgMzA0LjFRMTQ3Ni4zIDMxOC45IDE0NjIuMSAzMjcuMlExNDQ3LjkgMzM1LjYgMTQyOS4yIDMzNS42TTE0MjkuMiAzMDYuM1ExNDQ0LjMgMzA2LjMgMTQ1MS43IDI5Ni4yUTE0NTkuMSAyODYgMTQ1OS4xIDI3MFExNDU5LjEgMjUzLjQgMTQ1MS42IDI0My42UTE0NDQuMSAyMzMuNyAxNDI5LjIgMjMzLjdRMTQxOSAyMzMuNyAxNDEyLjUgMjM4LjNRMTQwNS45IDI0Mi45IDE0MDIuNyAyNTFRMTM5OS42IDI1OS4yIDEzOTkuNiAyNzBRMTM5OS42IDI4Ni43IDE0MDcuMSAyOTYuNVExNDE0LjYgMzA2LjMgMTQyOS4yIDMwNi4zTTE2OTYgMzMyLjFMMTY2NC44IDMzMi4xTDE2NjQuOCAyNTguN1ExNjY0LjggMjQ2LjQgMTY1OSAyMzkuNlExNjUzLjEgMjMyLjcgMTY0Mi45IDIzMi43UTE2MzYuNCAyMzIuNyAxNjMxLjUgMjM1LjhRMTYyNi43IDIzOC44IDE2MjQgMjQ0LjNRMTYyMS4zIDI0OS44IDE2MjEuMyAyNTYuOUwxNjIxLjMgMzMyLjFMMTU5MCAzMzIuMUwxNTkwIDI1OC43UTE1OTAgMjQ2LjQgMTU4NC4yIDIzOS42UTE1NzguNCAyMzIuNyAxNTY4LjIgMjMyLjdRMTU1OC40IDIzMi43IDE1NTIuNSAyMzkuNVExNTQ2LjUgMjQ2LjIgMTU0Ni41IDI1Ni45TDE1NDYuNSAzMzIuMUwxNTE1IDMzMi4xTDE1MTUgMjA3LjlMMTU0Mi42IDIwNy45TDE1NDIuNiAyMjEuNVExNTQ4IDIxNC44IDE1NTYgMjEwLjVRMTU2Ni4yIDIwNC45IDE1NzkgMjA0LjlRMTU5My42IDIwNC45IDE2MDMgMjExLjFRMTYxMC43IDIxNi4zIDE2MTUuMSAyMjQuMlExNjIwLjkgMjE1LjUgMTYzMC41IDIxMC4zUTE2NDAuNiAyMDQuOSAxNjUzIDIwNC45UTE2NzQuMyAyMDQuOSAxNjg1LjIgMjE3LjVRMTY5NiAyMzAuMSAxNjk2IDI1MC41TTE3NTguMSAzMzUuNlExNzQ0LjggMzM1LjYgMTczNS41IDMzMC40UTE3MjYuMyAzMjUuMyAxNzIxLjUgMzE2LjdRMTcxNi43IDMwOC4yIDE3MTYuNyAyOTcuOFExNzE2LjcgMjg5LjIgMTcxOS40IDI4Mi4xUTE3MjIgMjc0LjkgMTcyOCAyNjkuNVExNzMzLjkgMjY0IDE3NDMuOSAyNjAuM1ExNzUwLjggMjU3LjggMTc2MC4zIDI1NS45UTE3NjkuOSAyNTMuOSAxNzgxLjkgMjUyLjFRMTc4OS4xIDI1MSAxNzk3IDI0OS45UTE3OTYuMSAyNDIuMiAxNzkyIDIzOC4xUTE3ODYuNyAyMzMgMTc3NC4yIDIzM1ExNzY3LjMgMjMzIDE3NTkuOSAyMzYuM1ExNzUyLjQgMjM5LjYgMTc0OS40IDI0OC4yTDE3MjEuMSAyMzkuMlExNzI1LjggMjIzLjggMTczOC44IDIxNC4xUTE3NTEuOCAyMDQuNSAxNzc0LjIgMjA0LjVRMTc5MC43IDIwNC41IDE4MDMuNSAyMDkuNVExODE2LjIgMjE0LjYgMTgyMi44IDIyN1ExODI2LjUgMjMzLjkgMTgyNy4xIDI0MC44UTE4MjcuOCAyNDcuNyAxODI3LjggMjU2LjJMMTgyNy44IDMzMi4xTDE4MDAuNSAzMzIuMUwxODAwLjUgMzE2LjhRMTc5My4xIDMyNS41IDE3ODQuOCAzMjkuOVExNzc0LjIgMzM1LjYgMTc1OC4xIDMzNS42TTE3NjQuOCAzMTAuOVExNzczLjQgMzEwLjkgMTc3OS40IDMwNy45UTE3ODUuMyAzMDQuOCAxNzg4LjggMzAwLjlRMTc5Mi4zIDI5NyAxNzkzLjYgMjk0LjRRMTc5NiAyODkuMyAxNzk2LjQgMjgyLjVRMTc5Ni43IDI3OC41IDE3OTYuNyAyNzUuMlExNzg5IDI3Ni42IDE3ODMuNCAyNzcuNVExNzc0LjggMjc5LjEgMTc2OS41IDI4MC40UTE3NjQuMiAyODEuNiAxNzYwLjIgMjgzLjFRMTc1NS42IDI4NSAxNzUyLjggMjg3LjFRMTc1MCAyODkuMiAxNzQ4LjcgMjkxLjdRMTc0Ny4zIDI5NC4zIDE3NDcuMyAyOTcuNFExNzQ3LjMgMzAxLjYgMTc0OS41IDMwNC43UTE3NTEuNiAzMDcuNyAxNzU1LjUgMzA5LjNRMTc1OS40IDMxMC45IDE3NjQuOCAzMTAuOU0xODg2LjkgMzMyLjFMMTg1NS40IDMzMi4xTDE4NTUuNCAyMDcuOUwxODgzIDIwNy45TDE4ODMgMjI3LjlRMTg4NC41IDIyNS4yIDE4ODYuNSAyMjIuNlExODkwLjUgMjE3LjMgMTg5Ni40IDIxMy45UTE5MDAuOSAyMTEuMSAxOTA2LjEgMjA5LjZRMTkxMS40IDIwOCAxOTE3LjEgMjA3LjZRMTkyMi43IDIwNy4yIDE5MjguMyAyMDcuOUwxOTI4LjMgMjM3LjFRMTkyMy4yIDIzNS41IDE5MTYuMyAyMzZRMTkwOS41IDIzNi41IDE5MDQgMjM5LjJRMTg5OC40IDI0MS43IDE4OTQuNiAyNDUuOVExODkwLjggMjUwLjEgMTg4OC45IDI1NS44UTE4ODYuOSAyNjEuNSAxODg2LjkgMjY4LjZNMTk4MS41IDE5MC43TDE5NTAuMiAxOTAuN0wxOTUwLjIgMTYzLjFMMTk4MS41IDE2My4xTDE5ODEuNSAxOTAuN00xOTgxLjUgMzMyLjFMMTk1MC4yIDMzMi4xTDE5NTAuMiAyMDcuOUwxOTgxLjUgMjA3LjlNMjEzMC4xIDMzMi4xTDIwOTguMyAzMzIuMUwyMDk4LjMgMjczLjVRMjA5OC4zIDI2OS4yIDIwOTcuOCAyNjIuNlEyMDk3LjQgMjU2IDIwOTUgMjQ5LjNRMjA5Mi42IDI0Mi42IDIwODcuMSAyMzguMVEyMDgxLjYgMjMzLjcgMjA3MS42IDIzMy43UTIwNjcuNiAyMzMuNyAyMDYzIDIzNC45UTIwNTguNCAyMzYuMiAyMDU0LjQgMjM5LjhRMjA1MC40IDI0My40IDIwNDcuOCAyNTAuNVEyMDQ1LjIgMjU3LjUgMjA0NS4yIDI2OS4xTDIwNDUuMiAzMzIuMUwyMDEzLjQgMzMyLjFMMjAxMy40IDIwNy45TDIwNDEuMyAyMDcuOUwyMDQxLjMgMjIwLjdRMjA0NS41IDIxNS44IDIwNTEuMyAyMTIuMlEyMDYzLjIgMjA0LjIgMjA4MS41IDIwNC4yUTIwOTYuMSAyMDQuMiAyMTA1LjMgMjA5LjJRMjExNC41IDIxNC4xIDIxMTkuNiAyMjEuN1EyMTI0LjggMjI5LjMgMjEyNi45IDIzNy41UTIxMjkuMSAyNDUuNyAyMTI5LjYgMjUyLjVRMjEzMC4xIDI1OS4zIDIxMzAuMSAyNjIuNE0yMjEwLjggMzkwLjhRMjIwMC4yIDM5MC44IDIxOTAuNyAzODcuNFEyMTgxLjEgMzg0IDIxNzMuNiAzNzcuOVEyMTY2IDM3MS45IDIxNjEuMyAzNjMuOEwyMTkwLjMgMzQ5LjhRMjE5My4zIDM1NS4zIDIxOTguOSAzNTguMlEyMjA0LjUgMzYxLjEgMjIxMSAzNjEuMVEyMjE4IDM2MS4xIDIyMjQuMiAzNTguN1EyMjMwLjQgMzU2LjQgMjIzNC4yIDM1MS43UTIyMzcuOSAzNDcuMSAyMjM3LjcgMzQwLjJMMjIzNy43IDMyNy43UTIyMjUuNiAzMzUuNiAyMjA4IDMzNS42UTIxOTAuOSAzMzUuNiAyMTc4IDMyNi45UTIxNjUuMSAzMTguMyAyMTU3LjkgMzAzLjVRMjE1MC43IDI4OC42IDIxNTAuNyAyNzBRMjE1MC43IDI1MSAyMTU4LjEgMjM2LjJRMjE2NS40IDIyMS41IDIxNzguNiAyMTNRMjE5MS44IDIwNC41IDIyMDkuNiAyMDQuNVEyMjI3LjMgMjA0LjUgMjIzOS40IDIxMy4xUTIyNDAuNiAyMTMuOSAyMjQxLjYgMjE0LjdMMjI0MS42IDIwNy45TDIyNjkgMjA3LjlMMjI2OSAzNDAuNlEyMjY5IDM0NS4yIDIyNjguNiAzNDkuM1EyMjY4LjIgMzUzLjQgMjI2Ny4xIDM1Ny40UTIyNjQuMSAzNjguOCAyMjU2IDM3Ni4xUTIyNDcuOSAzODMuNSAyMjM2LjIgMzg3LjFRMjIyNC41IDM5MC44IDIyMTAuOCAzOTAuOE0yMjEzLjEgMzA3LjdRMjIyMy41IDMwNy43IDIyMjkuOCAzMDNRMjIzNi4xIDI5OC4zIDIyMzguOCAyODkuOFEyMjQxLjYgMjgxLjMgMjI0MS42IDI3MFEyMjQxLjYgMjU4LjcgMjIzOC44IDI1MC4yUTIyMzYuMSAyNDEuNyAyMjMwIDIzN1EyMjI0IDIzMi4zIDIyMTQuMiAyMzIuM1EyMjAzLjggMjMyLjMgMjE5NyAyMzcuNFEyMTkwLjMgMjQyLjUgMjE4Ny4xIDI1MS4xUTIxODMuOSAyNTkuNyAyMTgzLjkgMjcwUTIxODMuOSAyODAuNSAyMTg3IDI4OVEyMTkwLjEgMjk3LjYgMjE5Ni41IDMwMi43UTIyMDMgMzA3LjcgMjIxMy4xIDMwNy43TTIzNTQuOCAzMzUuNlEyMzM2IDMzNS42IDIzMjEuOSAzMjcuMlEyMzA3LjcgMzE4LjggMjI5OS44IDMwNFEyMjkyIDI4OS4yIDIyOTIgMjcwUTIyOTIgMjUwLjYgMjMwMCAyMzUuOFEyMzA4LjEgMjIxIDIzMjIuMiAyMTIuN1EyMzM2LjQgMjA0LjUgMjM1NC44IDIwNC41UTIzNzMuNSAyMDQuNSAyMzg3LjcgMjEyLjhRMjQwMS45IDIyMS4yIDI0MDkuOCAyMzZRMjQxNy44IDI1MC44IDI0MTcuOCAyNzBRMjQxNy44IDI4OS4zIDI0MDkuOCAzMDQuMVEyNDAxLjggMzE4LjkgMjM4Ny42IDMyNy4yUTIzNzMuNCAzMzUuNiAyMzU0LjggMzM1LjZNMjM1NC44IDMwNi4zUTIzNjkuOCAzMDYuMyAyMzc3LjIgMjk2LjJRMjM4NC43IDI4NiAyMzg0LjcgMjcwUTIzODQuNyAyNTMuNCAyMzc3LjEgMjQzLjZRMjM2OS42IDIzMy43IDIzNTQuOCAyMzMuN1EyMzQ0LjUgMjMzLjcgMjMzOCAyMzguM1EyMzMxLjQgMjQyLjkgMjMyOC4zIDI1MVEyMzI1LjEgMjU5LjIgMjMyNS4xIDI3MFEyMzI1LjEgMjg2LjcgMjMzMi42IDI5Ni41UTIzNDAuMiAzMDYuMyAyMzU0LjggMzA2LjNNMjQ3NC40IDMzMi4xTDI0NDMuMSAzMzIuMUwyNDQzLjEgMTYzLjFMMjQ3NC40IDE2My4xTTI1NjIuNCAzMzUuNlEyNTQzLjcgMzM1LjYgMjUyOS42IDMyNy4yUTI1MTUuNCAzMTguOCAyNTA3LjUgMzA0UTI0OTkuNyAyODkuMiAyNDk5LjcgMjcwUTI0OTkuNyAyNTAuNiAyNTA3LjcgMjM1LjhRMjUxNS44IDIyMSAyNTI5LjkgMjEyLjdRMjU0NCAyMDQuNSAyNTYyLjQgMjA0LjVRMjU4MS4yIDIwNC41IDI1OTUuNCAyMTIuOFEyNjA5LjYgMjIxLjIgMjYxNy41IDIzNlEyNjI1LjUgMjUwLjggMjYyNS41IDI3MFEyNjI1LjUgMjg5LjMgMjYxNy41IDMwNC4xUTI2MDkuNSAzMTguOSAyNTk1LjMgMzI3LjJRMjU4MS4xIDMzNS42IDI1NjIuNCAzMzUuNk0yNTYyLjQgMzA2LjNRMjU3Ny41IDMwNi4zIDI1ODQuOSAyOTYuMlEyNTkyLjMgMjg2IDI1OTIuMyAyNzBRMjU5Mi4zIDI1My40IDI1ODQuOCAyNDMuNlEyNTc3LjMgMjMzLjcgMjU2Mi40IDIzMy43UTI1NTIuMiAyMzMuNyAyNTQ1LjcgMjM4LjNRMjUzOS4xIDI0Mi45IDI1MzUuOSAyNTFRMjUzMi44IDI1OS4yIDI1MzIuOCAyNzBRMjUzMi44IDI4Ni43IDI1NDAuMyAyOTYuNVEyNTQ3LjggMzA2LjMgMjU2Mi40IDMwNi4zTTI2NzQuNyAzMzIuMUwyNjUyLjEgMzMyLjFMMjY1Mi4xIDMwOS42TDI2NzQuNyAzMDkuNk0yNzU3IDMzNS42UTI3MzkuNyAzMzUuNiAyNzI3LjIgMzI2LjlRMjcxNC44IDMxOC4yIDI3MDguMSAzMDMuNFEyNzAxLjQgMjg4LjUgMjcwMS40IDI2OS45UTI3MDEuNCAyNTEuMyAyNzA4LjEgMjM2LjRRMjcxNC44IDIyMS42IDI3MjcuMiAyMTNRMjczOS43IDIwNC41IDI3NTYuOSAyMDQuNVEyNzc0LjUgMjA0LjUgMjc4Ni41IDIxM1EyNzkwLjQgMjE1LjcgMjc5My42IDIxOS4yTDI3OTMuNiAxNjYuNUwyODE0LjIgMTY2LjVMMjgxNC4yIDMzMi4xTDI3OTUuOSAzMzIuMUwyNzk1LjkgMzE4UTI3OTEuOCAzMjMgMjc4Ni41IDMyNi44UTI3NzQuNSAzMzUuNiAyNzU3IDMzNS42TTI3NTkuNiAzMTYuOFEyNzcyLjEgMzE2LjggMjc4MC4xIDMxMC44UTI3ODguMiAzMDQuNyAyNzkyIDI5NC4xUTI3OTUuOSAyODMuNSAyNzk1LjkgMjY5LjlRMjc5NS45IDI1Ni4xIDI3OTIgMjQ1LjZRMjc4OC4yIDIzNSAyNzgwLjMgMjI5LjFRMjc3Mi4zIDIyMy4yIDI3NjAuMSAyMjMuMlEyNzQ3LjUgMjIzLjIgMjczOS4zIDIyOS40UTI3MzEgMjM1LjYgMjcyNy4xIDI0Ni4yUTI3MjMuMSAyNTYuOCAyNzIzLjEgMjY5LjlRMjcyMy4xIDI4My4xIDI3MjcuMSAyOTMuN1EyNzMxLjIgMzA0LjQgMjczOS4zIDMxMC42UTI3NDcuNCAzMTYuOCAyNzU5LjYgMzE2LjhNMjg5Ny45IDMzNS42UTI4NzkuNiAzMzUuNiAyODY2IDMyNy40UTI4NTIuNCAzMTkuMyAyODQ0LjggMzA0LjhRMjgzNy4yIDI5MC4yIDI4MzcuMiAyNzAuOFEyODM3LjIgMjUwLjUgMjg0NC43IDIzNS42UTI4NTIuMSAyMjAuNyAyODY1LjUgMjEyLjZRMjg3OC45IDIwNC41IDI4OTcgMjA0LjVRMjkxNS43IDIwNC41IDI5MjguOSAyMTMuMVEyOTQyLjEgMjIxLjcgMjk0OC43IDIzNy43UTI5NTUuMyAyNTMuNyAyOTU0LjQgMjc1LjhMMjg1OS4xIDI3NS44UTI4NjAuMyAyOTMuNiAyODY4LjggMzA0UTI4NzguNyAzMTYuMSAyODk3IDMxNi4xUTI5MDkuMyAzMTYuMSAyOTE4LjQgMzEwLjVRMjkyNy41IDMwNC44IDI5MzIuNiAyOTQuM0wyOTUyLjMgMzAxLjFRMjk0NS4xIDMxNy41IDI5MzAuNSAzMjYuNVEyOTE2IDMzNS42IDI4OTcuOSAzMzUuNk0yODU5LjUgMjU5LjNMMjkzMy4xIDI1OS4zUTI5MzEuNSAyNDMuMSAyOTI0LjQgMjM0LjFRMjkxNS40IDIyMi45IDI4OTcuNyAyMjIuOVEyODc4LjcgMjIyLjkgMjg2OC44IDIzNVEyODYxLjMgMjQ0LjIgMjg1OS41IDI1OS4zTTMwMzIuMSAzMzIuMUwzMDExLjIgMzMyLjFMMjk2Ni4xIDIwNy45TDI5ODYuOCAyMDcuOUwzMDIxLjYgMzA2TDMwNTYuNCAyMDcuOUwzMDc3LjIgMjA3LjkiLz48L3N2Zz4K" alt="Adriano Maringolo · adrianomaringolo.dev">
+    <div class="meta">Proposta 2026-001<br>26 de novembro de 2026</div>
+  </div>
+  <div>
+    <p class="label">Proposta comercial</p>
+    <h1>Akalma Luz</h1>
+    <p class="sub">Site, loja online e área do aluno</p>
+    <div class="linha" aria-hidden="true"></div>
+    <p class="para">Preparada para Karina Lima. Neste documento: o que entendi do seu negócio, o que vamos construir, como vamos trabalhar e o investimento.</p>
+  </div>
+  <dl class="base">
+    <div><dt>Para</dt><dd>Karina Lima</dd></div>
+    <div><dt>Por</dt><dd>Adriano Maringolo</dd></div>
+    <div><dt>Válida até</dt><dd>31 de dezembro de 2026</dd></div>
+  </dl>
+</section>
+
+
+  <section class="page">
+    <div class="corpo">
+      <p class="label">01 · Entendimento</p>
+      <h2>O que vamos resolver</h2>
+      <p class="lead">A Akalma Luz oferece atendimentos de terapia integrativa, produtos de aromaterapia, cursos de autoconhecimento e viagens transformadoras à Amazônia. Hoje a presença digital se resume ao Instagram e as vendas são feitas pelo WhatsApp, de forma manual, para quem já conhece você. Muitos clientes conhecem apenas um dos seus serviços. A proposta é reunir tudo em um site próprio e evoluir, passo a passo, para uma loja com pedidos automáticos e uma área para os alunos, sem que você precise investir tudo de uma vez.</p>
+      <ul class="objetivos">
+        <li><span class="num">01</span><span>Mostrar todos os serviços e as viagens em um só lugar</span></li><li><span class="num">02</span><span>Vender produtos e receber pedidos sem depender só do WhatsApp</span></li><li><span class="num">03</span><span>Organizar alunos, cursos e materiais em uma área própria</span></li><li><span class="num">04</span><span>Manter o Bling como seu sistema de estoque e notas</span></li>
+      </ul>
+      <p class="label" style="margin-top:24px">02 · Visão geral</p>
+      <h2 style="margin-bottom:6px">Um projeto, em fases</h2>
+      <div>
+        <div class="etapa" style="grid-template-columns:34px 1fr auto"><span class="num">01</span><h4>Site de serviços e viagens</h4><span class="prazo">R$ 945,00</span><p>Um site para apresentar a Akalma Luz e levar a visita ao seu WhatsApp.</p></div>
+        <div class="etapa" style="grid-template-columns:34px 1fr auto"><span class="num">02</span><h4>Catálogo de produtos e painel</h4><span class="prazo">R$ 1.305,00</span><p>Seus produtos de aromaterapia no site, com cadastro feito por você.</p></div>
+        <div class="etapa" style="grid-template-columns:34px 1fr auto"><span class="num">03</span><h4>Pedidos, estoque e integrações</h4><span class="prazo">R$ 2.855,00</span><p>Loja funcionando como um e-commerce, com pedido aprovado e pagamento automáticos.</p></div>
+        <div class="etapa" style="grid-template-columns:34px 1fr auto"><span class="num">04</span><h4>Área do aluno</h4><span class="prazo">R$ 2.225,00</span><p>Um lugar para os alunos acessarem os cursos em que você os cadastrou.</p></div>
+        <div class="etapa"><span class="num">+</span><h4>Pacote mensal de posts <span style="font-weight:500;color:var(--mutedfg)">(opcional, a qualquer momento)</span></h4><span class="prazo">R$ 315,00/mês</span><p>Presença consistente no Instagram, com estratégia e posts alinhados à identidade da marca.</p></div>
+      </div>
+      <p class="nota">Cada fase é entregue, paga e colocada no ar de forma independente. Você decide quando começar a próxima.</p>
+    </div>
+    
+  <footer class="rodape">
+    <span>Adriano Maringolo · produtos digitais</span>
+    <span>Proposta 2026-001 · Akalma Luz</span>
+    <span class="pg">2</span>
+  </footer>
+  </section>
+  <section class="page">
+    <div class="corpo">
+      <p class="label">03 · Escopo por fase</p>
+      <h2 style="margin-bottom:0">O que está incluído</h2>
+      
+    <div class="mod">
+      <header><h3>Fase 1 · Site de serviços e viagens</h3><span class="num">3 a 4 semanas</span></header>
+      <p class="res">Um site para apresentar a Akalma Luz e levar a visita ao seu WhatsApp.</p>
+      <ul class="lista"><li>Home, sobre você, atendimentos, cursos e contato</li><li>Página de cada viagem: roteiro, datas, o que inclui e fotos</li><li>Formulário de pré-inscrição nas viagens</li><li>Botões de WhatsApp em todas as páginas</li><li>Textos organizados por mim a partir do seu material</li><li>Uso da sua identidade visual (logo, cores e fotos)</li></ul>
+      <p class="nota" style="margin-top:8px"><strong style="color:var(--primary)">Bônus:</strong> botão de agendamento dos atendimentos com ferramenta externa (como Calendly), sem custo de desenvolvimento</p>
+    </div>
+    <div class="mod">
+      <header><h3>Fase 2 · Catálogo de produtos e painel</h3><span class="num">2 a 3 semanas</span></header>
+      <p class="res">Seus produtos de aromaterapia no site, com cadastro feito por você.</p>
+      <ul class="lista"><li>Catálogo com categorias, fotos, descrição e modo de uso</li><li>Painel administrativo para cadastrar e editar produtos</li><li>Banco de dados e login da administradora</li><li>Botão &quot;pedir este produto&quot; que leva ao WhatsApp</li><li>Base já validada em um projeto real de catálogo e pedidos</li></ul>
+      
+    </div>
+    <div class="mod">
+      <header><h3>Fase 3 · Pedidos, estoque e integrações</h3><span class="num">4 a 5 semanas</span></header>
+      <p class="res">Loja funcionando como um e-commerce, com pedido aprovado e pagamento automáticos.</p>
+      <ul class="lista"><li>Carrinho e pedido pelo site, com cadastro da cliente</li><li>Pedido com estoque disponível é aprovado e gera o link de pagamento automaticamente (gateway definido no início da fase, com taxas por sua conta)</li><li>Frete calculado pelo Melhor Envio</li><li>Integração com o Bling (pedidos, estoque e notas)</li><li>Painel de pedidos com status, histórico e filtros</li><li>Aviso de novo pedido por WhatsApp e e-mail de confirmação à cliente</li><li>Relatórios básicos de vendas para exportação (o financeiro continua no Bling)</li></ul>
+      
+    </div>
+    </div>
+    
+  <footer class="rodape">
+    <span>Adriano Maringolo · produtos digitais</span>
+    <span>Proposta 2026-001 · Akalma Luz</span>
+    <span class="pg">3</span>
+  </footer>
+  </section>
+  <section class="page">
+    <div class="corpo">
+      
+    <div class="mod" style="margin-top:0">
+      <header><h3>Fase 4 · Área do aluno</h3><span class="num">4 a 5 semanas</span></header>
+      <p class="res">Um lugar para os alunos acessarem os cursos em que você os cadastrou.</p>
+      <ul class="lista"><li>Login dos alunos, com acesso só aos cursos de cada um</li><li>Você cadastra alunos, cursos e turmas pelo painel</li><li>Materiais em texto, PDF, áudio, vídeo ou links, organizados por dia</li><li>Liberação programada do conteúdo diário</li><li>Envios automáticos por e-mail e mensagens programadas por WhatsApp</li><li>Venda e pagamento dos cursos continuam manuais nesta fase</li></ul>
+      
+    </div>
+      <div class="mod">
+        <header><h3>Opcional · Pacote mensal de posts (Essencial)</h3><span class="num">a qualquer momento</span></header>
+        <p class="res">Presença no Instagram com estratégia, identidade e posts prontos, sem depender de agenda fixa para começar.</p>
+        <ul class="lista"><li>8 posts e 1 reel por mês, a partir de artes, imagens e textos</li><li>Pautas mensais, legendas com hashtags e datas sugeridas</li><li>Galeria online para você aprovar cada post</li><li>1 revisão por post</li><li>Revisão mensal da estratégia</li></ul>
+        <p class="nota" style="margin-top:8px">A apresentação comercial deste serviço segue junto com esta proposta.</p>
+      </div>
+      <div class="sempre" style="border-left:3px solid var(--primary-bright);border-radius:0 6px 6px 0">
+        <p class="label" style="margin-bottom:6px">Bônus ao fechar o pacote completo</p>
+        <h3 style="margin-bottom:6px;font-size:16px">2 meses do pacote de posts por nossa conta</h3>
+        <p style="font-size:13px;color:var(--fg)">Ao confirmar todas as fases juntas, você recebe o pacote Essencial de posts sem pagar a implantação nem os 2 primeiros meses. A cobrança começa no 3º mês, e você decide ali se quer continuar. Valor do bônus: R$ 935.</p>
+        <ul class="lista"><li>Vale para o pacote completo assinado dentro da validade desta proposta</li><li>Você escolhe quando começar, em até 6 meses após a assinatura</li><li>O preço de lançamento (R$ 315/mês) fica garantido por 10 meses, contados a partir do 1º mês pago</li><li>Os 2 meses correm normalmente, mesmo que o envio do briefing atrase</li><li>No fim do período, você continua ou encerra sem multa</li></ul>
+      </div>
+    </div>
+    
+  <footer class="rodape">
+    <span>Adriano Maringolo · produtos digitais</span>
+    <span>Proposta 2026-001 · Akalma Luz</span>
+    <span class="pg">4</span>
+  </footer>
+  </section>
+  <section class="page">
+    <div class="corpo">
+      <p class="label">04 · Processo e condições</p>
+      <h2>Como vamos trabalhar</h2>
+      <p class="lead" style="margin-bottom:6px">Em cada fase o caminho é o mesmo, e você acompanha e aprova antes de seguirmos. Os prazos de cada fase são estimativas e dependem do fluxo de trabalho, como aprovações e o envio e aprovação dos materiais. Eventuais atrasos serão comunicados e acordados entre nós.</p>
+      <div>
+        <div class="etapa" style="grid-template-columns:34px 1fr"><span class="num">01</span><h4>Alinhamento</h4><p>Reunião para detalhar a fase e o que preciso receber de você (textos, fotos, produtos).</p></div><div class="etapa" style="grid-template-columns:34px 1fr"><span class="num">02</span><h4>Protótipo</h4><p>Quando há telas novas, você vê como ficarão antes de eu programar.</p></div><div class="etapa" style="grid-template-columns:34px 1fr"><span class="num">03</span><h4>Construção</h4><p>Desenvolvimento com versão de testes online, para você acompanhar.</p></div><div class="etapa" style="grid-template-columns:34px 1fr"><span class="num">04</span><h4>Lançamento</h4><p>Publicação, configuração e orientação de uso.</p></div>
+      </div>
+      <div class="sempre">
+        <p class="label" style="margin-bottom:6px">Em todas as fases</p>
+        <ul class="lista"><li>Layout 100% responsivo</li><li>SEO, AEO e GEO (visibilidade no Google e nas IAs)</li><li>Performance otimizada</li><li>Hospedagem e acompanhamento mensal</li><li>Configuração do domínio</li><li>30 dias de garantia após o lançamento</li></ul>
+      </div>
+      <div class="cols2">
+        <div class="cond">
+          <h3>Pagamento</h3>
+          <p>Fases contratadas separadamente: 50% no início e 50% na entrega de cada fase, que só começa quando você autorizar. Pacote fechado: o valor total é parcelado em até 10 vezes, a partir da assinatura do contrato, e o projeto é executado nesse período (prazo combinado no contrato). O gateway de pagamento será definido no início da fase 3, e as taxas dele são do cliente. Os posts são cobrados mensalmente.</p>
+          <p>Proposta válida até 31 de dezembro de 2026.</p>
+          <p>Duas rodadas de ajustes em cada etapa de aprovação. Mudanças de escopo são combinadas antes, por escrito.</p>
+        </div>
+        <div>
+          <h3>Não incluso</h3>
+          <ul class="lista"><li>Custo do domínio: posso realizar a compra e a renovação, mas o valor é do cliente</li><li>Conteúdos extras fora do escopo (textos longos, fotos, vídeos)</li><li>Custos de terceiros: plano do Bling, taxas do gateway de pagamento e do Melhor Envio, ferramenta de envio de WhatsApp e de agendamento</li><li>Postar e agendar os posts, responder comentários e mensagens, anúncios pagos</li></ul>
+        </div>
+      </div>
+    </div>
+    
+  <footer class="rodape">
+    <span>Adriano Maringolo · produtos digitais</span>
+    <span>Proposta 2026-001 · Akalma Luz</span>
+    <span class="pg">5</span>
+  </footer>
+  </section>
+  <section class="page">
+    <div class="corpo">
+      <p class="label">05 · Investimento</p>
+      <h2>Valores e condições</h2>
+      
+      <div class="inv-linha">
+        <div class="nome">Fase 1 · Site de serviços e viagens<span class="sub">Manutenção mensal depois de concluída: R$ 40,00</span></div>
+        <div class="val">R$ 945,00</div>
+      </div>
+      <div class="inv-linha">
+        <div class="nome">Fase 2 · Catálogo de produtos e painel<span class="sub">Manutenção mensal depois de concluída: R$ 80,00</span></div>
+        <div class="val">R$ 1.305,00</div>
+      </div>
+      <div class="inv-linha">
+        <div class="nome">Fase 3 · Pedidos, estoque e integrações<span class="sub">Manutenção mensal depois de concluída: R$ 190,00</span></div>
+        <div class="val">R$ 2.855,00</div>
+      </div>
+      <div class="inv-linha">
+        <div class="nome">Fase 4 · Área do aluno<span class="sub">Manutenção mensal depois de concluída: R$ 250,00</span></div>
+        <div class="val">R$ 2.225,00</div>
+      </div>
+      <div class="inv-linha total"><div class="nome">Total das 4 fases<span class="sub">Valores de tabela, fases contratadas separadamente</span></div><div class="val">R$ 7.330,00</div></div>
+      <div class="destaque"><p><strong>Pacote fechado: R$ 6.597,00</strong>, com 10% de desconto (economia de R$ 733,00) e o bônus de posts. Vale ao confirmar as quatro fases juntas. <strong>Fechar o pacote não significa pagar ou executar a qualquer momento:</strong> o valor é parcelado em até 10 vezes de R$ 659,70, a partir da assinatura do contrato, e as quatro fases são realizadas nesse período. Fora dele, as fases restantes seguem o valor de tabela vigente.</p></div>
+
+      <div class="sempre" style="margin-top:20px">
+        <p class="label" style="margin-bottom:6px">Como funciona a manutenção mensal</p>
+        <p style="font-size:13px;color:var(--fg)">Ela inclui a hospedagem, o monitoramento, as correções e o suporte. Se for preciso contratar outros serviços, como um banco de dados pago, o custo é acrescentado por adendo ao contrato. <strong>O valor não se soma: ele sobe conforme o sistema cresce.</strong> Vai de R$ 40,00 → R$ 80,00 → R$ 190,00 → R$ 250,00 conforme cada fase é concluída. Novas funcionalidades são orçadas à parte.</p>
+      </div>
+
+      <p class="label" style="margin-top:20px">Opcional · Pacote mensal de posts (Essencial)</p>
+      <div class="inv-linha" style="margin-top:6px"><div class="nome">Implantação<span class="sub">Pagamento <strong>único</strong>, uma só vez. Marca já definida: organizo o conteúdo e crio os templates.</span></div><div class="val">R$ 305,00<small> uma vez</small></div></div>
+      <div class="inv-linha" style="border-top:1px dashed var(--border)"><div class="nome">Mensalidade<span class="sub">8 posts e 1 reel por mês. Valor garantido por 10 meses.</span></div><div class="val">R$ 315,00<small> /mês</small></div></div>
+
+    </div>
+    
+  <footer class="rodape">
+    <span>Adriano Maringolo · produtos digitais</span>
+    <span>Proposta 2026-001 · Akalma Luz</span>
+    <span class="pg">6</span>
+  </footer>
+  </section>
+
+<!-- PROXIMOS PASSOS -->
+<section class="page">
+  <div class="corpo">
+    <p class="label">06 · Contrato e próximos passos</p>
+    <h2>Tudo combinado, por escrito</h2>
+    <p class="lead" style="margin-bottom:22px">Esta proposta é o ponto de partida. Se ela fizer sentido para você, o próximo passo é um contrato assinado por nós dois, com o escopo de cada fase, prazos, valores, formas de pagamento e o que cabe a cada parte: o que eu entrego, o que preciso receber de você e como tratamos mudanças. Ele existe para proteger os dois lados: você sabe exatamente o que vai receber, e eu sei exatamente o que foi combinado. Cada fase só começa depois da sua autorização.</p>
+    <div class="destaque" style="margin:0 0 22px"><p><strong>Por que este investimento.</strong> Cada fase é construída sobre uma base que eu já desenvolvi e validei em um projeto real de catálogo, pedidos e painel de gestão. Isso me permite dedicar o tempo ao que é só seu (identidade, textos, a jornada das suas clientes) em vez de começar do zero. O padrão de qualidade é o de um projeto sob medida: protótipo aprovado antes de programar, versão de testes online, 30 dias de garantia, hospedagem e acompanhamento mensal e um contrato que protege os dois lados.</p></div>
+    <ol class="passos">
+      <li><span class="num">01</span><div><strong>Você aprova a proposta</strong><span>Pode responder por WhatsApp ou e-mail, ou pedir ajustes no escopo e nos valores.</span></div></li>
+      <li><span class="num">02</span><div><strong>Assinamos o contrato</strong><span>Formalizamos escopo, valores, prazos e o que cabe a cada parte. Depois definimos o início e o que preciso receber de você em cada fase.</span></div></li>
+      <li><span class="num">03</span><div><strong>Reunião de início</strong><span>Começamos pelo planejamento, entendendo seu negócio a fundo.</span></div></li>
+    </ol>
+    <a class="cta no-print" href="https://wa.me/5519981882060?text=Ol%C3%A1%2C%20Adriano!%20Recebi%20a%20proposta%202026-001%20(Akalma%20Luz)%20e%20quero%20seguir%20em%20frente.">Aceitar proposta pelo WhatsApp →</a>
+
+    <div class="sobre">
+      <div>
+        <p class="label" style="margin-bottom:8px">Quem vai fazer</p>
+        <p>Sou Adriano Maringolo, analista de sistemas com mais de 17 anos criando sites, plataformas e aplicativos, de projetos simples a sistemas para grandes empresas. Trabalho perto do cliente: você acompanha e decide cada etapa, e o resultado tem a sua cara.</p>
+      </div>
+      <div class="contato">
+        <p class="label" style="margin-bottom:8px">Contato</p>
+        <a href="https://wa.me/5519981882060">(19) 98188-2060</a><br>
+        <a href="mailto:adrianomaringolo@gmail.com">adrianomaringolo@gmail.com</a><br>
+        <a href="https://adrianomaringolo.dev">adrianomaringolo.dev</a><br>
+        <span style="color:var(--mutedfg)">Veja meus trabalhos no portfólio: <a href="https://adrianomaringolo.dev/projects">adrianomaringolo.dev/projects</a></span>
+      </div>
+    </div>
+
+    <div class="assin">
+      <div>De acordo, Karina Lima</div>
+      <div>Data</div>
+    </div>
+  </div>
+  
+  <footer class="rodape">
+    <span>Adriano Maringolo · produtos digitais</span>
+    <span>Proposta 2026-001 · Akalma Luz</span>
+    <span class="pg">7</span>
+  </footer>
+</section>
+
+</body>
+</html>
