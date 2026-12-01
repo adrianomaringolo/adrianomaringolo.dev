@@ -16,6 +16,40 @@ const subjects: Record<string, string> = {
 const clean = (value: unknown) =>
   typeof value === 'string' ? value.trim().slice(0, MAX_FIELD) : ''
 
+const escapeHtml = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+
+// Sem "html" no body o webhook imprime o JSON cru; por isso montamos o e-mail aqui.
+function buildHtml(subject: string, nome: string, email: string, mensagem: string) {
+  const row = (label: string, value: string) =>
+    `<tr><td style="padding:4px 12px 4px 0;color:#6b7280;font-size:13px;vertical-align:top">${label}</td><td style="padding:4px 0;font-size:14px;color:#111827">${value}</td></tr>`
+  const mailto = `<a href="mailto:${escapeHtml(email)}" style="color:#1a56db">${escapeHtml(email)}</a>`
+
+  return `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head>
+<body style="margin:0;padding:24px 12px;background:#f3f4f6;font-family:Arial,Helvetica,sans-serif">
+  <div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:10px;overflow:hidden">
+    <div style="background:#111827;padding:20px 28px">
+      <h1 style="margin:0;font-size:18px;color:#ffffff">${escapeHtml(subject)}</h1>
+    </div>
+    <div style="padding:24px 28px">
+      <table cellpadding="0" cellspacing="0" style="margin-bottom:20px">
+        ${row('Nome', escapeHtml(nome))}
+        ${row('E-mail', mailto)}
+      </table>
+      <div style="border-top:1px solid #e5e7eb;padding-top:18px;font-size:14px;line-height:1.7;color:#111827;white-space:pre-wrap">${escapeHtml(mensagem)}</div>
+    </div>
+    <div style="background:#f9fafb;padding:12px 28px;font-size:11px;color:#9ca3af">
+      Enviado pelo site adrianomaringolo.dev · responda para o e-mail acima
+    </div>
+  </div>
+</body></html>`
+}
+
 export async function POST(req: Request) {
   const url = process.env.EMAIL_WEBHOOK_URL
   const token = process.env.EMAIL_WEBHOOK_TOKEN
@@ -56,7 +90,11 @@ export async function POST(req: Request) {
     const response = await fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ subject, message }),
+      body: JSON.stringify({
+        subject,
+        message,
+        html: buildHtml(subject, nome, email, mensagem),
+      }),
     })
     const data = await response.json()
     if (data.success) return NextResponse.json({ status: 'success' })
