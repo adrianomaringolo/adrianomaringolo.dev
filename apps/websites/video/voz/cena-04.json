@@ -1,0 +1,100 @@
+{
+  "text": "Mas o condomínio tem movimento. É onde passa gente o dia inteiro... e onde descobrem você pela primeira vez. ",
+  "words": [
+    {
+      "w": "Mas",
+      "start": 0,
+      "end": 0.08
+    },
+    {
+      "w": "o",
+      "start": 0.12,
+      "end": 0.16
+    },
+    {
+      "w": "condomínio",
+      "start": 0.217,
+      "end": 0.72
+    },
+    {
+      "w": "tem",
+      "start": 0.76,
+      "end": 0.88
+    },
+    {
+      "w": "movimento.",
+      "start": 0.92,
+      "end": 1.52
+    },
+    {
+      "w": "É",
+      "start": 1.8,
+      "end": 2.08
+    },
+    {
+      "w": "onde",
+      "start": 2.112,
+      "end": 2.24
+    },
+    {
+      "w": "passa",
+      "start": 2.288,
+      "end": 2.68
+    },
+    {
+      "w": "gente",
+      "start": 2.713,
+      "end": 2.88
+    },
+    {
+      "w": "o",
+      "start": 2.94,
+      "end": 3
+    },
+    {
+      "w": "dia",
+      "start": 3.03,
+      "end": 3.12
+    },
+    {
+      "w": "inteiro",
+      "start": 3.168,
+      "end": 4.24
+    },
+    {
+      "w": "e",
+      "start": 4.28,
+      "end": 4.32
+    },
+    {
+      "w": "onde",
+      "start": 4.368,
+      "end": 4.56
+    },
+    {
+      "w": "descobrem",
+      "start": 4.624,
+      "end": 5.12
+    },
+    {
+      "w": "você",
+      "start": 5.232,
+      "end": 5.68
+    },
+    {
+      "w": "pela",
+      "start": 5.76,
+      "end": 6.08
+    },
+    {
+      "w": "primeira",
+      "start": 6.133,
+      "end": 6.56
+    },
+    {
+      "w": "vez.",
+      "start": 6.7,
+      "end": 7.2
+    }
+  ]
+}

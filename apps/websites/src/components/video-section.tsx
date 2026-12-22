@@ -1,0 +1,70 @@
+'use client'
+
+import { useLocale } from '@/hooks/use-locale'
+import { Play } from 'lucide-react'
+import { useRef, useState } from 'react'
+
+export function VideoSection() {
+  const { t } = useLocale()
+  const ref = useRef<HTMLVideoElement>(null)
+  const [started, setStarted] = useState(false)
+
+  function start() {
+    setStarted(true)
+    const v = ref.current
+    if (v) {
+      v.controls = true
+      void v.play()
+    }
+  }
+
+  return (
+    <section
+      id="casa-propria"
+      aria-labelledby="video-heading"
+      className="relative z-10 bg-[oklch(0.17_0.07_275)] px-4 py-24 sm:px-6 lg:px-10 lg:py-32"
+    >
+      <div className="mx-auto max-w-5xl">
+        <h2 id="video-heading" data-reveal className="sign-type text-[clamp(1.7rem,4vw,3.2rem)] leading-[1.06]">
+          {t('video.headline')}
+        </h2>
+        <p data-reveal className="mt-4 max-w-[60ch] text-lg text-chalk-soft">
+          {t('video.subline')}
+        </p>
+
+        <div data-reveal className="mt-10">
+          <div className="awning" style={{ ['--awn' as string]: 'var(--saffron)' }} aria-hidden />
+          <div className="relative overflow-hidden rounded-b-2xl bg-enamel p-2.5 shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]">
+            <div className="relative aspect-video overflow-hidden rounded-lg bg-black">
+              <video
+                ref={ref}
+                preload="none"
+                playsInline
+                poster="/video/casa-propria-poster.webp"
+                className="h-full w-full"
+                aria-label={t('video.headline')}
+              >
+                <source src="/video/casa-propria-hd.mp4" type="video/mp4" media="(min-width: 1100px)" />
+                <source src="/video/casa-propria-web.mp4" type="video/mp4" />
+                <track kind="captions" />
+              </video>
+              {!started && (
+                <button
+                  type="button"
+                  onClick={start}
+                  aria-label={t('video.play')}
+                  className="group absolute inset-0 flex items-center justify-center bg-enamel/20 transition-colors hover:bg-enamel/5"
+                >
+                  <span className="flex h-24 w-24 items-center justify-center rounded-full border-4 border-cream bg-saffron text-enamel shadow-[0_18px_40px_-12px_oklch(0.04_0.05_275)] transition-transform duration-300 ease-out-expo group-hover:scale-110 group-active:scale-95 sm:h-28 sm:w-28">
+                    <Play className="ml-1.5 h-10 w-10 fill-current sm:h-12 sm:w-12" />
+                  </span>
+                </button>
+              )}
+            </div>
+          </div>
+          <p className="mt-4 text-sm font-semibold text-chalk-soft">{t('video.note')}</p>
+        </div>
+      </div>
+    </section>
+  )
+}

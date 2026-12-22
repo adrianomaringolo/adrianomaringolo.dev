@@ -1,0 +1,283 @@
+/* global gsap, Cena */
+// Animação "casa própria x aluguel" no estilo da rua do site: hora azul, formas
+// low-poly. Tudo é desenhado em SVG aqui e movido por uma timeline GSAP pausada,
+// ancorada nas palavras da narração (TIMELINE).
+
+Cena.start(() => {
+  const c = Cena(window.TIMELINE);
+  const { tl, $, $$, W, S, E, copyIn, item } = c;
+
+  const GY = 830; // chão
+  const K = { saffron: '#ffc44a', mint: '#4fe0a5', pink: '#ff7eb6', cyan: '#6fd6f5', violet: '#8a6bff', tomato: '#ff6a4a', cream: '#fbeacb' };
+  const LIT = '#ffd98a';
+  const DARK = '#15123f';
+
+  // ── desenho ─────────────────────────────────────────────────────────────
+  function rng(seed) { let s = seed; return () => ((s = (s * 16807) % 2147483647) / 2147483647); }
+
+  function tower(id, x, w, h, cols, rows, front, side, roof) {
+    const d = 56, top = GY - h;
+    let s = `<g id="${id}">`;
+    s += `<polygon points="${x + w},${top} ${x + w + d},${top - 28} ${x + w + d},${GY - 28} ${x + w},${GY}" fill="${side}"/>`;
+    s += `<rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${front}"/>`;
+    s += `<polygon points="${x},${top} ${x + w},${top} ${x + w},${top + h * 0.3} ${x},${top + h * 0.16}" fill="#fff" opacity=".07"/>`;
+    s += `<polygon points="${x},${top + h * 0.6} ${x + w},${top + h * 0.45} ${x + w},${GY} ${x},${GY}" fill="#000" opacity=".1"/>`;
+    s += `<polygon points="${x},${top} ${x + d},${top - 28} ${x + w + d},${top - 28} ${x + w},${top}" fill="${roof}"/>`;
+    const mx = w * 0.1, gw = (w - 2 * mx) / cols, rh = (h - 40 - 120) / rows;
+    for (let r = 0; r < rows; r++) for (let q = 0; q < cols; q++) {
+      const wx = x + mx + q * gw + gw * 0.14, wy = top + 40 + r * rh + rh * 0.18, ww = gw * 0.72, wh = rh * 0.64;
+      s += `<g class="wd" data-r="${r}" data-q="${q}"><rect x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="4" fill="${DARK}"/><rect class="wl" x="${wx}" y="${wy}" width="${ww}" height="${wh}" rx="4" fill="${LIT}" opacity="0"/></g>`;
+    }
+    s += `<rect x="${x + w / 2 - 34}" y="${GY - 112}" width="68" height="112" fill="#0b0928"/><rect x="${x + w / 2 - 34}" y="${GY - 112}" width="68" height="112" fill="${LIT}" opacity="0" class="wl door"/>`;
+    return s + '</g>';
+  }
+
+  function person(col, dark) {
+    return `<g class="pp"><ellipse cx="0" cy="2" rx="22" ry="6" fill="#000" opacity=".28"/>
+      <polygon points="-12,-34 -2,-34 -4,0 -14,0" fill="${dark}"/><polygon points="2,-34 12,-34 14,0 4,0" fill="${dark}" opacity=".85"/>
+      <polygon points="-16,-70 16,-70 12,-30 -12,-30" fill="${col}"/><polygon points="-16,-70 0,-70 0,-30 -12,-30" fill="#fff" opacity=".18"/>
+      <polygon points="-9,-92 0,-98 9,-92 9,-76 -9,-76" fill="#f3c7a0"/><polygon points="-9,-92 0,-98 9,-92 9,-86 -9,-86" fill="${dark}"/></g>`;
+  }
+
+  function house(cx) {
+    const y = GY, wl = cx - 180, wr = cx + 180;
+    return `<g id="house">
+      <g class="h-plot"><polygon points="${cx - 330},${y} ${cx + 290},${y} ${cx + 350},${y + 40} ${cx - 270},${y + 40}" fill="#1c6f5c"/><polygon points="${cx - 330},${y} ${cx - 270},${y + 40} ${cx - 270},${y + 52} ${cx - 330},${y + 12}" fill="#134f42"/></g>
+      <g class="h-line" fill="none" stroke="${K.cyan}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path pathLength="1" d="M${wl},${y} V${y - 240} H${wr} V${y}"/>
+        <path pathLength="1" d="M${wl - 22},${y - 240} L${cx},${y - 400} L${wr + 22},${y - 240} Z"/>
+        <path pathLength="1" d="M${wr},${y - 240} L${wr + 80},${y - 270} V${y - 30} L${wr},${y}"/>
+        <path pathLength="1" d="M${cx},${y - 400} L${cx + 80},${y - 430} L${wr + 102},${y - 270}"/>
+        <path pathLength="1" d="M${cx - 40},${y} V${y - 130} H${cx + 40} V${y}"/>
+        <path pathLength="1" d="M${cx - 150},${y - 190} h80 v80 h-80 Z M${cx + 70},${y - 190} h80 v80 h-80 Z"/>
+      </g>
+      <g class="h-fill">
+        <polygon class="h-side" points="${wr},${y - 240} ${wr + 80},${y - 270} ${wr + 80},${y - 30} ${wr},${y}" fill="#d9bf94"/>
+        <rect class="h-wall" x="${wl}" y="${y - 240}" width="360" height="240" fill="${K.cream}"/>
+        <polygon points="${wl},${y - 240} ${wr},${y - 240} ${wr},${y - 150} ${wl},${y - 170}" fill="#fff" opacity=".25"/>
+        <polygon class="h-roof2" points="${cx},${y - 400} ${cx + 80},${y - 430} ${wr + 102},${y - 270} ${wr + 22},${y - 240}" fill="#c9452f"/>
+        <polygon class="h-roof" points="${wl - 22},${y - 240} ${cx},${y - 400} ${wr + 22},${y - 240}" fill="${K.tomato}"/>
+        <polygon points="${cx},${y - 400} ${wr + 22},${y - 240} ${cx},${y - 240}" fill="#000" opacity=".12"/>
+        <rect x="${cx + 90}" y="${y - 440}" width="44" height="80" fill="#9d5b3a"/><rect x="${cx + 84}" y="${y - 450}" width="56" height="14" fill="#7a432a"/>
+        <rect class="h-door" x="${cx - 40}" y="${y - 130}" width="80" height="130" rx="4" fill="${K.mint}"/><circle cx="${cx + 24}" cy="${y - 64}" r="6" fill="#0e0b30"/>
+        <rect class="h-win" x="${cx - 150}" y="${y - 190}" width="80" height="80" rx="4" fill="${LIT}"/><rect class="h-win" x="${cx + 70}" y="${y - 190}" width="80" height="80" rx="4" fill="${LIT}"/>
+        <path d="M${cx - 110},${y - 190} v80 M${cx - 150},${y - 150} h80 M${cx + 110},${y - 190} v80 M${cx + 70},${y - 150} h80" stroke="#b07a2c" stroke-width="5"/>
+        <rect x="${cx - 70}" y="${y}" width="140" height="12" fill="#b9b4f0"/>
+      </g>
+      <g class="h-sign"><rect x="${cx - 120}" y="${y - 330}" width="240" height="56" rx="10" fill="#0e0b30" stroke="${K.saffron}" stroke-width="4"/><text x="${cx}" y="${y - 291}" font-size="30" text-anchor="middle" fill="${K.saffron}" style="font-family:Bungee;font-weight:400">SEU NOME</text></g>
+    </g>`;
+  }
+
+  const stars = (() => { const r = rng(7); let s = ''; for (let i = 0; i < 70; i++) s += `<circle cx="${r() * 1920}" cy="${r() * 520}" r="${0.8 + r() * 1.8}" fill="#fff" opacity="${0.35 + r() * 0.5}"/>`; return s; })();
+  const far = (() => { const r = rng(21); let s = '', x = -40; while (x < 1960) { const w = 90 + r() * 130, h = 120 + r() * 260; s += `<rect x="${x}" y="${GY - h}" width="${w}" height="${h}" fill="#1d1a63"/><polygon points="${x},${GY - h} ${x + w},${GY - h} ${x + w},${GY - h + 18} ${x},${GY - h + 30}" fill="#27237d" opacity=".7"/>`; x += w + 8; } return s; })();
+  const crowdCols = [[K.pink, '#8a2c5e'], [K.mint, '#1d6b52'], [K.cyan, '#1f5f80'], [K.saffron, '#8a6212'], [K.violet, '#3a2a99'], [K.tomato, '#8a2f1b']];
+  const people = Array.from({ length: 12 }, (_, i) => `<g class="person" data-i="${i}">${person(...crowdCols[i % crowdCols.length])}</g>`).join('');
+
+  $('#world').innerHTML = `
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0c38"/><stop offset=".6" stop-color="#2b2a8c"/><stop offset="1" stop-color="#4b3ba8"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="${K.saffron}" stop-opacity=".55"/><stop offset="1" stop-color="${K.saffron}" stop-opacity="0"/></radialGradient>
+    </defs>
+    <rect width="1920" height="1080" fill="url(#sky)"/>${stars}
+    <g id="far" opacity=".9">${far}</g>
+    <rect y="${GY}" width="1920" height="260" fill="#0e0b30"/>
+    <rect y="${GY}" width="1920" height="64" fill="#2a2670"/><rect y="${GY + 64}" width="1920" height="6" fill="#3d37a0"/>
+    <g stroke="#3b3690" stroke-width="6" stroke-dasharray="60 50">${'<line x1="0" x2="1920" y1="' + (GY + 140) + '" y2="' + (GY + 140) + '"/>'}</g>
+    <g id="towerC" class="tw">${tower('tC', 840, 230, 400, 3, 4, '#3a56b8', '#283c8c', '#6f5fd0')}</g>
+    <g id="towerB" class="tw">${tower('tB', 1640, 190, 480, 3, 5, '#7b3fa8', '#582d80', '#b25fd0')}</g>
+    <g id="towerA" class="tw">${tower('tA', 1150, 360, 640, 4, 6, '#3b3fb0', '#2a2c86', '#a13fa0')}</g>
+    <g id="glowMine" opacity="0"><circle cx="0" cy="0" r="150" fill="url(#glow)"/></g>
+    <g id="houseWrap"><g id="glowHouse" opacity="0"><circle cx="1330" cy="${GY - 200}" r="380" fill="url(#glow)"/></g>${house(1330)}</g>
+
+    <g id="board" opacity="0"><rect x="880" y="${GY - 230}" width="10" height="230" fill="#7a5a3a"/><rect x="1090" y="${GY - 230}" width="10" height="230" fill="#7a5a3a"/>
+      <rect x="840" y="${GY - 330}" width="300" height="190" rx="12" fill="#f6efe0"/><rect x="840" y="${GY - 330}" width="300" height="46" rx="12" fill="${K.tomato}"/>
+      <text x="990" y="${GY - 297}" font-size="23" text-anchor="middle" fill="#fff">REGRAS DO CONDOMÍNIO</text>
+      <g fill="#2a2670"><rect x="866" y="${GY - 266}" width="240" height="10" rx="5"/><rect x="866" y="${GY - 240}" width="200" height="10" rx="5"/><rect x="866" y="${GY - 214}" width="226" height="10" rx="5"/><rect x="866" y="${GY - 188}" width="170" height="10" rx="5"/></g></g>
+
+    <g id="chart" opacity="0"><rect x="840" y="330" width="280" height="200" rx="14" fill="#0e0b30" stroke="${K.cyan}" stroke-width="4"/>
+      <text x="980" y="368" font-size="24" text-anchor="middle" fill="${K.cyan}">ALCANCE</text>
+      ${[0, 1, 2, 3, 4].map((i) => `<rect class="bar" data-i="${i}" x="${868 + i * 48}" y="${490 - (60 + i * 18)}" width="32" height="${60 + i * 18}" rx="4" fill="${K.mint}" />`).join('')}</g>
+
+    <g id="lock" opacity="0"><path d="M-22,-8 v-22 a22,22 0 0 1 44,0 v22" fill="none" stroke="#ffd98a" stroke-width="9"/><rect x="-34" y="-10" width="68" height="54" rx="9" fill="${K.tomato}" stroke="#fff" stroke-width="4"/><circle cx="0" cy="16" r="7" fill="#fff"/></g>
+    <g id="notice" opacity="0"><rect x="-150" y="-44" width="300" height="88" rx="10" fill="none" stroke="${K.tomato}" stroke-width="8"/><text x="0" y="12" font-size="42" text-anchor="middle" fill="${K.tomato}" style="font-family:Bungee;font-weight:400">BLOQUEADA</text></g>
+
+    <g id="people">${people}</g>
+
+    <g id="shield" opacity="0"><path d="M0,-90 L78,-62 V10 C78,62 40,88 0,106 C-40,88 -78,62 -78,10 V-62 Z" fill="${K.mint}" stroke="#fff" stroke-width="7"/><path d="M-34,6 L-8,34 L38,-24" fill="none" stroke="#0e0b30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>
+    ${['seunegocio.com.br', 'meus contatos', 'meu conteúdo'].map((t, i) => `<g class="tag" opacity="0" data-i="${i}"><rect x="-150" y="-30" width="300" height="60" rx="30" fill="#0e0b30" stroke="${[K.saffron, K.pink, K.cyan][i]}" stroke-width="5"/><text x="0" y="9" font-size="27" text-anchor="middle" fill="#fff">${t}</text></g>`).join('')}
+    <g id="lblTower" opacity="0"><rect x="-140" y="-34" width="280" height="68" rx="34" fill="${K.violet}"/><text x="0" y="9" font-size="30" text-anchor="middle" fill="#fff">atrai a visita</text></g>
+    <g id="lblHouse" opacity="0"><rect x="-170" y="-34" width="340" height="68" rx="34" fill="${K.mint}"/><text x="0" y="9" font-size="30" text-anchor="middle" fill="#0e0b30">recebe e fecha</text></g>
+  `;
+
+  // ── referências ─────────────────────────────────────────────────────────
+  const towerA = $('#towerA'), towerB = $('#towerB'), towerC = $('#towerC'), hs = $('#houseWrap');
+  const winsA = $$('#tA .wd'), wlA = $$('#tA .wl'), mine = $('#tA .wd[data-r="2"][data-q="2"] .wl');
+  const wlB = $$('#tB .wl:not(.door)'), wlC = $$('#tC .wl:not(.door)');
+  const persons = $$('.person');
+  const O = (el, v = 1, at = 0, d = 0.6) => tl.to(el, { opacity: v, duration: d, ease: 'power1.inOut' }, at);
+  const rnd = rng(3);
+  const shuffled = (arr) => arr.map((a) => [rnd(), a]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+
+  // posição inicial
+  gsap.set(['.s-head', '.copy', '.copy li', '.s-end', '.end-name', '.end-url', '.end-credit'], { autoAlpha: 0 });
+  gsap.set('.hw', { autoAlpha: 0, y: 28 });
+  gsap.set([towerA, towerB, towerC, hs], { svgOrigin: '1330 830' });
+  gsap.set(towerA, { opacity: 0 }); gsap.set([towerB, towerC], { opacity: 0, y: 40 });
+  gsap.set(hs, { x: -880 });
+  gsap.set(['#glowMine'], { x: 0, y: 0 });
+  gsap.set('#lock', { x: 1330, y: 200 }); gsap.set('#notice', { x: 1330, y: 640, rotation: -8, svgOrigin: '1330 640' });
+  gsap.set('.h-fill, .h-sign, .h-door, .h-win', { opacity: 0 });
+  gsap.set('.h-line path', { strokeDasharray: 1, strokeDashoffset: 1 });
+  gsap.set('.h-plot', { opacity: 0 });
+  gsap.set('#world > g.tag, #shield', { opacity: 0 });
+  gsap.set(persons, { x: -200, y: 0, opacity: 0 });
+  const sidewalk = (i) => GY + 38 + (i % 4) * 14;
+  persons.forEach((p, i) => gsap.set(p, { y: sidewalk(i), scale: 1.05 + (i % 4) * 0.07, svgOrigin: '0 0' }));
+
+  // ── 1 · Abertura ────────────────────────────────────────────────────────
+  tl.set('.s-head', { autoAlpha: 1 }, 0);
+  tl.to(towerA, { opacity: 0.55, duration: 1.4 }, 0.2);
+  tl.to('.h-plot, .h-fill, .h-sign', { opacity: 0.55, duration: 1.4 }, 0.2);
+  tl.to(hs, { x: -880, duration: 0.01 }, 0);
+  const wA = (id, n, at) => tl.to($(`.hw:nth-child(${n})`), { autoAlpha: 1, y: 0, duration: 0.7 }, at - 0.1);
+  wA('abertura', 1, W('abertura', 'aluguel'));
+  wA('abertura', 2, W('abertura', 'ou'));
+  wA('abertura', 3, W('abertura', 'casa'));
+  wA('abertura', 4, W('abertura', 'sua'));
+  tl.to(wlA.slice(0, 7), { opacity: 1, duration: 0.4, stagger: 0.12 }, W('abertura', 'aluguel'));
+  tl.to('.h-win, .h-door', { opacity: 1, duration: 0.5 }, W('abertura', 'casa'));
+  tl.to('.s-head', { autoAlpha: 0, y: -24, duration: 0.6, ease: 'power1.in' }, S('condominio') - 0.5);
+  tl.to(wlA, { opacity: 0, duration: 0.3 }, S('condominio') - 0.4);
+  tl.to([hs], { x: -1500, opacity: 0, duration: 1.0, ease: 'power2.in' }, S('condominio') - 0.6);
+
+  // ── 2 · Condomínio ──────────────────────────────────────────────────────
+  tl.to(towerA, { opacity: 1, duration: 0.8 }, S('condominio') - 0.5);
+  const cond = copyIn('condominio', S('condominio') + 0.2);
+  item(cond, 0, W('condominio', 'estrutura') - 0.2);
+  item(cond, 1, W('condominio', 'regras') - 0.3);
+  item(cond, 2, W('condominio', 'condominio') + 0.4);
+  tl.to(shuffled(wlA).slice(0, 18), { opacity: 1, duration: 0.35, stagger: 0.2 }, W('condominio', 'condominio'));
+  tl.to(mine, { opacity: 1, duration: 0.5, attr: { fill: K.saffron } }, W('condominio', 'voce'));
+  tl.to('#glowMine', { opacity: 1, duration: 0.6 }, W('condominio', 'voce'));
+  // posição do brilho na unidade
+  const mw = $('#tA .wd[data-r="2"][data-q="2"] rect');
+  const mx = +mw.getAttribute('x') + +mw.getAttribute('width') / 2, my = +mw.getAttribute('y') + +mw.getAttribute('height') / 2;
+  gsap.set('#glowMine', { x: mx, y: my });
+  tl.fromTo('#board', { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.7, immediateRender: false }, W('condominio', 'regras') - 0.2);
+
+  // ── 3 · Despejo ─────────────────────────────────────────────────────────
+  tl.to(cond, { autoAlpha: 0, y: -20, duration: 0.5, ease: 'power1.in' }, S('despejo') - 0.5);
+  tl.to('#board', { opacity: 0, x: -40, duration: 0.5 }, S('despejo') - 0.3);
+  const desp = copyIn('despejo', S('despejo') + 0.2);
+  tl.to(mine, { duration: 0.35, attr: { fill: K.tomato } }, W('despejo', 'despejado'));
+  item(desp, 0, W('despejo', 'bloqueada') - 0.2);
+  tl.fromTo('#lock', { opacity: 0, y: mx * 0 + 120 }, { opacity: 1, y: my - 2, x: mx, duration: 0.6, ease: 'bounce.out', immediateRender: false }, W('despejo', 'bloqueada') - 0.1);
+  tl.fromTo('#chart', { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, immediateRender: false }, W('despejo', 'alcance') - 0.3);
+  item(desp, 1, W('despejo', 'alcance') - 0.1);
+  $$('.bar').forEach((b, i) => tl.to(b, { scaleY: 0.2, svgOrigin: `${868 + i * 48 + 16} 490`, duration: 0.7, ease: 'power2.in' }, W('despejo', 'cortado') + i * 0.06));
+  item(desp, 2, W('despejo', 'regra') - 0.1);
+  tl.fromTo('#notice', { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(2)', immediateRender: false }, W('despejo', 'aviso') - 0.2);
+  tl.to([desp, '#chart', '#notice', '#lock'], { autoAlpha: 0, duration: 0.5 }, S('movimento') - 0.3);
+  tl.to(mine, { duration: 0.4, attr: { fill: K.saffron } }, S('movimento') - 0.3);
+
+  // ── 4 · Movimento ───────────────────────────────────────────────────────
+  const mov = copyIn('movimento', S('movimento') + 0.2);
+  item(mov, 0, W('movimento', 'gente') - 0.2);
+  item(mov, 1, W('movimento', 'descobrem') - 0.3);
+  tl.to(wlA, { opacity: 1, duration: 0.3, stagger: 0.06 }, S('movimento'));
+  const t0 = S('movimento'), t1 = E('movimento');
+  persons.forEach((p, i) => {
+    const start = t0 + 0.3 + i * 0.55, dur = 5.2 + (i % 3) * 0.6;
+    tl.fromTo(p, { x: -140, opacity: 1 }, { x: 2060, duration: dur, ease: 'none', immediateRender: false }, start);
+    tl.to(p, { y: `-=${5}`, duration: 0.22, yoyo: true, repeat: Math.floor(dur / 0.22), ease: 'sine.inOut' }, start);
+  });
+  tl.fromTo('#glowMine', { scale: 0.6 }, { scale: 1.5, duration: 0.7, yoyo: true, repeat: 2, svgOrigin: `${mx} ${my}` }, W('movimento', 'descobrem'));
+
+  // ── 5 · Movimento emprestado ────────────────────────────────────────────
+  tl.to(mov, { autoAlpha: 0, y: -20, duration: 0.5, ease: 'power1.in' }, S('muda') - 0.5);
+  const mud = copyIn('muda', S('muda') + 0.2);
+  tl.to([towerB, towerC], { opacity: 1, y: 0, duration: 1.0, stagger: 0.2 }, S('muda') - 0.2);
+  tl.to(wlC, { opacity: 1, duration: 0.3, stagger: 0.06 }, W('muda', 'badalado') - 0.3);
+  item(mud, 0, W('muda', 'hoje') - 0.2);
+  tl.to(wlC, { opacity: 0, duration: 0.3, stagger: 0.07 }, W('muda', 'esvaziar'));
+  tl.to(wlA, { opacity: 0, duration: 0.3, stagger: 0.04 }, W('muda', 'esvaziar') + 0.2);
+  tl.to(wlB, { opacity: 1, duration: 0.3, stagger: 0.06 }, W('muda', 'amanha') - 0.2);
+  item(mud, 1, W('muda', 'amanha') - 0.2);
+  tl.to(mine, { opacity: 0, duration: 0.3 }, W('muda', 'esvaziar') + 0.2);
+  tl.to('#glowMine', { opacity: 0, duration: 0.5 }, W('muda', 'esvaziar'));
+  // pessoas vão para o prédio da direita
+  persons.slice(0, 8).forEach((p, i) => {
+    const s0 = S('muda') + 0.2 + i * 0.25;
+    tl.fromTo(p, { x: 900 + i * 90, opacity: 0 }, { opacity: 1, duration: 0.3, immediateRender: false }, s0);
+    tl.to(p, { x: 1700 + (i % 4) * 36, duration: 4.5, ease: 'power1.inOut' }, W('muda', 'esvaziar') - 0.2 + i * 0.1);
+  });
+  persons.slice(0, 8).forEach((p) => tl.to(p, { opacity: 0, duration: 0.4 }, S('casa') - 0.9));
+
+  // ── 6 · A casa própria ──────────────────────────────────────────────────
+  tl.to(mud, { autoAlpha: 0, y: -20, duration: 0.5, ease: 'power1.in' }, S('casa') - 0.5);
+  tl.to([towerA, towerB, towerC], { opacity: 0, y: 90, duration: 0.9, ease: 'power2.in' }, S('casa') - 0.9);
+  const cs = copyIn('casa', S('casa') + 0.2);
+  tl.set(hs, { x: 0, opacity: 1 }, S('casa') - 0.2);
+  tl.fromTo('#house', { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
+  tl.set('.h-plot, .h-fill, .h-sign, .h-door, .h-win', { opacity: 0 }, S('casa') - 0.19);
+  tl.to('.h-plot', { opacity: 1, duration: 0.6 }, S('casa') - 0.1);
+  tl.to('.h-line path', { strokeDashoffset: 0, duration: 1.0, stagger: 0.2, ease: 'power1.inOut' }, W('casa', 'planta'));
+  item(cs, 0, W('casa', 'planta') - 0.2);
+  tl.to('.h-fill', { opacity: 1, duration: 0.9 }, W('casa', 'acabamento'));
+  tl.to('.h-win, .h-door', { opacity: 1, duration: 0.4 }, W('casa', 'acabamento') + 0.5);
+  item(cs, 1, W('casa', 'acabamento') - 0.2);
+  tl.to('.h-line', { opacity: 0, duration: 0.6 }, W('casa', 'acabamento') + 0.9);
+  tl.fromTo('.h-sign', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.6)', immediateRender: false }, W('casa', 'regras') - 0.1);
+  item(cs, 2, W('casa', 'regras') - 0.2);
+  tl.to('#glowHouse', { opacity: 1, duration: 1.2 }, W('casa', 'sindico'));
+
+  // ── 7 · Segurança ───────────────────────────────────────────────────────
+  tl.to(cs, { autoAlpha: 0, y: -20, duration: 0.5, ease: 'power1.in' }, S('seguranca') - 0.5);
+  const seg = copyIn('seguranca', S('seguranca') + 0.2);
+  const tagPos = [[1330, 360], [1100, 520], [1560, 520]];
+  $$('.tag').forEach((tg, i) => {
+    const w = ['dominio', 'contatos', 'conteudo'][i];
+    gsap.set(tg, { x: tagPos[i][0], y: tagPos[i][1] - 60 });
+    tl.fromTo(tg, { opacity: 0, y: tagPos[i][1] - 60 }, { opacity: 1, y: tagPos[i][1] - 120 + (i === 0 ? -20 : 0), duration: 0.6, ease: 'back.out(1.8)', immediateRender: false }, W('seguranca', w) - 0.1);
+    item(seg, i, W('seguranca', w) - 0.2);
+  });
+  gsap.set('#shield', { x: 1330, y: 560, svgOrigin: '1330 560' });
+  tl.fromTo('#shield', { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.7, ease: 'back.out(2)', immediateRender: false }, W('seguranca', 'expulsa') - 0.2);
+  tl.to(['#shield', '.tag'], { opacity: 0, duration: 0.5 }, S('jogada') - 0.4);
+
+  // ── 8 · A jogada certa ─────────────────────────────────────────────────
+  tl.to(seg, { autoAlpha: 0, y: -20, duration: 0.5, ease: 'power1.in' }, S('jogada') - 0.5);
+  const jog = copyIn('jogada', S('jogada') + 0.2);
+  // prédio pequeno à esquerda, casa à direita
+  tl.to(towerA, { x: -330, y: 0, scale: 0.7, opacity: 1, duration: 1.1, ease: 'power2.inOut' }, S('jogada') - 0.3);
+  tl.to(wlA, { opacity: 1, duration: 0.3, stagger: 0.03 }, S('jogada') + 0.4);
+  tl.to(hs, { x: 330, scale: 0.78, duration: 1.1, ease: 'power2.inOut' }, S('jogada') - 0.3);
+  tl.to('#glowHouse', { opacity: 0.6, duration: 0.5 }, S('jogada'));
+  gsap.set('#lblTower', { x: 1000, y: 340 }); gsap.set('#lblHouse', { x: 1660, y: 440 });
+  tl.to('#lblTower', { opacity: 1, duration: 0.5 }, W('jogada', 'atrai') - 0.1);
+  item(jog, 0, W('jogada', 'atrai') - 0.2);
+  // fluxo de gente: do prédio para a casa, entrando pela porta
+  const dx0 = 1330 - 330 + (1330 - 1330) * 0; // centro do prédio após mover
+  persons.forEach((p, i) => {
+    const start = W('jogada', 'atrai') + i * 0.7, dur = 3.6;
+    tl.set(p, { x: 1030 + (i % 3) * 20, opacity: 1 }, start);
+    tl.to(p, { x: 1590, duration: dur, ease: 'none' }, start);
+    tl.to(p, { opacity: 0, duration: 0.2 }, start + dur - 0.1);
+    tl.to(p, { y: `-=${5}`, duration: 0.22, yoyo: true, repeat: Math.floor(dur / 0.22), ease: 'sine.inOut' }, start);
+  });
+  tl.to('#lblHouse', { opacity: 1, duration: 0.5 }, W('jogada', 'recebe') - 0.1);
+  item(jog, 1, W('jogada', 'recebe') - 0.2);
+
+  // ── 9 · Fecho ───────────────────────────────────────────────────────────
+  tl.to(jog, { autoAlpha: 0, y: -20, duration: 0.5, ease: 'power1.in' }, S('fecho') - 0.5);
+  tl.to(['#lblTower', '#lblHouse'], { opacity: 0, duration: 0.4 }, S('fecho') - 0.5);
+  tl.to(towerA, { opacity: 0, y: 60, duration: 0.8 }, S('fecho') - 0.4);
+  tl.to(hs, { x: 0, scale: 1, duration: 1.1, ease: 'power2.inOut' }, S('fecho') - 0.4);
+  tl.to('#glowHouse', { opacity: 1, duration: 1.0 }, S('fecho'));
+  tl.set('.s-end', { autoAlpha: 1 }, S('fecho'));
+  tl.fromTo('.end-name', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, immediateRender: false }, W('fecho', 'construa') - 0.4);
+  tl.fromTo('.end-url', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.8, immediateRender: false }, W('fecho', 'casa') + 0.2);
+  tl.fromTo('.end-credit', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power1.out' }, c.lastCueEnd() + 0.2);
+
+  c.finish();
+});

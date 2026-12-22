@@ -1,0 +1,90 @@
+{
+  "text": "A rede social é um condomínio. Você usa a estrutura pronta... mas segue as regras da administração. ",
+  "words": [
+    {
+      "w": "A",
+      "start": 0,
+      "end": 0.08
+    },
+    {
+      "w": "rede",
+      "start": 0.144,
+      "end": 0.4
+    },
+    {
+      "w": "social",
+      "start": 0.48,
+      "end": 0.96
+    },
+    {
+      "w": "é",
+      "start": 1.08,
+      "end": 1.2
+    },
+    {
+      "w": "um",
+      "start": 1.227,
+      "end": 1.28
+    },
+    {
+      "w": "condomínio.",
+      "start": 1.349,
+      "end": 2.16
+    },
+    {
+      "w": "Você",
+      "start": 2.336,
+      "end": 3.04
+    },
+    {
+      "w": "usa",
+      "start": 3.12,
+      "end": 3.36
+    },
+    {
+      "w": "a",
+      "start": 3.42,
+      "end": 3.48
+    },
+    {
+      "w": "estrutura",
+      "start": 3.504,
+      "end": 3.84
+    },
+    {
+      "w": "pronta",
+      "start": 3.92,
+      "end": 4.88
+    },
+    {
+      "w": "mas",
+      "start": 4.94,
+      "end": 5.12
+    },
+    {
+      "w": "segue",
+      "start": 5.173,
+      "end": 5.44
+    },
+    {
+      "w": "as",
+      "start": 5.493,
+      "end": 5.6
+    },
+    {
+      "w": "regras",
+      "start": 5.68,
+      "end": 6
+    },
+    {
+      "w": "da",
+      "start": 6.053,
+      "end": 6.16
+    },
+    {
+      "w": "administração.",
+      "start": 6.213,
+      "end": 8.72
+    }
+  ]
+}

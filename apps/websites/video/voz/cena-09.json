@@ -1,0 +1,55 @@
+{
+  "text": "Alugue o espaço, se quiser... mas construa a sua casa. ",
+  "words": [
+    {
+      "w": "Alugue",
+      "start": 0,
+      "end": 0.32
+    },
+    {
+      "w": "o",
+      "start": 0.48,
+      "end": 0.64
+    },
+    {
+      "w": "espaço,",
+      "start": 0.686,
+      "end": 1.04
+    },
+    {
+      "w": "se",
+      "start": 1.12,
+      "end": 1.28
+    },
+    {
+      "w": "quiser",
+      "start": 1.307,
+      "end": 2.4
+    },
+    {
+      "w": "mas",
+      "start": 2.46,
+      "end": 2.64
+    },
+    {
+      "w": "construa",
+      "start": 2.72,
+      "end": 3.44
+    },
+    {
+      "w": "a",
+      "start": 3.56,
+      "end": 3.68
+    },
+    {
+      "w": "sua",
+      "start": 3.76,
+      "end": 4
+    },
+    {
+      "w": "casa.",
+      "start": 4.096,
+      "end": 4.56
+    }
+  ]
+}

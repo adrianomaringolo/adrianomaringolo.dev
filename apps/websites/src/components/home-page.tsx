@@ -10,6 +10,7 @@ import { RevealRoot } from '@/components/reveal'
 import { HeroStop } from '@/components/street/hero-stop'
 import { ProcessStop } from '@/components/street/process-stop'
 import { Street } from '@/components/street/street'
+import { VideoSection } from '@/components/video-section'
 
 export function HomePage() {
   return (
@@ -23,6 +24,7 @@ export function HomePage() {
           <HeroStop />
           <ProcessStop />
         </div>
+        <VideoSection />
         <AudienceSection />
         <PackagesSection />
         <ProofSection />
