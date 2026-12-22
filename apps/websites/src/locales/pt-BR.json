@@ -476,27 +476,19 @@
     "subline": "Projetos reais, de clientes e meus. Clique e navegue neles.",
     "items": [
       {
+        "key": "akalma",
+        "title": "Akalma",
+        "kind": "Site institucional · em desenvolvimento",
+        "description": "Site de terapias integrativas organizado na roda dos cinco elementos da marca: home interativa, respiração guiada com narração e convite direto pelo WhatsApp.",
+        "url": "https://akalmaluz-website.vercel.app",
+        "mobile": true
+      },
+      {
         "key": "yane",
         "title": "Yane Leitão",
         "kind": "Site institucional",
         "description": "Site para uma personal chef de alimentação funcional, com galeria, serviços detalhados e formulário de anamnese para qualificar contatos.",
         "url": "https://yaneleitao.com.br",
-        "mobile": true
-      },
-      {
-        "key": "golaser",
-        "title": "GoLaser Barão Geraldo",
-        "kind": "Site institucional",
-        "description": "Site para clínica de estética com mais de 17 protocolos organizados em abas e rastreamento de conversões.",
-        "url": "https://golaserbaraogeraldo.com.br",
-        "mobile": true
-      },
-      {
-        "key": "gota",
-        "title": "Gota de Cura",
-        "kind": "Web app",
-        "description": "Projeto voluntário: catálogo, sistema de pedidos e painel de gestão para uma iniciativa de aromaterapia sem fins lucrativos.",
-        "url": "https://www.gotadecura.com.br",
         "mobile": true
       },
       {
@@ -508,11 +500,11 @@
         "mobile": true
       },
       {
-        "key": "akalma",
-        "title": "Akalma",
-        "kind": "Site institucional · em desenvolvimento",
-        "description": "Site de terapias integrativas organizado na roda dos cinco elementos da marca: home interativa, respiração guiada com narração e convite direto pelo WhatsApp.",
-        "url": "https://akalmaluz-website.vercel.app",
+        "key": "gota",
+        "title": "Gota de Cura",
+        "kind": "Web app",
+        "description": "Projeto voluntário: catálogo, sistema de pedidos e painel de gestão para uma iniciativa de aromaterapia sem fins lucrativos.",
+        "url": "https://www.gotadecura.com.br",
         "mobile": true
       },
       {
@@ -529,6 +521,14 @@
         "kind": "Web app · cliente Dolfyn",
         "description": "App gratuito de controle de gastos para o celular: cada categoria hasteia uma bandeira azul, amarela ou vermelha. Sem planilha.",
         "url": "https://amigodobolso.dolfyn.com.br/produto",
+        "mobile": true
+      },
+      {
+        "key": "golaser",
+        "title": "GoLaser Barão Geraldo",
+        "kind": "Site institucional",
+        "description": "Site para clínica de estética com mais de 17 protocolos organizados em abas e rastreamento de conversões.",
+        "url": "https://golaserbaraogeraldo.com.br",
         "mobile": true
       }
     ],

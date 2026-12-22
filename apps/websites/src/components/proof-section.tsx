@@ -22,18 +22,46 @@ export function ProofSection() {
   const slideEls = () => Array.from(track.current?.querySelectorAll<HTMLElement>('[data-slide]') ?? [])
   const centerOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2
 
-  function go(i: number) {
+  const anim = useRef(0)
+  const animating = useRef(false)
+  const target = useRef(0)
+
+  // Own easing instead of native smooth scroll: snap-mandatory fights the
+  // browser's smooth scroll and the active slide flickers mid-way.
+  function go(i: number, instant = false) {
     const n = Math.max(0, Math.min(items.length - 1, i))
     const el = slideEls()[n]
     const t = track.current
     if (!el || !t) return
+    target.current = n
     setIdx(n)
-    t.scrollTo({ left: centerOf(el) - t.clientWidth / 2, behavior: 'smooth' })
+    const from = t.scrollLeft
+    const to = centerOf(el) - t.clientWidth / 2
+    cancelAnimationFrame(anim.current)
+    if (instant || Math.abs(to - from) < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      t.scrollLeft = to
+      return
+    }
+    animating.current = true
+    t.style.scrollSnapType = 'none'
+    const dur = Math.min(900, 450 + Math.abs(to - from) * 0.25)
+    const start = performance.now()
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / dur)
+      const e = 1 - Math.pow(1 - p, 4)
+      t.scrollLeft = from + (to - from) * e
+      if (p < 1) anim.current = requestAnimationFrame(step)
+      else {
+        animating.current = false
+        t.style.scrollSnapType = ''
+      }
+    }
+    anim.current = requestAnimationFrame(step)
   }
 
   function onScroll() {
     const t = track.current
-    if (!t) return
+    if (!t || animating.current) return
     const mid = t.scrollLeft + t.clientWidth / 2
     let best = 0
     let dist = Infinity
@@ -41,6 +69,7 @@ export function ProofSection() {
       const d = Math.abs(centerOf(el) - mid)
       if (d < dist) { dist = d; best = i }
     })
+    target.current = best
     setIdx(best)
   }
 
@@ -68,7 +97,7 @@ export function ProofSection() {
   useEffect(() => {
     const el = slideEls()[idx]
     const t = track.current
-    if (el && t) t.scrollTo({ left: centerOf(el) - t.clientWidth / 2 })
+    if (el && t) t.scrollLeft = centerOf(el) - t.clientWidth / 2
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mobile])
 
@@ -122,7 +151,7 @@ export function ProofSection() {
                     key={d}
                     type="button"
                     aria-label={d < 0 ? t('proof.prev') : t('proof.next')}
-                    onClick={() => go(idx + d)}
+                    onClick={() => go(target.current + d)}
                     disabled={idx + d < 0 || idx + d >= items.length}
                     className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-chalk/30 transition-colors hover:border-saffron hover:text-saffron disabled:opacity-30 disabled:hover:border-chalk/30 disabled:hover:text-chalk"
                   >
@@ -140,10 +169,11 @@ export function ProofSection() {
               tabIndex={0}
               onScroll={onScroll}
               onKeyDown={(e) => {
-                if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1) }
-                if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1) }
+                if (e.key === 'ArrowRight') { e.preventDefault(); go(target.current + 1) }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); go(target.current - 1) }
               }}
-              onPointerDown={onPointerDown}
+              onPointerDown={(e) => { cancelAnimationFrame(anim.current); animating.current = false; if (track.current) track.current.style.scrollSnapType = ''; onPointerDown(e) }}
+              onTouchStart={() => { cancelAnimationFrame(anim.current); animating.current = false; if (track.current) track.current.style.scrollSnapType = '' }}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerEnd}
               onPointerCancel={onPointerEnd}
@@ -164,7 +194,7 @@ export function ProofSection() {
                     aria-label={`${i + 1} / ${items.length}: ${it.title}`}
                     onClick={() => { if (!on && !drag.current.moved) go(i) }}
                     className={cn(
-                      'shrink-0 snap-center transition-[opacity,transform] duration-500 ease-out-expo',
+                      'shrink-0 snap-center transition-[opacity,transform] duration-500 ease-out-expo will-change-transform',
                       m ? 'w-[min(62vw,300px)]' : 'w-[85vw] max-w-[860px] lg:w-[70vw]',
                       on ? 'scale-100 opacity-100' : 'scale-[0.92] cursor-pointer opacity-45 hover:opacity-70',
                     )}
