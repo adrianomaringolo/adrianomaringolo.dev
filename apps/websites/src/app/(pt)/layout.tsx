@@ -7,7 +7,7 @@ import '../globals.css'
 export const metadata: Metadata = buildMetadata('pt-BR')
 
 export const viewport: Viewport = {
-  themeColor: '#f5f6f8',
+  themeColor: '#12154f',
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

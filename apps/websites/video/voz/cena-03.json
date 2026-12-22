@@ -1,0 +1,70 @@
+{
+  "text": "E dá para ser despejado. Conta bloqueada, alcance cortado, regra nova sem aviso. ",
+  "words": [
+    {
+      "w": "E",
+      "start": 0,
+      "end": 0.08
+    },
+    {
+      "w": "dá",
+      "start": 0.133,
+      "end": 0.24
+    },
+    {
+      "w": "para",
+      "start": 0.272,
+      "end": 0.4
+    },
+    {
+      "w": "ser",
+      "start": 0.46,
+      "end": 0.64
+    },
+    {
+      "w": "despejado.",
+      "start": 0.68,
+      "end": 1.36
+    },
+    {
+      "w": "Conta",
+      "start": 1.52,
+      "end": 2.32
+    },
+    {
+      "w": "bloqueada,",
+      "start": 2.343,
+      "end": 3.04
+    },
+    {
+      "w": "alcance",
+      "start": 3.12,
+      "end": 3.6
+    },
+    {
+      "w": "cortado,",
+      "start": 3.664,
+      "end": 4.32
+    },
+    {
+      "w": "regra",
+      "start": 4.453,
+      "end": 4.88
+    },
+    {
+      "w": "nova",
+      "start": 4.944,
+      "end": 5.2
+    },
+    {
+      "w": "sem",
+      "start": 5.26,
+      "end": 5.44
+    },
+    {
+      "w": "aviso.",
+      "start": 5.52,
+      "end": 7.52
+    }
+  ]
+}

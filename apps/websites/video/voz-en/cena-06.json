@@ -1,0 +1,100 @@
+{
+  "text": "Your website is a home of your own. You decide the blueprint, the finish, and the rules. No landlord. ",
+  "words": [
+    {
+      "w": "Your",
+      "start": 0,
+      "end": 0.08
+    },
+    {
+      "w": "website",
+      "start": 0.15,
+      "end": 0.64
+    },
+    {
+      "w": "is",
+      "start": 0.693,
+      "end": 0.8
+    },
+    {
+      "w": "a",
+      "start": 0.84,
+      "end": 0.88
+    },
+    {
+      "w": "home",
+      "start": 0.928,
+      "end": 1.12
+    },
+    {
+      "w": "of",
+      "start": 1.147,
+      "end": 1.2
+    },
+    {
+      "w": "your",
+      "start": 1.232,
+      "end": 1.36
+    },
+    {
+      "w": "own.",
+      "start": 1.44,
+      "end": 1.76
+    },
+    {
+      "w": "You",
+      "start": 1.9,
+      "end": 2.32
+    },
+    {
+      "w": "decide",
+      "start": 2.377,
+      "end": 2.72
+    },
+    {
+      "w": "the",
+      "start": 2.76,
+      "end": 2.88
+    },
+    {
+      "w": "blueprint,",
+      "start": 2.928,
+      "end": 3.76
+    },
+    {
+      "w": "the",
+      "start": 3.8,
+      "end": 3.92
+    },
+    {
+      "w": "finish,",
+      "start": 3.989,
+      "end": 4.72
+    },
+    {
+      "w": "and",
+      "start": 4.74,
+      "end": 4.8
+    },
+    {
+      "w": "the",
+      "start": 4.82,
+      "end": 4.88
+    },
+    {
+      "w": "rules.",
+      "start": 4.96,
+      "end": 6
+    },
+    {
+      "w": "No",
+      "start": 6.053,
+      "end": 6.16
+    },
+    {
+      "w": "landlord.",
+      "start": 6.222,
+      "end": 8.48
+    }
+  ]
+}

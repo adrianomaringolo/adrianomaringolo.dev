@@ -1,0 +1,5 @@
+
+# vídeo do produto: telas, takes de voz e renders (gerados)
+/video/build*/
+/video/output/
+/video/.env

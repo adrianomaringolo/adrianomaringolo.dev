@@ -1,0 +1,87 @@
+{
+  "nome": "casa-propria",
+  "formato": "16:9",
+  "model": "eleven_v3",
+  "voice_id": "dX7gRq1dIvLTgUaWpEFn",
+  "voice_name": "Rafael Valente (pt-BR, narrador)",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.2,
+    "use_speaker_boost": true
+  },
+  "sotaque": "",
+  "nota": "eleven_v3 ignora voice_settings.speed: o ritmo vem das tags ([warmly], [calmly]), das reticências e do respiro entre as cenas (gap + hold). Tags e reticências não vão para a legenda; o campo legenda tem a pontuação de leitura (mesmas palavras, na mesma ordem). Toda fala termina com [pause] ou [long pause] para a última palavra não sair cortada. Depois do voice.mjs, rode falas.mjs --auto.",
+  "gap": 1.0,
+  "lead": 1.0,
+  "tail": 4.4,
+  "music": {
+    "file": "/Users/adrianogomes/Projects/personal/adrianomaringolo.dev/instagram-reels/music/better-times-are-coming.mp3",
+    "volume": 0.13,
+    "start": 0,
+    "duck": "threshold=0.05:ratio=2.5:attack=80:release=700"
+  },
+  "icones": [],
+  "cenas": [
+    {
+      "id": "abertura",
+      "text": "Pense no seu negócio na internet... Ele mora de aluguel, ou numa casa que é sua? [pause]",
+      "legenda": "Pense no seu negócio na internet. Ele mora de aluguel, ou numa casa que é sua?",
+      "hold": 0.5
+    },
+    {
+      "id": "condominio",
+      "text": "A rede social é um condomínio. Você usa a estrutura pronta... mas segue as regras da administração. [pause]",
+      "legenda": "A rede social é um condomínio. Você usa a estrutura pronta, mas segue as regras da administração.",
+      "hold": 0.5
+    },
+    {
+      "id": "despejo",
+      "text": "E dá para ser despejado. Conta bloqueada, alcance cortado, regra nova sem aviso. [pause]",
+      "legenda": "E dá para ser despejado. Conta bloqueada, alcance cortado, regra nova sem aviso.",
+      "hold": 0.5
+    },
+    {
+      "id": "movimento",
+      "text": "Mas o condomínio tem movimento. É onde passa gente o dia inteiro... e onde descobrem você pela primeira vez. [pause]",
+      "legenda": "Mas o condomínio tem movimento. É onde passa gente o dia inteiro e onde descobrem você pela primeira vez.",
+      "hold": 0.4
+    },
+    {
+      "id": "muda",
+      "text": "Só que o movimento é emprestado. O prédio badalado de hoje... pode esvaziar amanhã. [pause]",
+      "legenda": "Só que o movimento é emprestado. O prédio badalado de hoje pode esvaziar amanhã.",
+      "hold": 0.5
+    },
+    {
+      "id": "casa",
+      "text": "O seu site é a casa própria. Você decide a planta, o acabamento e as regras. Sem síndico. [pause]",
+      "legenda": "O seu site é a casa própria. Você decide a planta, o acabamento e as regras. Sem síndico.",
+      "hold": 0.6
+    },
+    {
+      "id": "seguranca",
+      "text": "Domínio seu. Contatos seus. Conteúdo seu. Ninguém te expulsa. [pause]",
+      "legenda": "Domínio seu. Contatos seus. Conteúdo seu. Ninguém te expulsa.",
+      "hold": 0.5
+    },
+    {
+      "id": "jogada",
+      "text": "A jogada certa é usar o condomínio para trazer gente pra casa. A rede social atrai a visita... o site recebe, mostra o trabalho e fecha. [pause]",
+      "legenda": "A jogada certa é usar o condomínio para trazer gente pra casa. A rede social atrai a visita, o site recebe, mostra o trabalho e fecha.",
+      "hold": 0.6
+    },
+    {
+      "id": "fecho",
+      "text": "Alugue o espaço, se quiser... mas construa a sua casa. [long pause]",
+      "legenda": "Alugue o espaço, se quiser, mas construa a sua casa.",
+      "hold": 0.3
+    },
+    {
+      "id": "orcamento",
+      "text": "Quer fazer a sua presença digital sair do aluguel? [pause] Fale comigo... e peça o seu orçamento. [long pause]",
+      "legenda": "Quer fazer a sua presença digital sair do aluguel? Fale comigo e peça o seu orçamento.",
+      "hold": 0.5
+    }
+  ]
+}

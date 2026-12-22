@@ -1,0 +1,65 @@
+{
+  "text": "Except that traffic is borrowed. Today's hot building... can be empty tomorrow. ",
+  "words": [
+    {
+      "w": "Except",
+      "start": 0,
+      "end": 0.32
+    },
+    {
+      "w": "that",
+      "start": 0.352,
+      "end": 0.48
+    },
+    {
+      "w": "traffic",
+      "start": 0.55,
+      "end": 1.04
+    },
+    {
+      "w": "is",
+      "start": 1.12,
+      "end": 1.28
+    },
+    {
+      "w": "borrowed.",
+      "start": 1.333,
+      "end": 1.84
+    },
+    {
+      "w": "Today's",
+      "start": 1.96,
+      "end": 2.64
+    },
+    {
+      "w": "hot",
+      "start": 2.72,
+      "end": 2.96
+    },
+    {
+      "w": "building",
+      "start": 3.013,
+      "end": 4.08
+    },
+    {
+      "w": "can",
+      "start": 4.12,
+      "end": 4.24
+    },
+    {
+      "w": "be",
+      "start": 4.293,
+      "end": 4.4
+    },
+    {
+      "w": "empty",
+      "start": 4.48,
+      "end": 4.88
+    },
+    {
+      "w": "tomorrow.",
+      "start": 4.951,
+      "end": 5.68
+    }
+  ]
+}

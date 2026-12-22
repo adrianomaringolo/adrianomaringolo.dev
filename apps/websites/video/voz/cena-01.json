@@ -1,0 +1,85 @@
+{
+  "text": "Pense no seu negócio na internet... Ele mora de aluguel, ou numa casa que é sua? ",
+  "words": [
+    {
+      "w": "Pense",
+      "start": 0,
+      "end": 0.32
+    },
+    {
+      "w": "no",
+      "start": 0.347,
+      "end": 0.4
+    },
+    {
+      "w": "seu",
+      "start": 0.44,
+      "end": 0.56
+    },
+    {
+      "w": "negócio",
+      "start": 0.6,
+      "end": 1.04
+    },
+    {
+      "w": "na",
+      "start": 1.067,
+      "end": 1.12
+    },
+    {
+      "w": "internet",
+      "start": 1.2,
+      "end": 2.4
+    },
+    {
+      "w": "Ele",
+      "start": 2.44,
+      "end": 2.56
+    },
+    {
+      "w": "mora",
+      "start": 2.6,
+      "end": 2.8
+    },
+    {
+      "w": "de",
+      "start": 2.827,
+      "end": 2.88
+    },
+    {
+      "w": "aluguel,",
+      "start": 2.907,
+      "end": 3.44
+    },
+    {
+      "w": "ou",
+      "start": 3.573,
+      "end": 3.84
+    },
+    {
+      "w": "numa",
+      "start": 3.888,
+      "end": 4.08
+    },
+    {
+      "w": "casa",
+      "start": 4.144,
+      "end": 4.4
+    },
+    {
+      "w": "que",
+      "start": 4.44,
+      "end": 4.56
+    },
+    {
+      "w": "é",
+      "start": 4.68,
+      "end": 4.8
+    },
+    {
+      "w": "sua?",
+      "start": 4.86,
+      "end": 5.28
+    }
+  ]
+}

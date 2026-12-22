@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 
 export const segmentKeys = ['saude', 'alimentacao', 'comercio', 'startup', 'portfolio'] as const
 export type SegmentKey = (typeof segmentKeys)[number]
-export type PackageKey = 'site' | 'landing' | 'webapp'
+export type PackageKey = 'site' | 'landing' | 'webapp' | 'help'
 
 export interface Segment {
   key: SegmentKey
@@ -40,6 +40,8 @@ interface DemoContextType {
 }
 
 export const packageKeys = ['site', 'landing', 'webapp'] as const
+/** Options in the contact form: the packages plus "I don't know yet". */
+export const contactPackageKeys = [...packageKeys, 'help'] as const
 
 const DemoContext = createContext<DemoContextType | undefined>(undefined)
 
@@ -62,7 +64,7 @@ export function DemoProvider({ children }: { children: ReactNode }) {
   // needs no Suspense boundary and hydrates together with the rest of the page.
   useEffect(() => {
     const param = new URLSearchParams(window.location.search).get('pacote')
-    if (packageKeys.includes(param as PackageKey)) {
+    if ((packageKeys as readonly string[]).includes(param ?? '')) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setSelectedPackage(param as PackageKey)
     }

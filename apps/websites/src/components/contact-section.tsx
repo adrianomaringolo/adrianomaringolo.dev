@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale } from '@/hooks/use-locale'
-import { packageKeys, useDemo, type PackageKey } from '@/hooks/use-demo'
+import { contactPackageKeys, useDemo, type PackageKey } from '@/hooks/use-demo'
 import { cn } from '@/lib/utils'
 import { ArrowUpRight, Check, MessageCircle, Plus, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
@@ -48,8 +48,8 @@ export function ContactSection() {
   }
 
   const field =
-    'w-full rounded-lg border border-stage-line bg-stage-raised px-3.5 py-3 text-[15px] text-stage-ink outline-none transition-colors placeholder:text-stage-soft/60 focus:border-volt'
-  const label = 'mb-2 block text-sm text-stage-soft'
+    'w-full rounded-xl border-2 border-chalk/20 bg-ground-2 px-3.5 py-3 text-[15px] font-semibold text-chalk outline-none transition-colors placeholder:text-chalk/35 focus:border-saffron'
+  const label = 'mb-2 block text-sm font-bold text-chalk-soft'
   const headline = name.trim()
     ? t('contact.headlineNamed').replace('{name}', name.trim())
     : t('contact.headline')
@@ -57,31 +57,30 @@ export function ContactSection() {
   return (
     <section
       id="contato"
-      data-ground="stage"
       aria-labelledby="contact-heading"
-      className="on-stage bg-stage px-4 py-24 text-stage-ink [caret-color:var(--volt)] sm:px-6 lg:px-10 lg:py-32"
+      className="relative z-10 bg-[oklch(0.15_0.065_272)] px-4 py-24 text-chalk sm:px-6 lg:px-10 lg:py-32"
     >
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] lg:gap-20">
         <div className="flex flex-col">
           <h2
             id="contact-heading"
-            className="max-w-[14ch] text-[clamp(2.2rem,5vw,4.25rem)] leading-[1.0] font-semibold tracking-[-0.035em] break-words text-balance"
+            className="sign-type max-w-[14ch] text-[clamp(1.8rem,4.6vw,3.6rem)] leading-[1.06] break-words text-balance"
           >
             {headline}
           </h2>
-          <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-stage-soft">{t('contact.subline')}</p>
+          <p className="mt-6 max-w-[40ch] text-lg leading-relaxed text-chalk-soft">{t('contact.subline')}</p>
 
-          <div className="mt-10 border-t border-stage-line pt-8 lg:mt-auto">
-            <p className="text-sm text-stage-soft">{t('contact.whatsappPrompt')}</p>
+          <div className="mt-10 border-t-2 border-line pt-8 lg:mt-auto">
+            <p className="text-sm font-bold text-chalk-soft">{t('contact.whatsappPrompt')}</p>
             <a
               href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="group mt-3 inline-flex items-center gap-2.5 text-xl font-medium tracking-tight underline decoration-stage-line underline-offset-[6px] hover:decoration-volt"
+              className="group mt-3 inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight underline decoration-chalk/30 underline-offset-[6px] hover:decoration-saffron"
             >
-              <MessageCircle className="h-5 w-5 text-volt" />
+              <MessageCircle className="h-5 w-5 text-saffron" />
               {t('contact.whatsapp')}
-              <ArrowUpRight className="h-5 w-5 text-stage-soft transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="h-5 w-5 text-chalk-soft transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
           </div>
         </div>
@@ -109,17 +108,17 @@ export function ContactSection() {
 
           <fieldset>
             <legend className={label}>{t('contact.form.package')}</legend>
-            <div className="grid gap-2 sm:grid-cols-3">
-              {packageKeys.map((key) => {
+            <div className="grid gap-2 sm:grid-cols-2">
+              {contactPackageKeys.map((key) => {
                 const checked = selectedPackage === key
                 return (
                   <label
                     key={key}
                     className={cn(
-                      'flex cursor-pointer items-center gap-2.5 rounded-lg border px-3.5 py-3 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-volt',
+                      'flex cursor-pointer items-center gap-2.5 rounded-xl border-2 px-3.5 py-3 text-sm font-bold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-saffron',
                       checked
-                        ? 'border-volt bg-volt text-ink'
-                        : 'border-stage-line bg-stage-raised text-stage-ink hover:border-stage-soft',
+                        ? 'border-saffron bg-saffron text-enamel'
+                        : 'border-chalk/20 bg-ground-2 text-chalk hover:border-chalk/50',
                     )}
                   >
                     <input
@@ -134,10 +133,10 @@ export function ContactSection() {
                       aria-hidden
                       className={cn(
                         'flex h-4 w-4 shrink-0 items-center justify-center rounded-full border',
-                        checked ? 'border-ink bg-ink' : 'border-stage-soft',
+                        checked ? 'border-enamel bg-enamel' : 'border-chalk-soft',
                       )}
                     >
-                      {checked && <span className="h-1.5 w-1.5 rounded-full bg-volt" />}
+                      {checked && <span className="h-1.5 w-1.5 rounded-full bg-saffron" />}
                     </span>
                     {t(`packages.${key}.name`)}
                   </label>
@@ -156,10 +155,10 @@ export function ContactSection() {
                     <label
                       key={addon.key}
                       className={cn(
-                        'flex cursor-pointer items-center gap-2 rounded-full border px-3.5 py-2 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-volt',
+                        'flex cursor-pointer items-center gap-2 rounded-lg border-2 px-3.5 py-2 text-sm font-bold transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-saffron',
                         checked
-                          ? 'border-stage-ink bg-stage-ink text-stage'
-                          : 'border-stage-line bg-stage-raised text-stage-ink hover:border-stage-soft',
+                          ? 'border-chalk bg-chalk text-enamel'
+                          : 'border-chalk/20 bg-ground-2 text-chalk hover:border-chalk/50',
                       )}
                     >
                       <input
@@ -187,14 +186,14 @@ export function ContactSection() {
           <button
             type="submit"
             disabled={status === 'submitting'}
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-volt px-6 py-3.5 text-[15px] font-medium text-ink transition-[background-color,transform,opacity] duration-200 ease-out-expo hover:bg-volt-deep active:scale-[0.98] disabled:opacity-60 sm:w-auto"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-xl bg-saffron px-6 py-3.5 text-[15px] font-extrabold text-enamel transition-[background-color,transform,opacity] duration-200 ease-out-expo hover:bg-[oklch(0.88_0.17_82)] active:scale-[0.98] disabled:opacity-60 sm:w-auto"
           >
             {status === 'submitting' ? t('contact.form.submitting') : t('contact.form.submit')}
             <Send className="h-4 w-4" />
           </button>
 
           {status === 'success' && (
-            <p role="status" className="flex items-center gap-2 text-sm text-volt">
+            <p role="status" className="flex items-center gap-2 text-sm font-bold text-mint">
               <Check className="h-4 w-4" />
               {t('contact.form.success')}
             </p>
@@ -216,9 +215,11 @@ function buildWhatsappHref(
   selectedPackage: PackageKey | '',
   addonTitles: string[],
 ): string {
-  let message = selectedPackage
+  let message = selectedPackage === 'help'
+    ? t('contact.whatsappMessageHelp')
+    : selectedPackage
     ? t('contact.whatsappMessage').replace('{package}', t(`packages.${selectedPackage}.name`))
     : t('contact.whatsappMessageGeneric')
-  if (addonTitles.length) message += t('contact.whatsappAddons').replace('{addons}', addonTitles.join(', '))
+  if (selectedPackage !== 'help' && addonTitles.length) message += t('contact.whatsappAddons').replace('{addons}', addonTitles.join(', '))
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
 }

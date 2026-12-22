@@ -17,7 +17,10 @@
     "work": "Work",
     "contact": "Contact",
     "cta": "Get a quote",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "open": "Open menu",
+    "close": "Close menu",
+    "menu": "Menu"
   },
   "hero": {
     "availability": "Booking new projects",
@@ -42,12 +45,20 @@
         "description": "Scope, deadline and price fixed in writing, before a single line of code."
       },
       {
+        "title": "Planning and prototyping",
+        "description": "Before building, we draw the site's floor plan together: page map, screens and flows. You review, ask for changes and create with me before any code."
+      },
+      {
         "title": "Development",
         "description": "Built in stages, with review points along the way. You follow along instead of getting a surprise at the end."
       },
       {
         "title": "Live",
         "description": "Domain and HTTPS configured and the site published. After launch, I stay on through the monthly hosting and maintenance package."
+      },
+      {
+        "title": "Get visitors",
+        "description": "With the site live, the people looking for your business find you and get in touch. Your shop starts to shine among the others."
       }
     ],
     "brief": {
@@ -71,7 +82,15 @@
     "launchedDetail": "Hosting, domain and HTTPS configured",
     "demoLabel": "Demo",
     "closing": "This is just a small example. Yours will be one of a kind, made to look like you.",
-    "closingCta": "Get a quote"
+    "closingCta": "Get a quote",
+    "planning": {
+      "map": "Site and page map",
+      "proto": "Screen prototype",
+      "approve": "You review and adjust with me",
+      "title": "Project plan",
+      "note": "Draft to review",
+      "stamp": "APPROVED"
+    }
   },
   "why": {
     "headline": "Why have a website of your own?",
@@ -119,7 +138,7 @@
       {
         "key": "maintenance",
         "question": "What is the monthly maintenance package?",
-        "answer": "It's what keeps your site online and working after launch: hosting plus fixes for bugs and one-off problems. If something stops working, I fix it. New development, such as pages, features or layout changes, is not part of the package and is quoted separately. It costs R$\u00a035/month for landing pages and R$\u00a045/month for business websites. For web apps, it is defined together with the scope."
+        "answer": "It's what keeps your site online and working after launch: hosting plus fixes for bugs and one-off problems. If something stops working, I fix it. New development, such as pages, features or layout changes, is not part of the package and is quoted separately. It costs R$ 35/month for landing pages and R$ 45/month for business websites. For web apps, it is defined together with the scope."
       },
       {
         "key": "domain",
@@ -275,8 +294,7 @@
         "Delivered in 1 to 3 weeks",
         "Contact form and WhatsApp built in"
       ],
-      "cta": "See packages",
-      "imageAlt": "Grocery store owner opening the shop door in the morning"
+      "cta": "See packages"
     },
     "company": {
       "title": "For companies and startups",
@@ -286,11 +304,33 @@
         "Tested, documented code",
         "Support after launch"
       ],
-      "cta": "Talk about a system",
-      "imageAlt": "Two people planning software screens on a whiteboard"
-    }
+      "cta": "Talk about a system"
+    },
+    "sliderLabel": "How big is your project?",
+    "from": "Bakery",
+    "to": "Startup",
+    "layers": [
+      {
+        "name": "Page",
+        "hint": "Who you are, what you do and where you are"
+      },
+      {
+        "name": "Contact",
+        "hint": "Form and WhatsApp bringing in customers"
+      },
+      {
+        "name": "Accounts and data",
+        "hint": "Login, database and API"
+      },
+      {
+        "name": "Business rules",
+        "hint": "A dashboard and flows that are only yours"
+      }
+    ],
+    "layerAria": "Layer {n} of 4: {name}"
   },
   "packages": {
+    "help": { "name": "Not sure yet, I need help" },
     "headline": "Reference pricing on the table, from the start",
     "subline": "Each package starts from a fixed scope. After launch, hosting and maintenance are covered by a monthly package. If your project is different, we adjust it in conversation.",
     "disclaimer": "* Reference values, subject to confirmation based on project scope.",
@@ -298,7 +338,7 @@
       "name": "Business website",
       "tagline": "For companies and professionals to present themselves with credibility",
       "price": "from R$ 1,597*",
-      "maintenance": "+ R$\u00a045/month maintenance",
+      "maintenance": "+ R$ 45/month maintenance",
       "features": [
         "Up to 5 pages (home, about, services, contact + 1)",
         "Design built around your content",
@@ -311,7 +351,7 @@
       "name": "Landing page",
       "tagline": "To convert traffic from a specific campaign or product",
       "price": "from R$ 987*",
-      "maintenance": "+ R$\u00a035/month maintenance",
+      "maintenance": "+ R$ 35/month maintenance",
       "features": [
         "Single page, focused on one conversion",
         "Copy and structure built for conversion",
@@ -406,8 +446,26 @@
           "key": "tracking",
           "title": "Conversion tracking",
           "description": "Google Tag Manager set up with the conversions that matter: WhatsApp clicks, form submissions, Google Ads and Meta Pixel."
+        },
+        {
+          "key": "video",
+          "title": "Corporate video",
+          "description": "A short animated video, with narration, to introduce your business on your site and social networks."
+        },
+        {
+          "key": "brand",
+          "title": "Brand guidelines",
+          "description": "Your visual identity organized into a simple guide: logo, colors, fonts and usage rules, so everything looks consistent."
         }
       ]
+    },
+    "summary": {
+      "title": "Your order",
+      "empty": "Pick a package by clicking a building above.",
+      "addons": "Add-ons",
+      "cta": "Send this order",
+      "select": "Choose",
+      "selected": "Chosen"
     }
   },
   "instagram": {
@@ -421,35 +479,82 @@
     ],
     "cta": "Follow on Instagram"
   },
+  "video": {
+    "headline": "Your website is a home. Social media is rent",
+    "subline": "In a minute and a half, see why your business needs an address of its own, and how to use social media to bring people to it.",
+    "cta": "Request a quote",
+    "play": "Watch the video",
+    "note": "Narrated and captioned in English."
+  },
   "proof": {
+    "prev": "Previous project",
+    "next": "Next project",
     "headline": "Sites that are already live",
-    "subline": "Real projects, real clients. Click through and browse them.",
+    "subline": "Real projects, for clients and my own. Click through and browse them.",
     "items": [
+      {
+        "key": "akalma",
+        "title": "Akalma",
+        "kind": "Institutional site · in development",
+        "description": "Integrative therapies website built around the brand's wheel of five elements: interactive home, guided breathing with narration and a direct WhatsApp invitation.",
+        "url": "https://akalmaluz-website.vercel.app",
+        "mobile": true
+      },
       {
         "key": "yane",
         "title": "Yane Leitão",
         "kind": "Business website",
         "description": "Site for a personal chef specialized in functional food, with a gallery, detailed services and an intake form that qualifies leads.",
-        "url": "https://yaneleitao.com.br"
+        "url": "https://yaneleitao.com.br",
+        "mobile": true
       },
       {
-        "key": "golaser",
-        "title": "GoLaser Barão Geraldo",
+        "key": "loja",
+        "title": "Loja da Morada",
         "kind": "Business website",
-        "description": "Site for an aesthetics clinic with over 17 treatment protocols organized in tabs and conversion tracking.",
-        "url": "https://golaserbaraogeraldo.com.br"
+        "description": "Website for the charity shop of Morada Espírita in Campinas, Brazil: it answers \"what do they sell, when are they open and where are they\", with a page-flip Christmas catalog and a campaign page.",
+        "url": "https://loja.morada.org.br",
+        "mobile": true
       },
       {
         "key": "gota",
         "title": "Gota de Cura",
         "kind": "Web app",
         "description": "Volunteer project: catalog, ordering system and management panel for a non-profit aromatherapy initiative.",
-        "url": "https://www.gotadecura.com.br"
+        "url": "https://www.gotadecura.com.br",
+        "mobile": true
+      },
+      {
+        "key": "taskmate",
+        "title": "Taskmate",
+        "kind": "Web app · own product",
+        "description": "Task manager with natural-language capture, board and calendar. No account and no server, it even works offline.",
+        "url": "https://get-taskmate.web.app/produto/",
+        "mobile": true
+      },
+      {
+        "key": "amigo",
+        "title": "Amigo do Bolso",
+        "kind": "Web app · client Dolfyn",
+        "description": "Free spending-control app for phones: each category raises a blue, yellow or red flag. No spreadsheet.",
+        "url": "https://amigodobolso.dolfyn.com.br/produto",
+        "mobile": true
+      },
+      {
+        "key": "golaser",
+        "title": "GoLaser Barão Geraldo",
+        "kind": "Business website",
+        "description": "Site for an aesthetics clinic with over 17 treatment protocols organized in tabs and conversion tracking.",
+        "url": "https://golaserbaraogeraldo.com.br",
+        "mobile": true
       }
     ],
     "visit": "Visit site",
     "screenshotAlt": "Home page of the {title} website",
-    "cta": "See the full portfolio"
+    "cta": "See the full portfolio",
+    "desktop": "Desktop",
+    "mobile": "Phone",
+    "bigCta": "See every project in my portfolio"
   },
   "contact": {
     "headline": "Shall we get your project live?",
@@ -471,11 +576,22 @@
     "whatsapp": "Message on WhatsApp",
     "whatsappMessage": "Hi! I found your site and I'd like a quote for {package}.",
     "whatsappAddons": " I'm also interested in: {addons}.",
+    "whatsappMessageHelp": "Hi! I came from the website, I'm not sure which package fits me and I need help choosing.",
     "whatsappMessageGeneric": "Hi! I found your site and I'd like a quote."
   },
   "footer": {
     "tagline": "Custom websites and systems, delivered by someone who is also a software engineer.",
     "rights": "All rights reserved.",
     "portfolio": "Personal portfolio"
+  },
+  "street": {
+    "placeholder": "YOUR BUSINESS HERE",
+    "shops": ["BAKERY", "PHARMACY", "FLOWERS", "BARBER", "STATIONERY", "MARKET"],
+    "plan": "BLUEPRINT",
+    "stamp": "APPROVED",
+    "open": "OPEN",
+    "progress": "Build progress",
+    "stepsLabel": "Project steps",
+    "streetLabel": "Model of a shopping street with an empty lot that becomes your business's shop"
   }
 }

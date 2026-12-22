@@ -1,0 +1,85 @@
+{
+  "text": "And you can be evicted. Account blocked, reach cut off, a new rule with no warning. ",
+  "words": [
+    {
+      "w": "And",
+      "start": 0,
+      "end": 0.08
+    },
+    {
+      "w": "you",
+      "start": 0.12,
+      "end": 0.24
+    },
+    {
+      "w": "can",
+      "start": 0.28,
+      "end": 0.4
+    },
+    {
+      "w": "be",
+      "start": 0.427,
+      "end": 0.48
+    },
+    {
+      "w": "evicted.",
+      "start": 0.56,
+      "end": 1.48
+    },
+    {
+      "w": "Account",
+      "start": 1.525,
+      "end": 1.84
+    },
+    {
+      "w": "blocked,",
+      "start": 1.9,
+      "end": 2.32
+    },
+    {
+      "w": "reach",
+      "start": 2.4,
+      "end": 2.8
+    },
+    {
+      "w": "cut",
+      "start": 2.86,
+      "end": 3.04
+    },
+    {
+      "w": "off,",
+      "start": 3.12,
+      "end": 3.76
+    },
+    {
+      "w": "a",
+      "start": 3.8,
+      "end": 3.84
+    },
+    {
+      "w": "new",
+      "start": 3.92,
+      "end": 4.16
+    },
+    {
+      "w": "rule",
+      "start": 4.24,
+      "end": 4.56
+    },
+    {
+      "w": "with",
+      "start": 4.624,
+      "end": 4.88
+    },
+    {
+      "w": "no",
+      "start": 4.933,
+      "end": 5.04
+    },
+    {
+      "w": "warning.",
+      "start": 5.1,
+      "end": 5.56
+    }
+  ]
+}

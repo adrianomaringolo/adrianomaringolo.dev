@@ -1,0 +1,70 @@
+{
+  "text": "Rent the space if you like... but build a home of your own. ",
+  "words": [
+    {
+      "w": "Rent",
+      "start": 0,
+      "end": 0.24
+    },
+    {
+      "w": "the",
+      "start": 0.26,
+      "end": 0.32
+    },
+    {
+      "w": "space",
+      "start": 0.387,
+      "end": 0.72
+    },
+    {
+      "w": "if",
+      "start": 0.773,
+      "end": 0.88
+    },
+    {
+      "w": "you",
+      "start": 0.9,
+      "end": 0.96
+    },
+    {
+      "w": "like",
+      "start": 1.04,
+      "end": 1.92
+    },
+    {
+      "w": "but",
+      "start": 1.96,
+      "end": 2.08
+    },
+    {
+      "w": "build",
+      "start": 2.133,
+      "end": 2.4
+    },
+    {
+      "w": "a",
+      "start": 2.48,
+      "end": 2.56
+    },
+    {
+      "w": "home",
+      "start": 2.608,
+      "end": 2.8
+    },
+    {
+      "w": "of",
+      "start": 2.827,
+      "end": 2.88
+    },
+    {
+      "w": "your",
+      "start": 2.912,
+      "end": 3.04
+    },
+    {
+      "w": "own.",
+      "start": 3.12,
+      "end": 3.44
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "text": "O seu site é a casa própria. Você decide a planta, o acabamento e as regras. Sem síndico. ",
+  "words": [
+    {
+      "w": "O",
+      "start": 0,
+      "end": 0.08
+    },
+    {
+      "w": "seu",
+      "start": 0.14,
+      "end": 0.32
+    },
+    {
+      "w": "site",
+      "start": 0.432,
+      "end": 0.88
+    },
+    {
+      "w": "é",
+      "start": 0.96,
+      "end": 1.04
+    },
+    {
+      "w": "a",
+      "start": 1.08,
+      "end": 1.12
+    },
+    {
+      "w": "casa",
+      "start": 1.2,
+      "end": 1.52
+    },
+    {
+      "w": "própria.",
+      "start": 1.584,
+      "end": 2.16
+    },
+    {
+      "w": "Você",
+      "start": 2.32,
+      "end": 2.96
+    },
+    {
+      "w": "decide",
+      "start": 3.006,
+      "end": 3.28
+    },
+    {
+      "w": "a",
+      "start": 3.32,
+      "end": 3.36
+    },
+    {
+      "w": "planta,",
+      "start": 3.417,
+      "end": 4.08
+    },
+    {
+      "w": "o",
+      "start": 4.12,
+      "end": 4.16
+    },
+    {
+      "w": "acabamento",
+      "start": 4.224,
+      "end": 4.96
+    },
+    {
+      "w": "e",
+      "start": 5.08,
+      "end": 5.2
+    },
+    {
+      "w": "as",
+      "start": 5.253,
+      "end": 5.36
+    },
+    {
+      "w": "regras.",
+      "start": 5.413,
+      "end": 6.08
+    },
+    {
+      "w": "Sem",
+      "start": 6.2,
+      "end": 6.56
+    },
+    {
+      "w": "síndico.",
+      "start": 6.64,
+      "end": 8.48
+    }
+  ]
+}

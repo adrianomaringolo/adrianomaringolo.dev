@@ -1,0 +1,85 @@
+{
+  "text": "Quer fazer a sua presença digital sair do aluguel? Fale comigo... e peça o seu orçamento. ",
+  "words": [
+    {
+      "w": "Quer",
+      "start": 0,
+      "end": 0.08
+    },
+    {
+      "w": "fazer",
+      "start": 0.133,
+      "end": 0.4
+    },
+    {
+      "w": "a",
+      "start": 0.44,
+      "end": 0.48
+    },
+    {
+      "w": "sua",
+      "start": 0.54,
+      "end": 0.72
+    },
+    {
+      "w": "presença",
+      "start": 0.768,
+      "end": 1.2
+    },
+    {
+      "w": "digital",
+      "start": 1.27,
+      "end": 1.76
+    },
+    {
+      "w": "sair",
+      "start": 1.84,
+      "end": 2.16
+    },
+    {
+      "w": "do",
+      "start": 2.187,
+      "end": 2.24
+    },
+    {
+      "w": "aluguel?",
+      "start": 2.267,
+      "end": 3.56
+    },
+    {
+      "w": "Fale",
+      "start": 4.467,
+      "end": 4.64
+    },
+    {
+      "w": "comigo",
+      "start": 4.7,
+      "end": 5.6
+    },
+    {
+      "w": "e",
+      "start": 5.64,
+      "end": 5.68
+    },
+    {
+      "w": "peça",
+      "start": 5.76,
+      "end": 6.08
+    },
+    {
+      "w": "o",
+      "start": 6.12,
+      "end": 6.16
+    },
+    {
+      "w": "seu",
+      "start": 6.22,
+      "end": 6.4
+    },
+    {
+      "w": "orçamento.",
+      "start": 6.453,
+      "end": 8.08
+    }
+  ]
+}

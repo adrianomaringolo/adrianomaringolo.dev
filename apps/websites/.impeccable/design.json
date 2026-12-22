@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T04:45:15.064669+00:00",
+  "title": "Design System: Adriano Maringolo / websites",
+  "extensions": {
+    "colorMeta": {
+      "saffron": {
+        "role": "primary",
+        "displayName": "Lit-Window Saffron",
+        "canonical": "oklch(0.83 0.17 80)",
+        "tonalRamp": [
+          "oklch(0.15 0.17 80)",
+          "oklch(0.25 0.17 80)",
+          "oklch(0.35 0.17 80)",
+          "oklch(0.45 0.17 80)",
+          "oklch(0.55 0.17 80)",
+          "oklch(0.65 0.17 80)",
+          "oklch(0.80 0.17 80)",
+          "oklch(0.95 0.17 80)"
+        ]
+      },
+      "tomato": {
+        "role": "secondary",
+        "displayName": "Awning Tomato",
+        "canonical": "oklch(0.68 0.2 33)",
+        "tonalRamp": [
+          "oklch(0.15 0.2 33)",
+          "oklch(0.25 0.2 33)",
+          "oklch(0.35 0.2 33)",
+          "oklch(0.45 0.2 33)",
+          "oklch(0.55 0.2 33)",
+          "oklch(0.65 0.2 33)",
+          "oklch(0.80 0.2 33)",
+          "oklch(0.95 0.2 33)"
+        ]
+      },
+      "mint": {
+        "role": "secondary",
+        "displayName": "Mint Enamel",
+        "canonical": "oklch(0.8 0.15 165)",
+        "tonalRamp": [
+          "oklch(0.15 0.15 165)",
+          "oklch(0.25 0.15 165)",
+          "oklch(0.35 0.15 165)",
+          "oklch(0.45 0.15 165)",
+          "oklch(0.55 0.15 165)",
+          "oklch(0.65 0.15 165)",
+          "oklch(0.80 0.15 165)",
+          "oklch(0.95 0.15 165)"
+        ]
+      },
+      "pink": {
+        "role": "secondary",
+        "displayName": "Pink Enamel",
+        "canonical": "oklch(0.76 0.16 355)",
+        "tonalRamp": [
+          "oklch(0.15 0.16 355)",
+          "oklch(0.25 0.16 355)",
+          "oklch(0.35 0.16 355)",
+          "oklch(0.45 0.16 355)",
+          "oklch(0.55 0.16 355)",
+          "oklch(0.65 0.16 355)",
+          "oklch(0.80 0.16 355)",
+          "oklch(0.95 0.16 355)"
+        ]
+      },
+      "cyan": {
+        "role": "secondary",
+        "displayName": "Cyan Enamel",
+        "canonical": "oklch(0.8 0.12 220)",
+        "tonalRamp": [
+          "oklch(0.15 0.12 220)",
+          "oklch(0.25 0.12 220)",
+          "oklch(0.35 0.12 220)",
+          "oklch(0.45 0.12 220)",
+          "oklch(0.55 0.12 220)",
+          "oklch(0.65 0.12 220)",
+          "oklch(0.80 0.12 220)",
+          "oklch(0.95 0.12 220)"
+        ]
+      },
+      "violet": {
+        "role": "secondary",
+        "displayName": "Violet Enamel",
+        "canonical": "oklch(0.65 0.18 285)",
+        "tonalRamp": [
+          "oklch(0.15 0.18 285)",
+          "oklch(0.25 0.18 285)",
+          "oklch(0.35 0.18 285)",
+          "oklch(0.45 0.18 285)",
+          "oklch(0.55 0.18 285)",
+          "oklch(0.65 0.18 285)",
+          "oklch(0.80 0.18 285)",
+          "oklch(0.95 0.18 285)"
+        ]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Night Pavement",
+        "canonical": "oklch(0.19 0.07 272)",
+        "tonalRamp": [
+          "oklch(0.15 0.07 272)",
+          "oklch(0.25 0.07 272)",
+          "oklch(0.35 0.07 272)",
+          "oklch(0.45 0.07 272)",
+          "oklch(0.55 0.07 272)",
+          "oklch(0.65 0.07 272)",
+          "oklch(0.80 0.07 272)",
+          "oklch(0.95 0.07 272)"
+        ]
+      },
+      "ground-deep": {
+        "role": "neutral",
+        "displayName": "Deep Pavement",
+        "canonical": "oklch(0.155 0.06 272)",
+        "tonalRamp": [
+          "oklch(0.15 0.06 272)",
+          "oklch(0.25 0.06 272)",
+          "oklch(0.35 0.06 272)",
+          "oklch(0.45 0.06 272)",
+          "oklch(0.55 0.06 272)",
+          "oklch(0.65 0.06 272)",
+          "oklch(0.80 0.06 272)",
+          "oklch(0.95 0.06 272)"
+        ]
+      },
+      "enamel": {
+        "role": "neutral",
+        "displayName": "Enamel Board",
+        "canonical": "oklch(0.17 0.07 275)",
+        "tonalRamp": [
+          "oklch(0.15 0.07 275)",
+          "oklch(0.25 0.07 275)",
+          "oklch(0.35 0.07 275)",
+          "oklch(0.45 0.07 275)",
+          "oklch(0.55 0.07 275)",
+          "oklch(0.65 0.07 275)",
+          "oklch(0.80 0.07 275)",
+          "oklch(0.95 0.07 275)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Kerb Line",
+        "canonical": "oklch(0.36 0.08 275)",
+        "tonalRamp": [
+          "oklch(0.15 0.08 275)",
+          "oklch(0.25 0.08 275)",
+          "oklch(0.35 0.08 275)",
+          "oklch(0.45 0.08 275)",
+          "oklch(0.55 0.08 275)",
+          "oklch(0.65 0.08 275)",
+          "oklch(0.80 0.08 275)",
+          "oklch(0.95 0.08 275)"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Chalk",
+        "canonical": "oklch(0.965 0.03 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.03 85)",
+          "oklch(0.25 0.03 85)",
+          "oklch(0.35 0.03 85)",
+          "oklch(0.45 0.03 85)",
+          "oklch(0.55 0.03 85)",
+          "oklch(0.65 0.03 85)",
+          "oklch(0.80 0.03 85)",
+          "oklch(0.95 0.03 85)"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "canonical": "oklch(0.96 0.035 85)",
+        "tonalRamp": [
+          "oklch(0.15 0.035 85)",
+          "oklch(0.25 0.035 85)",
+          "oklch(0.35 0.035 85)",
+          "oklch(0.45 0.035 85)",
+          "oklch(0.55 0.035 85)",
+          "oklch(0.65 0.035 85)",
+          "oklch(0.80 0.035 85)",
+          "oklch(0.95 0.035 85)"
+        ]
+      },
+      "cream-ink": {
+        "role": "neutral",
+        "displayName": "Cream Ink",
+        "canonical": "oklch(0.2 0.06 275)",
+        "tonalRamp": [
+          "oklch(0.15 0.06 275)",
+          "oklch(0.25 0.06 275)",
+          "oklch(0.35 0.06 275)",
+          "oklch(0.45 0.06 275)",
+          "oklch(0.55 0.06 275)",
+          "oklch(0.65 0.06 275)",
+          "oklch(0.80 0.06 275)",
+          "oklch(0.95 0.06 275)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "sign": {
+        "displayName": "Sign",
+        "purpose": "Bungee section headings painted as signage."
+      },
+      "sign-small": {
+        "displayName": "Sign Small",
+        "purpose": "Package names, process headline, business-name input."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Hero statement on cream board."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions, 44-46ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, chips, nav, form labels."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sign-lift",
+        "value": "0 22px 40px -22px oklch(0.05 0.05 275 / 0.9)",
+        "purpose": "Enamel and cream boards."
+      },
+      {
+        "name": "frame-lift",
+        "value": "0 28px 50px -24px oklch(0.04 0.05 275)",
+        "purpose": "Screenshot and photo frames."
+      },
+      {
+        "name": "keyline",
+        "value": "inset 0 0 0 3px var(--enamel), inset 0 0 0 5px oklch(0.96 0.035 85 / 0.85)",
+        "purpose": "Painted inner line of enamel signs."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All entrances and state transitions."
+      },
+      {
+        "name": "hero-rise",
+        "value": "0.9s ease-out-expo, translateY(16px)",
+        "purpose": "Hero boards enter."
+      },
+      {
+        "name": "step-in",
+        "value": "0.55s ease-out-expo, translateY(10px)",
+        "purpose": "Process step content swap."
+      },
+      {
+        "name": "reveal",
+        "value": "0.8s ease-out-expo, translateY(22px)",
+        "purpose": "Solid sections on scroll; disabled under reduced motion."
+      },
+      {
+        "name": "bulb-blink",
+        "value": "2.4s steps(1) infinite, opacity 1 to 0.35",
+        "purpose": "Availability bulb."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Saffron action button.",
+      "html": "<button class=\"ds-btn\">Pedir proposta</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:8px;background:var(--saffron);color:var(--enamel);font:800 16px Figtree,sans-serif;padding:14px 24px;border:0;border-radius:12px;cursor:pointer;transition:background-color .2s cubic-bezier(.16,1,.3,1),transform .2s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:oklch(0.88 0.17 82)}.ds-btn:active{transform:scale(.98)}.ds-btn:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}"
+    },
+    {
+      "name": "Segment Chip",
+      "kind": "chip",
+      "refersTo": "chip-segment",
+      "description": "Segment picker; selected fills with enamel colour.",
+      "html": "<div class=\"ds-chips\"><button class=\"ds-chip\">Saude</button><button class=\"ds-chip ds-on\" aria-pressed=\"true\">Comercio</button></div>",
+      "css": ".ds-chips{display:flex;gap:8px}.ds-chip{font:700 14px Figtree,sans-serif;color:var(--chalk);background:transparent;border:2px solid oklch(0.965 0.03 85/.2);border-radius:8px;padding:8px 14px;cursor:pointer;transition:border-color .2s}.ds-chip:hover{border-color:oklch(0.965 0.03 85/.6)}.ds-chip.ds-on{background:var(--pink);color:var(--enamel);border-color:transparent}.ds-chip:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}"
+    },
+    {
+      "name": "Enamel Sign",
+      "kind": "card",
+      "refersTo": "sign-board",
+      "description": "Dark signboard with painted keyline.",
+      "html": "<div class=\"ds-sign\"><h3>Site</h3></div>",
+      "css": ".ds-sign{background:var(--enamel);color:var(--chalk);border-radius:1.1rem;padding:20px;text-align:center;box-shadow:inset 0 0 0 3px var(--enamel),inset 0 0 0 5px oklch(0.96 0.035 85/.85),0 22px 40px -22px oklch(0.05 0.05 275/.9)}.ds-sign h3{margin:0;font:400 20px Bungee,'Arial Black',sans-serif;text-transform:uppercase;color:var(--saffron)}"
+    },
+    {
+      "name": "Shopfront Package",
+      "kind": "card",
+      "refersTo": "sign-board-cream",
+      "description": "Sign, awning and cream board stacked like a shop.",
+      "html": "<div class=\"ds-shop\"><div class=\"ds-top\">Landing</div><div class=\"ds-awn\"></div><div class=\"ds-body\">Descricao do pacote</div></div>",
+      "css": ".ds-top{background:var(--enamel);color:var(--saffron);font:400 18px Bungee,'Arial Black',sans-serif;text-transform:uppercase;text-align:center;padding:16px;border-radius:1.1rem 1.1rem 0 0}.ds-awn{height:34px;background:repeating-linear-gradient(90deg,var(--tomato) 0 34px,var(--cream) 34px 68px);-webkit-mask:radial-gradient(circle 17px at 17px 100%,#000 98%,transparent) 0 100%/34px 17px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 16px) no-repeat;mask:radial-gradient(circle 17px at 17px 100%,#000 98%,transparent) 0 100%/34px 17px repeat-x,linear-gradient(#000 0 0) 0 0/100% calc(100% - 16px) no-repeat}.ds-body{background:var(--cream);color:var(--cream-ink);padding:24px;border-radius:0 0 1.1rem 1.1rem;font:600 15px Figtree,sans-serif}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Deep pavement field; border turns saffron on focus.",
+      "html": "<input class=\"ds-input\" placeholder=\"Seu nome\">",
+      "css": ".ds-input{width:100%;box-sizing:border-box;background:var(--ground-deep);color:var(--chalk);font:600 15px Figtree,sans-serif;border:2px solid oklch(0.965 0.03 85/.2);border-radius:12px;padding:12px 14px;outline:none;caret-color:var(--saffron);transition:border-color .2s}.ds-input::placeholder{color:oklch(0.965 0.03 85/.35)}.ds-input:focus{border-color:var(--saffron)}"
+    },
+    {
+      "name": "Street Nav Item",
+      "kind": "nav",
+      "refersTo": "button-primary",
+      "description": "Street-number badge plus label.",
+      "html": "<a class=\"ds-nav\" href=\"#\"><span>200</span>Pacotes</a>",
+      "css": ".ds-nav{display:inline-flex;align-items:baseline;gap:6px;font:700 14px Figtree,sans-serif;color:oklch(0.965 0.03 85/.9);text-decoration:none}.ds-nav span{font-size:11px;font-weight:800;color:var(--saffron);background:oklch(0.965 0.03 85/.1);border-radius:4px;padding:2px 6px;font-variant-numeric:tabular-nums}.ds-nav:hover{color:var(--chalk)}.ds-nav:hover span{background:var(--saffron);color:var(--enamel)}.ds-nav:focus-visible{outline:3px solid var(--saffron);outline-offset:3px}"
+    },
+    {
+      "name": "Info Panel",
+      "kind": "card",
+      "refersTo": "info-card",
+      "description": "Bordered flat panel for lists and add-ons.",
+      "html": "<div class=\"ds-panel\"><strong>Blog</strong><p>Descricao.</p></div>",
+      "css": ".ds-panel{background:var(--ground);color:var(--chalk);border:2px solid var(--line);border-radius:16px;padding:20px;font-family:Figtree,sans-serif}.ds-panel p{margin:8px 0 0;color:var(--chalk-soft);font-size:15px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Street at Blue Hour",
+    "overview": "The page is a Brazilian commercial street seen as a tilt-shift miniature, after dusk. Sky and night pavement are deep indigo; everything that speaks sits on a shopfront: enamel signboards with a painted keyline, cream boards, striped scalloped awnings. Saffron is the lit window and marks what is open or actionable.",
+    "keyCharacteristics": [
+      "Dark indigo ground, tinted neutrals only.",
+      "Saffron is the single action colour.",
+      "Signs and awnings are the container vocabulary.",
+      "Gentle expo-out motion; reduced motion collapses it."
+    ],
+    "rules": [
+      {
+        "name": "The Lit Window Rule",
+        "body": "Saffron means open or actionable. Never use it as decoration on something inert.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Neutral Rule",
+        "body": "No neutral is achromatic; dark neutrals lean indigo, light ones lean warm cream.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signboard Only Rule",
+        "body": "Bungee appears where something is painted on a sign, never in running text or buttons.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight-Not-Size Rule",
+        "body": "Hierarchy inside body copy comes from Figtree weight and colour, not extra sizes.",
+        "section": "typography"
+      },
+      {
+        "name": "The Painted Keyline Rule",
+        "body": "Signs are edged by an inset inner line, never an outer stroke.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Soft Shadow Rule",
+        "body": "Shadows are diffuse and offset downward only; no hard offset shadows.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do put content on a sign, cream board or solid indigo section, never as loose text over the canvas.",
+      "Do reserve saffron for actions, focus, selection and lit things.",
+      "Do use Bungee only for painted signage; use Figtree 700-800 for everything else.",
+      "Do give each new shopfront-like item its own awning colour from the enamel set and a different vertical offset.",
+      "Do use ease-out-expo at 200-900ms, and make any new animation collapse under prefers-reduced-motion.",
+      "Do show state with border or fill change plus aria-pressed/aria-current, not colour alone."
+    ],
+    "donts": [
+      "Don't use pure black, pure white or an untinted grey.",
+      "Don't letter paragraphs or buttons in Bungee.",
+      "Don't use glass or blurred panels for content; blur belongs to the tilt-shift bands and the solid header only.",
+      "Don't use a hard offset shadow or a thick outer border on signs.",
+      "Don't colour inert decoration saffron."
+    ]
+  }
+}

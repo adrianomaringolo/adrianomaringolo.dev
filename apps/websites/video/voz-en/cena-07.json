@@ -1,0 +1,60 @@
+{
+  "text": "Your domain. Your contacts. Your content. Nobody can kick you out. ",
+  "words": [
+    {
+      "w": "Your",
+      "start": 0,
+      "end": 0.16
+    },
+    {
+      "w": "domain.",
+      "start": 0.229,
+      "end": 0.72
+    },
+    {
+      "w": "Your",
+      "start": 0.832,
+      "end": 1.28
+    },
+    {
+      "w": "contacts.",
+      "start": 1.36,
+      "end": 2.08
+    },
+    {
+      "w": "Your",
+      "start": 2.16,
+      "end": 2.48
+    },
+    {
+      "w": "content.",
+      "start": 2.56,
+      "end": 3.2
+    },
+    {
+      "w": "Nobody",
+      "start": 3.303,
+      "end": 3.92
+    },
+    {
+      "w": "can",
+      "start": 3.98,
+      "end": 4.16
+    },
+    {
+      "w": "kick",
+      "start": 4.208,
+      "end": 4.4
+    },
+    {
+      "w": "you",
+      "start": 4.44,
+      "end": 4.56
+    },
+    {
+      "w": "out.",
+      "start": 4.62,
+      "end": 6.08
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Seu site é uma casa. A rede social é aluguel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500..800&family=Bungee&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!--
+  Animação no estilo da rua do site (hora azul, low-poly), sincronizada com a
+  narração: uma timeline GSAP pausada (build/timeline.js) que o render.mjs
+  posiciona quadro a quadro. ?t=12.5 abre parado; ?play toca com áudio;
+  ?captions=0 sem legenda queimada.
+-->
+<div id="stage">
+  <svg id="world" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+
+  <section class="s-head"><h1 class="head-title"><span class="hw">Aluguel</span> <span class="hw">ou</span> <span class="hw"><em>casa</em></span> <span class="hw"><em>própria?</em></span></h1></section>
+
+  <section class="copy" data-c="condominio"><p class="kicker">Rede social</p><h2>É um condomínio</h2><ul><li>Estrutura pronta</li><li>Regras da administração</li><li>Espaço alugado</li></ul></section>
+  <section class="copy" data-c="despejo"><p class="kicker bad">O risco</p><h2>Dá para ser despejado</h2><ul><li>Conta bloqueada</li><li>Alcance cortado</li><li>Regra nova sem aviso</li></ul></section>
+  <section class="copy" data-c="movimento"><p class="kicker">O lado bom</p><h2>O condomínio tem movimento</h2><ul><li>Passa gente o dia inteiro</li><li>Descobrem você pela primeira vez</li></ul></section>
+  <section class="copy" data-c="muda"><p class="kicker bad">E tem mais</p><h2>O movimento é emprestado</h2><ul><li>Hoje: o prédio badalado</li><li>Amanhã: esvaziado</li></ul></section>
+  <section class="copy" data-c="casa"><p class="kicker good">Seu site</p><h2>A casa própria</h2><ul><li>A planta</li><li>O acabamento</li><li>As regras</li></ul></section>
+  <section class="copy" data-c="seguranca"><p class="kicker good">A segurança</p><h2>Ninguém te expulsa</h2><ul><li>Domínio seu</li><li>Contatos seus</li><li>Conteúdo seu</li></ul></section>
+  <section class="copy" data-c="jogada"><p class="kicker good">A jogada certa</p><h2>Rede social para o site</h2><ul><li>A rede atrai a visita</li><li>O site recebe, mostra e fecha</li></ul></section>
+
+  <section class="s-end">
+    <p class="end-name">Construa a sua casa.</p>
+  </section>
+  <section class="s-cta">
+    <p class="cta-title">Quer fazer sua <em>presença digital</em> sair do aluguel?</p>
+    <p class="cta-btn"><span>Pedir orçamento</span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+    <p class="end-url">websites.adrianomaringolo.dev</p>
+  </section>
+  <p class="end-credit">feito por adrianomaringolo.dev</p>
+
+  <div class="captions"><p class="cap"></p></div>
+</div>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="lib/cena.js"></script>
+<script src="build/timeline.js"></script>
+<script src="build/icons.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

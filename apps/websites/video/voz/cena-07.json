@@ -1,0 +1,50 @@
+{
+  "text": "Domínio seu. Contatos seus. Conteúdo seu. Ninguém te expulsa. ",
+  "words": [
+    {
+      "w": "Domínio",
+      "start": 0,
+      "end": 0.4
+    },
+    {
+      "w": "seu.",
+      "start": 0.52,
+      "end": 0.96
+    },
+    {
+      "w": "Contatos",
+      "start": 1.072,
+      "end": 1.84
+    },
+    {
+      "w": "seus.",
+      "start": 1.936,
+      "end": 2.4
+    },
+    {
+      "w": "Conteúdo",
+      "start": 2.507,
+      "end": 3.28
+    },
+    {
+      "w": "seu.",
+      "start": 3.4,
+      "end": 4.08
+    },
+    {
+      "w": "Ninguém",
+      "start": 4.24,
+      "end": 4.72
+    },
+    {
+      "w": "te",
+      "start": 4.773,
+      "end": 4.88
+    },
+    {
+      "w": "expulsa.",
+      "start": 4.94,
+      "end": 6.8
+    }
+  ]
+}
