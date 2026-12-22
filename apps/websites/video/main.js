@@ -119,7 +119,7 @@ Cena.start(() => {
   const shuffled = (arr) => arr.map((a) => [rnd(), a]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
 
   // posição inicial
-  gsap.set(['.s-head', '.copy', '.copy li', '.s-end', '.end-name', '.end-url', '.end-credit'], { autoAlpha: 0 });
+  gsap.set(['.s-head', '.copy', '.copy li', '.s-end', '.s-cta', '.cta-title', '.cta-btn', '.s-cta .end-url', '.end-name', '.end-credit'], { autoAlpha: 0 });
   gsap.set('.hw', { autoAlpha: 0, y: 28 });
   gsap.set([towerA, towerB, towerC, hs], { svgOrigin: '1330 830' });
   gsap.set(towerA, { opacity: 0 }); gsap.set([towerB, towerC], { opacity: 0, y: 40 });
@@ -276,7 +276,13 @@ Cena.start(() => {
   tl.to('#glowHouse', { opacity: 1, duration: 1.0 }, S('fecho'));
   tl.set('.s-end', { autoAlpha: 1 }, S('fecho'));
   tl.fromTo('.end-name', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, immediateRender: false }, W('fecho', 'construa') - 0.4);
-  tl.fromTo('.end-url', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.8, immediateRender: false }, W('fecho', 'casa') + 0.2);
+  // ── 10 · Orçamento (CTA) ────────────────────────────────────────────────
+  tl.to('.end-name', { autoAlpha: 0, y: -20, duration: 0.5, ease: 'power1.in' }, S('orcamento') - 0.4);
+  tl.set('.s-cta', { autoAlpha: 1 }, S('orcamento') - 0.2);
+  tl.fromTo('.cta-title', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.8, immediateRender: false }, S('orcamento'));
+  tl.fromTo('.cta-btn', { autoAlpha: 0, y: 24, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.7, ease: 'back.out(1.6)', immediateRender: false }, W('orcamento', 'comigo') - 0.1);
+  tl.fromTo('.cta-btn', { boxShadow: '0 0 0 0px rgba(255,196,74,0.5), 0 24px 50px -16px rgba(0,0,0,0.6)' }, { boxShadow: '0 0 0 22px rgba(255,196,74,0), 0 24px 50px -16px rgba(0,0,0,0.6)', duration: 1.0, repeat: 3, ease: 'power1.out', immediateRender: false }, W('orcamento', 'orcamento') - 0.1);
+  tl.fromTo('.s-cta .end-url', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.7, immediateRender: false }, W('orcamento', 'orcamento') + 0.3);
   tl.fromTo('.end-credit', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 1.4, ease: 'power1.out' }, c.lastCueEnd() + 0.2);
 
   c.finish();

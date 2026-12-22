@@ -16,8 +16,10 @@
   "lead": 1.0,
   "tail": 4.4,
   "music": {
-    "file": "",
-    "volume": 0.2
+    "file": "/Users/adrianogomes/Projects/personal/adrianomaringolo.dev/instagram-reels/music/better-times-are-coming.mp3",
+    "volume": 0.13,
+    "start": 0,
+    "duck": "threshold=0.05:ratio=2.5:attack=80:release=700"
   },
   "icones": [],
   "cenas": [
@@ -72,7 +74,14 @@
     {
       "id": "fecho",
       "text": "Alugue o espaço, se quiser... mas construa a sua casa. [long pause]",
-      "legenda": "Alugue o espaço, se quiser, mas construa a sua casa."
+      "legenda": "Alugue o espaço, se quiser, mas construa a sua casa.",
+      "hold": 0.3
+    },
+    {
+      "id": "orcamento",
+      "text": "Quer sair do aluguel? [pause] Fale comigo... e peça o seu orçamento. [long pause]",
+      "legenda": "Quer sair do aluguel? Fale comigo e peça o seu orçamento.",
+      "hold": 0.5
     }
   ]
 }

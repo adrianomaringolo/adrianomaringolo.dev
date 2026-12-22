@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale } from '@/hooks/use-locale'
-import { Play } from 'lucide-react'
+import { ArrowRight, Play } from 'lucide-react'
 import { useRef, useState } from 'react'
 
 export function VideoSection() {
@@ -62,7 +62,16 @@ export function VideoSection() {
               )}
             </div>
           </div>
-          <p className="mt-4 text-sm font-semibold text-chalk-soft">{t('video.note')}</p>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm font-semibold text-chalk-soft">{t('video.note')}</p>
+            <a
+              href="#contato"
+              className="inline-flex items-center gap-2 rounded-2xl border-4 border-cream bg-saffron px-7 py-4 text-lg font-extrabold text-enamel transition-transform duration-300 ease-out-expo hover:-translate-y-0.5 active:scale-[0.98]"
+            >
+              {t('video.cta')}
+              <ArrowRight className="h-5 w-5" />
+            </a>
+          </div>
         </div>
       </div>
     </section>
