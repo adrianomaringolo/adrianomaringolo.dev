@@ -17,7 +17,7 @@ Both arrive deciding whether to trust one independent engineer with their projec
 
 ## Product Purpose
 
-`websites.adrianomaringolo.dev` is the commercial landing page for Adriano Maringolo's website-building service. It turns a visitor into a lead: a contact-form submission (sent to `CONTACT_WEBHOOK_URL` with `source: "websites-landing"`) or a WhatsApp conversation. Success is a qualified quote request with a package picked.
+`websites.adrianomaringolo.dev` is the commercial landing page for Adriano Maringolo's website-building service. It turns a visitor into a lead: a contact-form submission (e-mailed through the Gmail Forwarder webhook (`EMAIL_WEBHOOK_URL`, `EMAIL_WEBHOOK_TOKEN`)) or a WhatsApp conversation. Success is a qualified quote request with a package picked.
 
 ## Positioning
 
@@ -37,7 +37,7 @@ Add-on services, priced on request ("sob orçamento"): Sistema de blog, CRM bás
 
 - Next.js 16 app in a pnpm monorepo (`apps/websites`), deployed as a separate Vercel project from `apps/portfolio`.
 - Bilingual pt-BR (default) and en-US via `src/locales/*.json` and `useLocale()`.
-- Contact goes through `/api/contact` to a webhook; WhatsApp via `NEXT_PUBLIC_WHATSAPP_NUMBER`.
+- Contact goes through `/api/contact` to the Gmail Forwarder webhook; WhatsApp via `NEXT_PUBLIC_WHATSAPP_NUMBER`.
 - **Placeholders, not facts yet:** package prices (`a partir de R$ 1.597*`, `R$ 987*`, `sob orçamento*`) are reference values marked with an asterisk and disclaimer; the WhatsApp number is a placeholder.
 
 ## Brand Commitments
