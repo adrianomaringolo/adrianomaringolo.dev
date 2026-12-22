@@ -330,6 +330,7 @@
     "layerAria": "Layer {n} of 4: {name}"
   },
   "packages": {
+    "help": { "name": "Not sure yet, I need help" },
     "headline": "Reference pricing on the table, from the start",
     "subline": "Each package starts from a fixed scope. After launch, hosting and maintenance are covered by a monthly package. If your project is different, we adjust it in conversation.",
     "disclaimer": "* Reference values, subject to confirmation based on project scope.",
@@ -556,6 +557,7 @@
     "whatsapp": "Message on WhatsApp",
     "whatsappMessage": "Hi! I found your site and I'd like a quote for {package}.",
     "whatsappAddons": " I'm also interested in: {addons}.",
+    "whatsappMessageHelp": "Hi! I came from the website, I'm not sure which package fits me and I need help choosing.",
     "whatsappMessageGeneric": "Hi! I found your site and I'd like a quote."
   },
   "footer": {

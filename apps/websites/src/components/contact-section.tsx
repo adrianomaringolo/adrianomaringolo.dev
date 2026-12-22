@@ -1,7 +1,7 @@
 'use client'
 
 import { useLocale } from '@/hooks/use-locale'
-import { packageKeys, useDemo, type PackageKey } from '@/hooks/use-demo'
+import { contactPackageKeys, useDemo, type PackageKey } from '@/hooks/use-demo'
 import { cn } from '@/lib/utils'
 import { ArrowUpRight, Check, MessageCircle, Plus, Send } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
@@ -108,8 +108,8 @@ export function ContactSection() {
 
           <fieldset>
             <legend className={label}>{t('contact.form.package')}</legend>
-            <div className="grid gap-2 sm:grid-cols-3">
-              {packageKeys.map((key) => {
+            <div className="grid gap-2 sm:grid-cols-2">
+              {contactPackageKeys.map((key) => {
                 const checked = selectedPackage === key
                 return (
                   <label
@@ -215,9 +215,11 @@ function buildWhatsappHref(
   selectedPackage: PackageKey | '',
   addonTitles: string[],
 ): string {
-  let message = selectedPackage
+  let message = selectedPackage === 'help'
+    ? t('contact.whatsappMessageHelp')
+    : selectedPackage
     ? t('contact.whatsappMessage').replace('{package}', t(`packages.${selectedPackage}.name`))
     : t('contact.whatsappMessageGeneric')
-  if (addonTitles.length) message += t('contact.whatsappAddons').replace('{addons}', addonTitles.join(', '))
+  if (selectedPackage !== 'help' && addonTitles.length) message += t('contact.whatsappAddons').replace('{addons}', addonTitles.join(', '))
   return `https://wa.me/${number}?text=${encodeURIComponent(message)}`
 }

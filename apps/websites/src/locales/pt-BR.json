@@ -330,6 +330,7 @@
     "layerAria": "Camada {n} de 4: {name}"
   },
   "packages": {
+    "help": { "name": "Ainda não sei, preciso de ajuda" },
     "headline": "Preço de referência na mesa, desde o começo",
     "subline": "Cada pacote parte de um escopo fechado. Depois do lançamento, hospedagem e manutenção ficam num pacote mensal. Se o seu projeto for diferente, a gente ajusta na conversa.",
     "disclaimer": "* Valores de referência, sujeitos a confirmação conforme o escopo do projeto.",
@@ -556,6 +557,7 @@
     "whatsapp": "Chamar no WhatsApp",
     "whatsappMessage": "Olá! Vim pelo site e quero um orçamento para {package}.",
     "whatsappAddons": " Também tenho interesse em: {addons}.",
+    "whatsappMessageHelp": "Olá! Vim pelo site, ainda não sei qual pacote é o ideal e preciso de ajuda para escolher.",
     "whatsappMessageGeneric": "Olá! Vim pelo site e quero um orçamento."
   },
   "footer": {
