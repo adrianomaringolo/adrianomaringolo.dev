@@ -275,8 +275,7 @@
         "Entrega em 1 a 3 semanas",
         "Formulário e WhatsApp integrados"
       ],
-      "cta": "Ver pacotes",
-      "imageAlt": "Dono de mercearia abrindo a porta da loja pela manhã"
+      "cta": "Ver pacotes"
     },
     "company": {
       "title": "Para empresas e startups",
@@ -286,9 +285,30 @@
         "Código testado e documentado",
         "Acompanhamento depois do lançamento"
       ],
-      "cta": "Conversar sobre um sistema",
-      "imageAlt": "Duas pessoas planejando telas de um software em um quadro branco"
-    }
+      "cta": "Conversar sobre um sistema"
+    },
+    "sliderLabel": "Quão grande é o seu projeto?",
+    "from": "Padaria",
+    "to": "Startup",
+    "layers": [
+      {
+        "name": "Página",
+        "hint": "Quem você é, o que faz e onde está"
+      },
+      {
+        "name": "Contato",
+        "hint": "Formulário e WhatsApp trazendo cliente"
+      },
+      {
+        "name": "Contas e dados",
+        "hint": "Login, banco de dados e API"
+      },
+      {
+        "name": "Regras do negócio",
+        "hint": "Painel e fluxos só seus"
+      }
+    ],
+    "layerAria": "Camada {n} de 4: {name}"
   },
   "packages": {
     "headline": "Preço de referência na mesa, desde o começo",

@@ -275,8 +275,7 @@
         "Delivered in 1 to 3 weeks",
         "Contact form and WhatsApp built in"
       ],
-      "cta": "See packages",
-      "imageAlt": "Grocery store owner opening the shop door in the morning"
+      "cta": "See packages"
     },
     "company": {
       "title": "For companies and startups",
@@ -286,9 +285,30 @@
         "Tested, documented code",
         "Support after launch"
       ],
-      "cta": "Talk about a system",
-      "imageAlt": "Two people planning software screens on a whiteboard"
-    }
+      "cta": "Talk about a system"
+    },
+    "sliderLabel": "How big is your project?",
+    "from": "Bakery",
+    "to": "Startup",
+    "layers": [
+      {
+        "name": "Page",
+        "hint": "Who you are, what you do and where you are"
+      },
+      {
+        "name": "Contact",
+        "hint": "Form and WhatsApp bringing in customers"
+      },
+      {
+        "name": "Accounts and data",
+        "hint": "Login, database and API"
+      },
+      {
+        "name": "Business rules",
+        "hint": "A dashboard and flows that are only yours"
+      }
+    ],
+    "layerAria": "Layer {n} of 4: {name}"
   },
   "packages": {
     "headline": "Reference pricing on the table, from the start",
