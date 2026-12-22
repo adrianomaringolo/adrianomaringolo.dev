@@ -1,7 +1,9 @@
 {
   "title": "Site bom também precisa de manutenção",
   "date": "2026-09-28",
-  "status": "aprovado",
+  "plannedAt": "2026-12-22",
+  "postedAt": "2026-12-22",
+  "status": "postado",
   "type": "single",
   "template": "elemento-central",
   "tags": [

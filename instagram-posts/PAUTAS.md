@@ -9,7 +9,7 @@
 <!-- pautas -->
 | ID | Feito | Título | Tipo | Status | Tema | Descrição | Post | Criatividade |
 |---|---|---|---|---|---|---|---|---|
-| p108166 |  | 3 formas de trabalhar comigo: site, landing page e web app | Carrossel | Aprovada | Serviços e oferta | Tipográfico, um formato por slide (para quem é, o que inclui, prazo). Reaproveita a peça 16:9 de categorias. Conta como venda direta. |  | Base |
+| p108166 |  | 3 formas de trabalhar comigo: site, landing page e web app | Carrossel | Aprovada | Serviços e oferta | Tipográfico, um formato por slide (para quem é, o que inclui, prazo). Reaproveita a peça 16:9 de categorias. Conta como venda direta. |  | Ousado |
 | p5540ba |  | O que vem incluso em qualquer pacote | Carrossel | Ideia | Serviços e oferta | Responsivo, SEO/AEO/GEO, performance, hospedagem e manutenção, um por slide. Reforça que nada disso é extra. |  | Base |
 | p4d2f73 |  | Como é o meu processo, do briefing à entrega | Carrossel | Ideia | Serviços e oferta | Sete etapas, com o papel do cliente em cada uma. Pode cruzar com o cronograma do post-43. |  | Base |
 | p805a94 | ✅ | Case ASM Marketing Digital | Carrossel | Feita | Prova e bastidores | Case-showcase: antes e depois do redesign, com os gauges do Lighthouse que já estão no portfolio. | post-76 | Base |

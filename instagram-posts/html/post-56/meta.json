@@ -1,7 +1,9 @@
 {
   "title": "Instagram é vitrine. Seu site é a loja.",
   "date": "2026-10-07",
-  "status": "aprovado",
+  "plannedAt": "2026-10-15",
+  "postedAt": "2026-10-15",
+  "status": "postado",
   "type": "single",
   "template": "elemento-central",
   "tags": [

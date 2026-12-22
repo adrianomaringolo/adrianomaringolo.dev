@@ -1,7 +1,6 @@
 {
   "title": "Quando o cliente pede algo simples",
   "date": "2026-10-14",
-  "plannedAt": "2026-10-31",
   "status": "aprovado",
   "type": "single",
   "template": null,
@@ -30,5 +29,15 @@
     "devlife",
     "tecnologia",
     "freelancer"
-  ]
+  ],
+  "revisions": [
+    {
+      "note": "Corrigir na arte original: no card Fila, \"assincrono\" deve ser \"assíncrono\". Importar de novo a arte corrigida.",
+      "requestedAt": "2026-12-21T23:20",
+      "requestedBy": "admin",
+      "resolvedAt": "2026-12-21T23:48",
+      "resolvedTo": "aprovado"
+    }
+  ],
+  "revisionCount": 1
 }

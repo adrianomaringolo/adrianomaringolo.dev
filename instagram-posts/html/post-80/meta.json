@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-22",
+  "plannedAt": "2027-01-12",
+  "status": "aprovado",
+  "tags": [
+    "serviços",
+    "contratar site",
+    "presença digital"
+  ],
+  "format": "1080x1350",
+  "template": "colagem-zine",
+  "hashtags": [],
+  "title": "Já pensou começar 2027 com um site novo? (carrossel)",
+  "type": "carousel",
+  "slides": [
+    {
+      "file": "slide-01.html",
+      "title": "Capa",
+      "description": "Pergunta em título torto, wireframe de site em planta de casa escrito seu negócio e adesivo 2027"
+    },
+    {
+      "file": "slide-02.html",
+      "title": "Bilhetes 1 e 2",
+      "description": "Fácil de achar e bom no celular"
+    },
+    {
+      "file": "slide-03.html",
+      "title": "Bilhetes 3 e 4",
+      "description": "Com a sua cara e tudo incluso"
+    },
+    {
+      "file": "slide-04.html",
+      "title": "Fecho",
+      "description": "Papel rasgado com convite e URL"
+    }
+  ],
+  "caption": "🎆 Já pensou começar 2027 com um site novo?\n\nDeslize para ver o que muda quando o site é feito com cuidado:\n→ 🔎 mais fácil de ser encontrado no Google e nas respostas de IA\n→ 📱 rápido e bom de usar no celular\n→ 🎨 com a cara da sua marca\n→ 🛠️ hospedagem e manutenção mensal inclusas\n\nA agenda está aberta para novos projetos. Me chame no direct ou peça um orçamento pelo link da bio. A primeira conversa é sem compromisso."
+}

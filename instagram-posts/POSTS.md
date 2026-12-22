@@ -2,7 +2,7 @@
 
 > Índice de todos os posts criados. **Atualize este arquivo sempre que criar, publicar ou arquivar um post.**
 >
-> Última atualização: 2026-10-14 (post-76 e post-77: case ASM Marketing Digital (apresentação e antes e depois) · post-74 e post-75: tech humor, coisas digitais que nos controlam e o "algo simples" do cliente · post-73: tech humor, se a vida tivesse uma barra de busca · post-72: primeira arte pronta importada · revisões do post-37, post-38 e post-63 · post-71: versão única e clara da capa do post-37 · post-64 a post-70: lado humano da série ilustrada com as ilustrações novas (fotografia, cozinha, videogame, palestra, call com cliente, blocos, pôr do sol) · post-60 a post-63: exemplos leves com as ilustrações cartoon de `assets/images-perfil/` · post-59: sob medida não é luxo, 1º no outline-impacto · post-58: 5 sinais de que seu negócio precisa de um site · post-57: Feliz Dia das Crianças · post-53 a post-55: trio "posso perder um cliente por não ter um site?" · post-56: Instagram é vitrine)
+> Última atualização: 2026-12-22 (post-79 e post-80: "Já pensou começar 2027 com um site novo?", colagem-zine, versão única e carrossel · post-78: Feliz Natal, outline-impacto · post-76 e post-77: case ASM Marketing Digital (apresentação e antes e depois) · post-74 e post-75: tech humor, coisas digitais que nos controlam e o "algo simples" do cliente · post-73: tech humor, se a vida tivesse uma barra de busca · post-72: primeira arte pronta importada · revisões do post-37, post-38 e post-63 · post-71: versão única e clara da capa do post-37 · post-64 a post-70: lado humano da série ilustrada com as ilustrações novas (fotografia, cozinha, videogame, palestra, call com cliente, blocos, pôr do sol) · post-60 a post-63: exemplos leves com as ilustrações cartoon de `assets/images-perfil/` · post-59: sob medida não é luxo, 1º no outline-impacto · post-58: 5 sinais de que seu negócio precisa de um site · post-57: Feliz Dia das Crianças · post-53 a post-55: trio "posso perder um cliente por não ter um site?" · post-56: Instagram é vitrine)
 
 Legenda de status: 🟢 publicado · 🟡 pronto para publicar · 🔵 em produção / revisão · ⚪️ rascunho
 
@@ -42,10 +42,10 @@ registrado também no `meta.json` do post.
 | post-27 | Site lento não ganha segunda chance | 2026-09-28 | Único | `elemento-central` | 1 | 🟢 | Velocidade do site (pilar 1) — tema claro, ampulheta low-poly de madeira com areia caindo |
 | post-28 | Sem cadeado, o navegador avisa seu cliente | 2026-09-28 | Único | `elemento-central` | 1 | 🟡 | HTTPS / cadeado (pilar 1) — tema escuro, cadeado low-poly dourado com haste prateada |
 | post-29 | Seu cliente te procurou. Ele te achou? | 2026-09-28 | Único | `elemento-central` | 1 | 🟡 | Ser encontrado no Google (pilar 1) — tema claro, lupa low-poly com um pin de mapa vermelho dentro da lente |
-| post-30 | Um botão de WhatsApp vale mais que dez animações | 2026-09-28 | Único | `elemento-central` | 1 | 🟡 | Botão de WhatsApp antes de efeito visual (pilar 1) — tema claro, balão de conversa low-poly verde com três pontos |
+| post-30 | Um botão de WhatsApp vale mais que dez animações | 2026-09-28 | Único | `elemento-central` | 1 | 🟢 | Botão de WhatsApp antes de efeito visual (pilar 1) — tema claro, balão de conversa low-poly verde com três pontos |
 | post-31 | Seu cliente vai te ver primeiro no celular | 2026-09-28 | Único | `elemento-central` | 1 | 🟡 | Site pensado para o celular (pilar 1) — tema escuro, celular low-poly prateado inclinado com um site simples na tela |
 | post-32 | A IA constrói. Quem decide é você | 2026-09-28 | Único | `elemento-central` | 1 | 🟡 | IA constrói, gente decide (pilar 4/5) — tema escuro, cristal low-poly em forma de brilho (sparkle) em tons de indigo e ciano |
-| post-33 | Site bom também precisa de manutenção | 2026-09-28 | Único | `elemento-central` | 1 | 🟡 | Manutenção inclusa (pilar 3) — tema claro, chave inglesa low-poly laranja sobre uma engrenagem indigo |
+| post-33 | Site bom também precisa de manutenção | 2026-09-28 | Único | `elemento-central` | 1 | 🟢 | Manutenção inclusa (pilar 3) — tema claro, chave inglesa low-poly laranja sobre uma engrenagem indigo |
 | post-34 | Seu site existe. O Google sabe disso? | 2026-10-02 | Carrossel | `tipografico` | 8 | 🟡 | SEO (pilar 1) — os 5 motivos mais comuns para o site não aparecer no Google. Trio de ganchos sobre ranqueamento, 1 de 3 |
 | post-35 | Por que o Google mostra o concorrente e não você? | 2026-10-02 | Carrossel | `foto-editorial` | 8 | 🟡 | SEO local (pilar 1) — 4 diferenças "você × concorrente". Foto Pexels na capa. Trio sobre ranqueamento, 2 de 3 |
 | post-36 | Você está na página 2 do Google? | 2026-10-02 | Carrossel | `explicador-tecnico` | 7 | 🟡 | Como o Google decide (pilar 1/4) — rastrear, indexar, ranquear, com página de resultados simulada na capa. Trio sobre ranqueamento, 3 de 3 |
@@ -58,7 +58,7 @@ registrado também no `meta.json` do post.
 | post-43 | Quanto tempo leva para construir um site? | 2026-10-03 | Carrossel | `tipografico` | 7 | 🔵 | Cronograma real de um site institucional, semana a semana (pilar 1/3) |
 | post-44 | Enquete: seu negócio tem site hoje? | 2026-10-03 | Único | `elemento-central` | 1 | 🟡 | Enquete (engajamento): seu negócio tem site? Resposta A–D nos comentários |
 | post-45 | Mito ou verdade: 3 frases sobre sites | 2026-10-03 | Carrossel | `tipografico` | 6 | 🟡 | Mito ou verdade (engajamento): site bonito converte · site lento perde cliente · SEO é coisa de agência |
-| post-46 | Sob medida não é luxo | 2026-10-03 | Único | `frase-unica` | 1 | 🟡 | Frase (pilar 5): sob medida não é luxo, é não pagar por outro site daqui a um ano |
+| post-46 | Sob medida não é luxo | 2026-10-03 | Único | `frase-unica` | 1 | 🔴 | Frase (pilar 5): sob medida não é luxo, é não pagar por outro site daqui a um ano |
 | post-47 | Clean Code: 5 regras que eu aplico todo dia | 2026-10-03 | Carrossel | `explicador-tecnico` | 7 | 🔵 | Clean Code (pilar 4, persona C): 5 regras com antes/depois em código |
 | post-48 | O que é desenvolvimento de software? | 2026-10-04 | Carrossel | `tipografico` | 7 | 🟢 | Série "Software para quem não é dev" 1/3 (pilar 1): desenvolvimento de software comparado a uma obra |
 | post-49 | Como a gente cria software, por dentro | 2026-10-04 | Carrossel | `explicador-tecnico` | 7 | 🟢 | Série "Software para quem não é dev" 2/3 (pilar 2/4): o ciclo de criação de software, com exemplo de agenda de clínica |
@@ -68,14 +68,14 @@ registrado também no `meta.json` do post.
 | post-53 | Posso perder um cliente por não ter um site? | 2026-10-07 | Carrossel | `tipografico` | 7 | 🟡 | Jornada do cliente perdido (pilar 1): indicação → pesquisa → dúvida → decisão. Trio "perder cliente sem site", 1 de 3 |
 | post-54 | Onde o cliente escapa: 4 momentos sem site | 2026-10-07 | Carrossel | `foto-editorial` | 7 | 🟡 | 4 momentos de perda (pilar 1): Google, IA, fora do horário, comparação; foto Pexels na capa. Trio, 2 de 3 |
 | post-55 | Dá para viver sem site. Até alguém pesquisar seu nome. | 2026-10-07 | Único | `frase-unica` | 1 | 🟡 | Resposta honesta (pilar 1/5): quando dá para viver sem site e quando não; nuance na legenda. Trio, 3 de 3 |
-| post-56 | Instagram é vitrine. Seu site é a loja. | 2026-10-07 | Único | `elemento-central` | 1 | 🟡 | Rede social × site (pilar 1) — tema claro, loja low-poly com vitrine mostrando um feed 3×3 e porta aberta com luz quente. Mesmo estilo do post-27 |
+| post-56 | Instagram é vitrine. Seu site é a loja. | 2026-10-07 | Único | `elemento-central` | 1 | 🟢 | Rede social × site (pilar 1) — tema claro, loja low-poly com vitrine mostrando um feed 3×3 e porta aberta com luz quente. Mesmo estilo do post-27 |
 | post-57 | Feliz Dia das Crianças | 2026-10-12 | Único | `foto-protagonista` | 1 | 🟢 | Data comemorativa (pilar 5) — "Todo dev adora brincar de construir", menino montando torre de blocos |
 | post-58 | 5 sinais de que seu negócio precisa de um site | 2026-10-13 | Carrossel | `explicador-tecnico` | 7 | 🟡 | Diagnóstico (pilar 1): 3 sinais de dor (Instagram no lugar do site, Google, perguntas repetidas) e 2 de crescimento (só indicação, clientes maiores); cada sinal com UI simulada |
-| post-59 | Sob medida não é luxo (carrossel) | 2026-10-13 | Carrossel | `outline-impacto` | 5 | 🟡 | Educação (pilar 1): 3 motivos (feito para você, cresce com você, prazo e preço fechados). Primeiro post no `outline-impacto`; desdobra o post-46 |
+| post-59 | Sob medida não é luxo (carrossel) | 2026-10-13 | Carrossel | `outline-impacto` | 5 | 🟢 | Educação (pilar 1): 3 motivos (feito para você, cresce com você, prazo e preço fechados). Primeiro post no `outline-impacto`; desdobra o post-46 |
 | post-60 | Não basta escrever o código | 2026-10-14 | Único | `frase-unica` | 1 | 🟡 | Serviços (pilar 3): entender o negócio e propor a melhor solução. Exemplo com ilustração em círculo grande |
 | post-61 | Antes do código, a pergunta certa | 2026-10-14 | Único | `frase-unica` | 1 | 🟡 | Educação (pilar 1): o projeto começa pelo negócio. Exemplo com card da ilustração + balão |
 | post-62 | Prazer, eu sou o Adriano | 2026-10-14 | Carrossel | `frase-unica` | 2 | 🟡 | Serviços (pilar 3): apresentação em capa + fecho com CTA. Exemplo com ilustrações |
-| post-63 | A IA não precisa descansar. Você, sim | 2026-10-14 | Único | `frase-unica` | 1 | 🟡 | Humano (pilar 5): post de sexta com a ilustração do cachorro |
+| post-63 | Fim de ano: hora de pausar | 2026-10-14 | Único | `frase-unica` | 1 | 🟢 | Humano (pilar 5): pausa de fim de ano para ficar com os filhos, com a ilustração dos blocos (reescrito em 2026-12-21; antes: "A IA não precisa descansar. Você, sim") |
 | post-64 | Fotografar me ensinou a enquadrar | 2026-10-14 | Único | `frase-unica` | 1 | 🟡 | Humano (pilar 5): fotografia como hobby; enquadrar é escolher o que fica fora. Série ilustrada |
 | post-65 | Receita boa é processo | 2026-10-14 | Único | `frase-unica` | 1 | 🟡 | Humano (pilar 5/1): cozinhar e construir site são processo. Série ilustrada |
 | post-66 | Sexta à noite, o controle é outro | 2026-10-14 | Único | `frase-unica` | 1 | 🟡 | Humano (pilar 5): post de sexta, videogame e descanso. Série ilustrada |
@@ -83,13 +83,16 @@ registrado também no `meta.json` do post.
 | post-68 | Na primeira conversa, eu mais escuto do que falo | 2026-10-14 | Único | `frase-unica` | 1 | 🟡 | Humano/bastidor (pilar 5/3, sem CTA de orçamento): a primeira conversa é ouvir. Série ilustrada |
 | post-69 | Tudo que é sólido se constrói peça por peça | 2026-10-14 | Único | `frase-unica` | 1 | 🟡 | Humano (pilar 5): em casa com as crianças, blocos; base antes dos detalhes. Série ilustrada |
 | post-70 | Depois de 17 anos, o código muda. O cuidado, não | 2026-10-14 | Único | `frase-unica` | 1 | 🟡 | Humano/carreira (pilar 5): 17 anos de código, o que não muda. Série ilustrada |
-| post-71 | O ChatGPT recomenda o seu negócio? (versão única) | 2026-10-14 | Único | `explicador-tecnico` | 1 | 🟡 | Variante clara e simplificada da capa do post-37, para usar como slide único (AEO/GEO, pilar 1) |
-| post-72 | Muitas abas abertas no cérebro | 2026-10-14 | Único | importado | 1 | 🟡 | Humano (pilar 5): muitas abas abertas no cérebro, humor de rotina. Série tech humor 1, arte pronta importada (sem HTML) |
+| post-71 | O ChatGPT recomenda o seu negócio? (versão única) | 2026-10-14 | Único | `explicador-tecnico` | 1 | 🟢 | Variante clara e simplificada da capa do post-37, para usar como slide único (AEO/GEO, pilar 1) |
+| post-72 | Muitas abas abertas no cérebro | 2026-10-14 | Único | importado | 1 | 🟢 | Humano (pilar 5): muitas abas abertas no cérebro, humor de rotina. Série tech humor 1, arte pronta importada (sem HTML) |
 | post-73 | Se a vida tivesse uma barra de busca | 2026-10-14 | Único | importado | 1 | 🟡 | Humano (pilar 5): as buscas que a gente faria na vida. Série tech humor 2, arte pronta importada (sem HTML) |
 | post-74 | Coisas digitais que nos controlam | 2026-10-14 | Único | importado | 1 | 🟡 | Humano (pilar 5): os apps que puxam as cordinhas da rotina. Série tech humor 3, arte pronta importada (sem HTML) |
 | post-75 | Quando o cliente pede algo simples | 2026-10-14 | Único | importado | 1 | 🟡 | Humano/dev (pilar 5/4): o "só um formulário" e tudo o que mora atrás dele. Série tech humor 4, arte pronta importada (sem HTML) |
-| post-76 | ASM Marketing Digital: autoridade que vira conversa | 2026-10-14 | Carrossel | `case-showcase` | 7 | 🟡 | Case de projeto (pilar 2): apresentação do site, desktop, mobile, diagnóstico gratuito, funcionalidades + Lighthouse, depoimento da Anelita. Pauta p805a94 |
+| post-76 | ASM Marketing Digital: autoridade que vira conversa | 2026-10-14 | Carrossel | `case-showcase` | 7 | 🟢 | Case de projeto (pilar 2): apresentação do site, desktop, mobile, diagnóstico gratuito, funcionalidades + Lighthouse, depoimento da Anelita. Pauta p805a94 |
 | post-77 | ASM Marketing Digital: antes e depois do redesign | 2026-10-14 | Carrossel | `antes-depois` | 5 | 🟡 | Prova (pilar 2): site de lançamento (2025) × site atual em 3 mudanças (primeira tela, serviços, quem sou eu). 1º post no antes-depois |
+| post-78 | Feliz Natal e um 2027 leve | 2026-12-21 | Único | `outline-impacto` | 1 | 🟢 | Humano (pilar 5): Feliz Natal com árvore low poly ao fundo. Publicar em 25/12. Passou pelo passe da impeccable |
+| post-79 | Já pensou começar 2027 com um site novo? (post único) | 2026-12-22 | Único | `colagem-zine` | 1 | 🟡 | Serviços (pilar 3, venda direta): virada de ano, convite para um site novo. Adesivo grande "2027", sem foto. Passou pela impeccable |
+| post-80 | Já pensou começar 2027 com um site novo? (carrossel) | 2026-12-22 | Carrossel | `colagem-zine` | 4 | 🟡 | Serviços (pilar 3, venda direta): capa, 4 bilhetes (achar, celular, a sua cara, tudo incluso) e fecho com convite. Passou pela impeccable |
 
 > post-01 a post-05 e post-08: publicados. post-06, post-07, post-09, post-10, post-11 e post-12: prontos, aguardando publicação. post-13 a post-36: em revisão.
 
@@ -530,7 +533,7 @@ registrado também no `meta.json` do post.
 - Capa clara com `01-cafe` em arco → fecho escuro com `08-joinha` em avatar, "Prazo e preço fechados antes de começar" + CTA e URL. Nenhum template prevê 2 slides; formalizar com `criar-template` se aprovado.
 - **Hashtags:** sitesprofissionais, presencadigital, pequenosnegocios, empreendedorismo, sitesobmedida, criacaodesites, desenvolvedorweb, autonomos, negociolocal
 
-### post-63 — A IA não precisa descansar. Você, sim (único)
+### post-63 — Fim de ano: hora de pausar (único)
 - **Data:** 2026-10-14 · **Tipo:** único (1080×1350) · **Template:** `frase-unica` (variante A, clara) · **Slides:** 1
 - **HTML:** `html/post-63/` · **PNGs:** `output/post-63/`
 - Frase sobre descanso no topo (revisão 1: sem referência à sexta-feira), ilustração `05-cachorro` em círculo vazando no canto inferior direito.
@@ -614,6 +617,21 @@ registrado também no `meta.json` do post.
 - Capa com tela dividida (hero antigo × hero novo, antes mantido em cores a pedido); 3 mudanças com antes em cima e depois embaixo (variação horizontal do template, porque as telas são largas); fecho com os dois desfechos e o CTA.
 - "Antes": prints originais do portfolio no histórico deste repositório (`apps/portfolio/public/projects/asm-marketing/{hero,services,about}.jpeg`, commit `2c7e5b3`, out/2025; removidos em `e1246e8`). "Depois": site no ar em 14/10/2026, recortado na mesma proporção de cada print antigo.
 - **Hashtags:** antesedepois, redesign, identidadevisual, webdesign, sitesprofissionais, presencadigital, pequenosnegocios, marketingdigital, sitesobmedida, criacaodesites
+
+### post-78 — Feliz Natal e um 2027 leve (post único)
+
+- **HTML:** `html/post-78/` · **PNGs:** `output/post-78/`
+- Template `outline-impacto` (Ousado), tag `humano`. Árvore de Natal low poly cheia de enfeites e neve. Sem venda, sem CTA de orçamento.
+
+### post-79 — Já pensou começar 2027 com um site novo? (único)
+
+- **HTML:** `html/post-79/` · **PNGs:** `output/post-79/`
+- Template `colagem-zine` (Ousado). Venda direta (pilar 3). Planejado para seg 28/12.
+
+### post-80 — Já pensou começar 2027 com um site novo? (carrossel)
+
+- **HTML:** `html/post-80/` · **PNGs:** `output/post-80/`
+- Template `colagem-zine` (Ousado), 4 slides. Venda direta (pilar 3). Planejado para ter 12/01.
 
 ## Como manter este arquivo
 
