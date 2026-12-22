@@ -121,16 +121,20 @@ select {
     0 22px 40px -22px oklch(0.05 0.05 275 / 0.9);
 }
 
-/* Shop awning: stripes with a scalloped lower edge. */
+/* Shop awning: stripes with a scalloped lower edge. Stripe and scallop tiles
+   share the same 68px width and "round" repeat, so they stay aligned and the
+   row always ends on a whole stripe. */
 .awning {
   --awn: var(--tomato);
   height: 34px;
-  background: repeating-linear-gradient(90deg, var(--awn) 0 34px, var(--cream) 34px 68px);
+  background: linear-gradient(90deg, var(--awn) 50%, var(--cream) 50%) 0 0 / 68px 100% round no-repeat;
   -webkit-mask:
-    radial-gradient(circle 17px at 17px 100%, #000 98%, transparent) 0 100% / 34px 17px repeat-x,
+    radial-gradient(circle 17px at 17px 0, #000 98%, transparent) 0 100% / 68px 17px round no-repeat,
+    radial-gradient(circle 17px at 51px 0, #000 98%, transparent) 0 100% / 68px 17px round no-repeat,
     linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 16px) no-repeat;
   mask:
-    radial-gradient(circle 17px at 17px 100%, #000 98%, transparent) 0 100% / 34px 17px repeat-x,
+    radial-gradient(circle 17px at 17px 0, #000 98%, transparent) 0 100% / 68px 17px round no-repeat,
+    radial-gradient(circle 17px at 51px 0, #000 98%, transparent) 0 100% / 68px 17px round no-repeat,
     linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 16px) no-repeat;
 }
 
