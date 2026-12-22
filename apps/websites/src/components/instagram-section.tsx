@@ -11,53 +11,35 @@ export function InstagramSection() {
   return (
     <section
       id="instagram"
-      data-ground="stage"
       aria-labelledby="instagram-heading"
-      className="on-stage relative isolate overflow-hidden bg-stage px-4 py-24 text-stage-ink sm:px-6 lg:px-10 lg:py-32"
+      className="relative z-10 bg-[oklch(0.14_0.06_272)] px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
     >
-      {/* The feed itself is the backdrop; the ink wash keeps the copy on the left readable. */}
-      <img
-        src="/images/instagram-feed.webp"
-        alt=""
-        loading="lazy"
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
-      />
-      <div
-        aria-hidden
-        className="absolute inset-0 -z-10 bg-stage/90 lg:bg-transparent lg:bg-gradient-to-r lg:from-stage lg:from-35% lg:via-stage/80 lg:to-stage/30"
-      />
-
-      <div className="mx-auto max-w-7xl">
-        <div className="max-w-[36rem]">
-          <p className="font-mono text-sm text-volt">@adrianomaringolo.dev</p>
-          <h2
-            id="instagram-heading"
-            className="mt-5 text-[clamp(2rem,4.4vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.035em] text-balance"
-          >
+      <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
+        <div data-reveal>
+          <p className="text-sm font-extrabold text-saffron">@adrianomaringolo.dev</p>
+          <h2 id="instagram-heading" className="sign-type mt-4 text-[clamp(1.5rem,3.4vw,2.6rem)] leading-[1.08] text-balance">
             {t('instagram.headline')}
           </h2>
-          <p className="mt-6 max-w-[46ch] text-lg leading-relaxed text-stage-soft">{t('instagram.subline')}</p>
-
-          <ul className="mt-8 flex flex-wrap gap-2">
+          <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-chalk-soft">{t('instagram.subline')}</p>
+          <ul className="mt-7 flex flex-wrap gap-2">
             {tList('instagram.topics').map((topic) => (
-              <li
-                key={topic}
-                className="rounded-full border border-stage-line bg-stage/60 px-3.5 py-1.5 text-sm text-stage-ink backdrop-blur-sm"
-              >
+              <li key={topic} className="rounded-lg border-2 border-chalk/20 px-3.5 py-1.5 text-sm font-bold">
                 {topic}
               </li>
             ))}
           </ul>
-
           <a
             href={INSTAGRAM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-10 inline-flex items-center gap-2 rounded-full bg-volt px-5 py-3 text-[15px] font-medium text-ink transition-[background-color,transform] duration-200 ease-out-expo hover:bg-volt-deep active:scale-[0.98]"
+            className="group mt-9 inline-flex items-center gap-2 rounded-xl bg-saffron px-5 py-3 text-[15px] font-extrabold text-enamel transition-transform duration-200 ease-out-expo active:scale-[0.98]"
           >
             {t('instagram.cta')}
             <ArrowUpRight className="h-4 w-4 transition-transform duration-300 ease-out-expo group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
+        </div>
+        <div data-reveal className="overflow-hidden rounded-2xl border-4 border-cream shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)] lg:rotate-[1.5deg]">
+          <img src="/images/instagram-feed.webp" alt="" loading="lazy" className="aspect-[4/3] w-full object-cover" />
         </div>
       </div>
     </section>

@@ -119,7 +119,7 @@
       {
         "key": "maintenance",
         "question": "What is the monthly maintenance package?",
-        "answer": "It's what keeps your site online and working after launch: hosting plus fixes for bugs and one-off problems. If something stops working, I fix it. New development, such as pages, features or layout changes, is not part of the package and is quoted separately. It costs R$\u00a035/month for landing pages and R$\u00a045/month for business websites. For web apps, it is defined together with the scope."
+        "answer": "It's what keeps your site online and working after launch: hosting plus fixes for bugs and one-off problems. If something stops working, I fix it. New development, such as pages, features or layout changes, is not part of the package and is quoted separately. It costs R$ 35/month for landing pages and R$ 45/month for business websites. For web apps, it is defined together with the scope."
       },
       {
         "key": "domain",
@@ -298,7 +298,7 @@
       "name": "Business website",
       "tagline": "For companies and professionals to present themselves with credibility",
       "price": "from R$ 1,597*",
-      "maintenance": "+ R$\u00a045/month maintenance",
+      "maintenance": "+ R$ 45/month maintenance",
       "features": [
         "Up to 5 pages (home, about, services, contact + 1)",
         "Design built around your content",
@@ -311,7 +311,7 @@
       "name": "Landing page",
       "tagline": "To convert traffic from a specific campaign or product",
       "price": "from R$ 987*",
-      "maintenance": "+ R$\u00a035/month maintenance",
+      "maintenance": "+ R$ 35/month maintenance",
       "features": [
         "Single page, focused on one conversion",
         "Copy and structure built for conversion",
@@ -477,5 +477,12 @@
     "tagline": "Custom websites and systems, delivered by someone who is also a software engineer.",
     "rights": "All rights reserved.",
     "portfolio": "Personal portfolio"
+  },
+  "street": {
+    "placeholder": "YOUR BUSINESS HERE",
+    "open": "OPEN",
+    "progress": "Build progress",
+    "stepsLabel": "Project steps",
+    "streetLabel": "Model of a shopping street with an empty lot that becomes your business's shop"
   }
 }

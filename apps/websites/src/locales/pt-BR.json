@@ -119,7 +119,7 @@
       {
         "key": "maintenance",
         "question": "O que é o pacote mensal de manutenção?",
-        "answer": "É o que mantém o seu site no ar e funcionando depois do lançamento: a hospedagem e a correção de bugs e problemas pontuais. Se algo parar de funcionar, eu resolvo. Novos desenvolvimentos, como páginas, funcionalidades ou mudanças de layout, não entram no pacote e são orçados à parte. O valor é de R$\u00a035/mês para landing pages e R$\u00a045/mês para sites institucionais. Para web apps, ele é definido junto com o escopo."
+        "answer": "É o que mantém o seu site no ar e funcionando depois do lançamento: a hospedagem e a correção de bugs e problemas pontuais. Se algo parar de funcionar, eu resolvo. Novos desenvolvimentos, como páginas, funcionalidades ou mudanças de layout, não entram no pacote e são orçados à parte. O valor é de R$ 35/mês para landing pages e R$ 45/mês para sites institucionais. Para web apps, ele é definido junto com o escopo."
       },
       {
         "key": "domain",
@@ -298,7 +298,7 @@
       "name": "Site institucional",
       "tagline": "Para empresas e profissionais se apresentarem com credibilidade",
       "price": "a partir de R$ 1.597*",
-      "maintenance": "+ R$\u00a045/mês de manutenção",
+      "maintenance": "+ R$ 45/mês de manutenção",
       "features": [
         "Até 5 páginas (home, sobre, serviços, contato + 1)",
         "Design feito para o seu conteúdo",
@@ -311,7 +311,7 @@
       "name": "Landing page",
       "tagline": "Para converter o tráfego de uma campanha ou produto específico",
       "price": "a partir de R$ 987*",
-      "maintenance": "+ R$\u00a035/mês de manutenção",
+      "maintenance": "+ R$ 35/mês de manutenção",
       "features": [
         "Página única, focada em uma conversão",
         "Copy e estrutura pensadas para conversão",
@@ -477,5 +477,12 @@
     "tagline": "Sites e sistemas sob medida, entregues por quem também é engenheiro de software.",
     "rights": "Todos os direitos reservados.",
     "portfolio": "Portfolio pessoal"
+  },
+  "street": {
+    "placeholder": "SEU NEGÓCIO AQUI",
+    "open": "ABERTO",
+    "progress": "Andamento da obra",
+    "stepsLabel": "Etapas do projeto",
+    "streetLabel": "Maquete de uma rua comercial com um terreno vazio que vira a loja do seu negócio"
   }
 }
