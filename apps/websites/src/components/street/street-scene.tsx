@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
-import { readStreetScroll, sceneInput } from './scene-state'
+import { mapBuild, readStreetScroll, sceneInput } from './scene-state'
 
 /*
  * The street: seven shopfronts in a frontal diorama, one of them an empty lot
@@ -389,6 +389,151 @@ function makeShop(def: ShopDef, index: number, glowTex: THREE.Texture, fontReady
   return group
 }
 
+
+
+// Floor plan drawn like a blueprint; `phase` adds the client's sticky notes (1) and the approval stamp (2).
+function blueprintTexture(phase: number, labels: { note: string; stamp: string }, fontOk: boolean) {
+  const W = 1024
+  const H = 700
+  return canvasTexture(W, H, (g) => {
+    g.fillStyle = '#17358a'
+    g.fillRect(0, 0, W, H)
+    g.strokeStyle = 'rgba(190,215,255,0.18)'
+    g.lineWidth = 1
+    for (let x = 0; x <= W; x += 32) {
+      g.beginPath()
+      g.moveTo(x, 0)
+      g.lineTo(x, H)
+      g.stroke()
+    }
+    for (let y = 0; y <= H; y += 32) {
+      g.beginPath()
+      g.moveTo(0, y)
+      g.lineTo(W, y)
+      g.stroke()
+    }
+    g.strokeStyle = '#eaf2ff'
+    g.fillStyle = '#eaf2ff'
+    g.lineWidth = 8
+    g.strokeRect(64, 64, 640, 440) // shop walls
+    g.lineWidth = 3
+    g.strokeRect(78, 78, 612, 412)
+    // door gap with swing
+    g.fillStyle = '#17358a'
+    g.fillRect(520, 496, 110, 18)
+    g.fillStyle = '#eaf2ff'
+    g.lineWidth = 3
+    g.beginPath()
+    g.moveTo(520, 505)
+    g.lineTo(520, 400)
+    g.stroke()
+    g.beginPath()
+    g.arc(520, 505, 105, -Math.PI / 2, 0)
+    g.stroke()
+    // windows
+    for (const [x, w] of [[140, 220]]) {
+      g.lineWidth = 6
+      g.beginPath()
+      g.moveTo(x, 505)
+      g.lineTo(x + w, 505)
+      g.stroke()
+    }
+    // counter, shelves, table
+    g.lineWidth = 3
+    g.strokeRect(120, 110, 280, 60)
+    g.strokeRect(440, 110, 220, 40)
+    g.strokeRect(120, 260, 120, 120)
+    g.strokeRect(300, 280, 80, 80)
+    g.beginPath()
+    g.moveTo(120, 260)
+    g.lineTo(240, 380)
+    g.moveTo(240, 260)
+    g.lineTo(120, 380)
+    g.stroke()
+    g.setLineDash([10, 8])
+    g.beginPath()
+    g.moveTo(380, 200)
+    g.lineTo(380, 460)
+    g.stroke()
+    g.setLineDash([])
+    // dimension lines
+    g.lineWidth = 2
+    const dim = (x1: number, y1: number, x2: number, y2: number, txt: string, vertical = false) => {
+      g.beginPath()
+      g.moveTo(x1, y1)
+      g.lineTo(x2, y2)
+      g.stroke()
+      for (const [x, y] of [[x1, y1], [x2, y2]]) {
+        g.beginPath()
+        if (vertical) {
+          g.moveTo(x - 8, y)
+          g.lineTo(x + 8, y)
+        } else {
+          g.moveTo(x, y - 8)
+          g.lineTo(x, y + 8)
+        }
+        g.stroke()
+      }
+      g.font = `22px ${fontOk ? BUNGEE : '"Arial Black", sans-serif'}`
+      g.textAlign = 'center'
+      g.textBaseline = 'middle'
+      if (vertical) {
+        g.save()
+        g.translate(x1 - 22, (y1 + y2) / 2)
+        g.rotate(-Math.PI / 2)
+        g.fillText(txt, 0, 0)
+        g.restore()
+      } else g.fillText(txt, (x1 + x2) / 2, y1 + 26)
+    }
+    dim(64, 548, 704, 548, '6,0 m')
+    dim(40, 64, 40, 504, '5,2 m', true)
+    // title block
+    g.lineWidth = 3
+    g.strokeRect(730, 470, 260, 190)
+    g.font = `26px ${fontOk ? BUNGEE : '"Arial Black", sans-serif'}`
+    g.textAlign = 'left'
+    g.fillText('PLANTA', 748, 512)
+    g.font = '20px sans-serif'
+    g.fillText('rev. A', 748, 548)
+    if (phase >= 1) {
+      // sticky notes: the client co-creates
+      const note = (x: number, y: number, col: string, rot: number) => {
+        g.save()
+        g.translate(x, y)
+        g.rotate(rot)
+        g.fillStyle = col
+        g.fillRect(-70, -52, 140, 104)
+        g.fillStyle = 'rgba(0,0,0,0.55)'
+        g.fillRect(-52, -30, 96, 8)
+        g.fillRect(-52, -10, 70, 8)
+        g.fillRect(-52, 10, 84, 8)
+        g.restore()
+      }
+      note(790, 150, '#ffd24a', -0.08)
+      note(900, 280, '#ff8fbf', 0.07)
+      note(780, 330, '#7ee6c4', -0.04)
+      g.strokeStyle = '#ffd24a'
+      g.lineWidth = 5
+      g.beginPath()
+      g.arc(420, 120, 64, 0, Math.PI * 2)
+      g.stroke()
+    }
+    if (phase >= 2) {
+      g.save()
+      g.translate(520, 330)
+      g.rotate(-0.2)
+      g.strokeStyle = '#38d9a0'
+      g.fillStyle = '#38d9a0'
+      g.lineWidth = 10
+      g.strokeRect(-190, -52, 380, 104)
+      g.font = `54px ${fontOk ? BUNGEE : '"Arial Black", sans-serif'}`
+      g.textAlign = 'center'
+      g.textBaseline = 'middle'
+      g.fillText(labels.stamp, 0, 4)
+      g.restore()
+    }
+  }).tex
+}
 
 /* ------------------------- people and trees ------------------------- */
 
@@ -863,6 +1008,29 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
     scene.add(p)
     visitors.push({ p, side: i % 2 ? 1 : -1, doorX: DOOR_X + (vr() - 0.5) * 0.3, offset: i / VISITORS, lane: FRONT_Z + 1.25 + vr() * 1.3 })
   }
+  // step 3: planning. A blueprint floats over the lot and a ghost wireframe previews the building.
+  const bpLabels = { note: '', stamp: 'VALIDADO' }
+  const bpMat = new THREE.MeshBasicMaterial({ map: blueprintTexture(0, bpLabels, fontReady), side: THREE.DoubleSide, transparent: true })
+  const blueprint = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 4.5), bpMat)
+  blueprint.position.set(0, 6.9, 1.9)
+  blueprint.visible = false
+  lot.add(blueprint)
+  const bpFrame = new THREE.Mesh(new THREE.PlaneGeometry(6.9, 4.8), new THREE.MeshBasicMaterial({ color: '#0b0e2e', side: THREE.DoubleSide, transparent: true }))
+  bpFrame.position.set(0, 6.9, 1.86)
+  bpFrame.visible = false
+  lot.add(bpFrame)
+  const ghostMat = new THREE.LineBasicMaterial({ color: '#8fd0ff', transparent: true, opacity: 0 })
+  const ghost = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(BUILDING_W, LOT_H, BUILDING_D)), ghostMat)
+  ghost.position.y = LOT_H / 2
+  const ghostDoor = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.6, 2.8, 0.05)), ghostMat)
+  ghostDoor.position.set(0, 1.7, FRONT_Z + 0.03)
+  const ghostGroup = new THREE.Group()
+  ghostGroup.add(ghost, ghostDoor)
+  ghostGroup.visible = false
+  lot.add(ghostGroup)
+  const bpPhases = [bpMat.map as THREE.Texture, blueprintTexture(1, bpLabels, fontReady), blueprintTexture(2, bpLabels, fontReady)]
+  let bpPhase = 0
+
   // the shop door: a real door the visitors walk through (opens while someone enters)
   const doorG = new THREE.Group()
   doorG.position.set(DOOR_X, 0.2, FRONT_Z + 0.06)
@@ -982,7 +1150,8 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
       redrawSigns()
     }
     const scroll = readStreetScroll()
-    const b = clamp(scroll.build, 0, 4)
+    const raw = clamp(scroll.build, 0, 5)
+    const b = mapBuild(raw)
 
     // lot stages
     const fenceOn = 1 - smooth(1.55, 1.95, b)
@@ -994,11 +1163,31 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
     billboardGlow.material.opacity = 0.3 * flick * fenceOn
     bMat.color.setScalar(flick)
 
-    const paperIn = smooth(0.55, 0.95, b) * (1 - smooth(1.3, 1.6, b))
+    const paperIn = smooth(0.55, 0.95, b) * (1 - smooth(1.2, 1.55, raw))
     paper.visible = paperIn > 0.01
     paper.scale.setScalar(Math.max(0.001, paperIn))
     paper.position.y = 7.2 + Math.sin(time * 1.4) * 0.15 - (1 - paperIn) * 1.6
     paper.rotation.y = Math.sin(time * 0.8) * 0.35
+
+    // planning: blueprint in, sticky notes, validated stamp, then it folds away as construction starts
+    const planIn = smooth(1.55, 2.0, raw) * (1 - smooth(2.4, 2.75, raw))
+    blueprint.visible = planIn > 0.01
+    bpFrame.visible = blueprint.visible
+    blueprint.scale.setScalar(Math.max(0.001, planIn))
+    bpFrame.scale.setScalar(Math.max(0.001, planIn))
+    blueprint.position.y = 6.9 + Math.sin(time * 1.2) * 0.12 - (1 - planIn) * 1.4
+    bpFrame.position.y = blueprint.position.y
+    blueprint.rotation.y = bpFrame.rotation.y = Math.sin(time * 0.7) * 0.12
+    const phase = raw > 2.2 ? 2 : raw > 1.85 ? 1 : 0
+    if (phase !== bpPhase) {
+      bpPhase = phase
+      bpMat.map = bpPhases[phase]
+      bpMat.needsUpdate = true
+    }
+    const ghostOn = smooth(1.5, 1.9, raw) * (1 - smooth(2.5, 3.0, raw))
+    ghostGroup.visible = ghostOn > 0.01
+    ghostMat.opacity = 0.75 * ghostOn * (reduced ? 1 : 0.85 + 0.15 * Math.sin(time * 3))
+    ghostGroup.scale.y = Math.max(0.001, ghostOn)
 
     const rise = smooth(1.15, 2.2, b)
     clip.constant = 0.01 + rise * (LOT_H + 0.4)

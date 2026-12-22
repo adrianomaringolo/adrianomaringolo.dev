@@ -45,6 +45,10 @@
         "description": "Scope, deadline and price fixed in writing, before a single line of code."
       },
       {
+        "title": "Planning and prototyping",
+        "description": "Before building, we draw the site's floor plan together: page map, screens and flows. You review, ask for changes and create with me before any code."
+      },
+      {
         "title": "Development",
         "description": "Built in stages, with review points along the way. You follow along instead of getting a surprise at the end."
       },
@@ -78,7 +82,15 @@
     "launchedDetail": "Hosting, domain and HTTPS configured",
     "demoLabel": "Demo",
     "closing": "This is just a small example. Yours will be one of a kind, made to look like you.",
-    "closingCta": "Get a quote"
+    "closingCta": "Get a quote",
+    "planning": {
+      "map": "Site and page map",
+      "proto": "Screen prototype",
+      "approve": "You review and adjust with me",
+      "title": "Project plan",
+      "note": "Draft to review",
+      "stamp": "APPROVED"
+    }
   },
   "why": {
     "headline": "Why have a website of your own?",

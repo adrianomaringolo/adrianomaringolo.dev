@@ -45,6 +45,10 @@
         "description": "Escopo, prazo e valor fechados no papel, antes de qualquer linha de código."
       },
       {
+        "title": "Planejamento e prototipação",
+        "description": "Antes de construir, desenhamos a planta do site juntos: mapa de páginas, telas e fluxos. Você valida, pede ajustes e cria comigo antes de qualquer código."
+      },
+      {
         "title": "Desenvolvimento",
         "description": "Construído em etapas, com pontos de revisão no caminho. Você acompanha tudo, em vez de receber uma surpresa no fim."
       },
@@ -78,7 +82,15 @@
     "launchedDetail": "Hospedagem, domínio e HTTPS configurados",
     "demoLabel": "Demonstração",
     "closing": "Esse é só um pequeno exemplo. O seu vai ser um site exclusivo, com a sua cara.",
-    "closingCta": "Pedir orçamento"
+    "closingCta": "Pedir orçamento",
+    "planning": {
+      "map": "Mapa do site e das páginas",
+      "proto": "Protótipo das telas",
+      "approve": "Você valida e ajusta comigo",
+      "title": "Planta do projeto",
+      "note": "Rascunho para validar",
+      "stamp": "VALIDADO"
+    }
   },
   "why": {
     "headline": "Por que ter um site próprio?",

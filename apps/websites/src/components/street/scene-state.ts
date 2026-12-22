@@ -41,7 +41,7 @@ export interface StreetScroll {
   hero: number
   /** 0 to 1 while the camera moves in on the lot. */
   enter: number
-  /** 0 (empty lot) to 4 (shop open, visitors arriving), driven by the pinned process stage. */
+  /** 0 (empty lot) to 5 (shop open, visitors arriving), driven by the pinned process stage. */
   build: number
 }
 
@@ -58,6 +58,16 @@ export function readStreetScroll(): StreetScroll {
   return {
     hero: clamp(s / vh),
     enter: clamp((s - vh * 0.1) / (vh * 0.9)),
-    build: clamp((s - vh) / span) * 4,
+    build: clamp((s - vh) / span) * 5,
   }
+}
+
+/**
+ * The scroll runs through six steps. Planning (raw 1 to 2.5) pauses the building timeline,
+ * so the scene's original 0..4 timeline resumes once development starts.
+ */
+export function mapBuild(raw: number): number {
+  if (raw <= 1) return raw
+  if (raw <= 2.5) return 1
+  return 1 + (raw - 2.5) * 1.2
 }
