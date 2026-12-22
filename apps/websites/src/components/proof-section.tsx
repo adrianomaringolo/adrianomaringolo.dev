@@ -15,91 +15,66 @@ export function ProofSection() {
   const [idx, setIdx] = useState(0)
   const [mobile, setMobile] = useState(false)
   const item = items[idx]
+  const view = useRef<HTMLDivElement>(null)
   const track = useRef<HTMLDivElement>(null)
-  const drag = useRef({ active: false, moved: false, x: 0, left: 0 })
-  const [, force] = useState(0)
-
-  const slideEls = () => Array.from(track.current?.querySelectorAll<HTMLElement>('[data-slide]') ?? [])
-  const centerOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2
-
-  const anim = useRef(0)
-  const animating = useRef(false)
   const target = useRef(0)
+  const [offsets, setOffsets] = useState<number[]>([])
+  const [dragX, setDragX] = useState<number | null>(null)
+  const drag = useRef({ id: -1, x: 0, t: 0, moved: false })
 
-  // Own easing instead of native smooth scroll: snap-mandatory fights the
-  // browser's smooth scroll and the active slide flickers mid-way.
-  function go(i: number, instant = false) {
+  // Offset (px) that centers each slide in the viewport. The track moves with
+  // a CSS transform so the transition runs on the compositor, not the main thread.
+  useEffect(() => {
+    const measure = () => {
+      const v = view.current
+      const tr = track.current
+      if (!v || !tr) return
+      const els = Array.from(tr.querySelectorAll<HTMLElement>('[data-slide]'))
+      setOffsets(els.map((el) => v.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2)))
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    if (view.current) ro.observe(view.current)
+    track.current && Array.from(track.current.children).forEach((c) => ro.observe(c))
+    return () => ro.disconnect()
+  }, [mobile, items.length])
+
+  function go(i: number) {
     const n = Math.max(0, Math.min(items.length - 1, i))
-    const el = slideEls()[n]
-    const t = track.current
-    if (!el || !t) return
     target.current = n
     setIdx(n)
-    const from = t.scrollLeft
-    const to = centerOf(el) - t.clientWidth / 2
-    cancelAnimationFrame(anim.current)
-    if (instant || Math.abs(to - from) < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      t.scrollLeft = to
-      return
-    }
-    animating.current = true
-    t.style.scrollSnapType = 'none'
-    const dur = Math.min(900, 450 + Math.abs(to - from) * 0.25)
-    const start = performance.now()
-    const step = (now: number) => {
-      const p = Math.min(1, (now - start) / dur)
-      const e = 1 - Math.pow(1 - p, 4)
-      t.scrollLeft = from + (to - from) * e
-      if (p < 1) anim.current = requestAnimationFrame(step)
-      else {
-        animating.current = false
-        t.style.scrollSnapType = ''
-      }
-    }
-    anim.current = requestAnimationFrame(step)
-  }
-
-  function onScroll() {
-    const t = track.current
-    if (!t || animating.current) return
-    const mid = t.scrollLeft + t.clientWidth / 2
-    let best = 0
-    let dist = Infinity
-    slideEls().forEach((el, i) => {
-      const d = Math.abs(centerOf(el) - mid)
-      if (d < dist) { dist = d; best = i }
-    })
-    target.current = best
-    setIdx(best)
   }
 
   function onPointerDown(e: PointerEvent<HTMLDivElement>) {
-    if (e.pointerType !== 'mouse') return
-    drag.current = { active: true, moved: false, x: e.clientX, left: track.current?.scrollLeft ?? 0 }
-    force((n) => n + 1)
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    drag.current = { id: e.pointerId, x: e.clientX, t: performance.now(), moved: false }
   }
   function onPointerMove(e: PointerEvent<HTMLDivElement>) {
     const d = drag.current
-    if (!d.active || !track.current) return
+    if (d.id !== e.pointerId) return
     const dx = e.clientX - d.x
-    if (Math.abs(dx) > 5) d.moved = true
-    track.current.scrollLeft = d.left - dx
+    if (!d.moved && Math.abs(dx) > 6) {
+      d.moved = true
+      view.current?.setPointerCapture(e.pointerId)
+    }
+    if (d.moved) setDragX(dx)
   }
-  function onPointerEnd() {
-    if (!drag.current.active) return
-    drag.current.active = false
-    force((n) => n + 1)
-    go(idx)
-    setTimeout(() => { drag.current.moved = false }, 0)
+  function onPointerEnd(e: PointerEvent<HTMLDivElement>) {
+    const d = drag.current
+    if (d.id !== e.pointerId) return
+    d.id = -1
+    if (d.moved) {
+      const dx = e.clientX - d.x
+      const v = dx / Math.max(1, performance.now() - d.t)
+      const fling = Math.abs(v) > 0.45
+      const far = Math.abs(dx) > (view.current?.clientWidth ?? 800) * 0.12
+      setDragX(null)
+      if (fling || far) go(target.current + (dx < 0 ? 1 : -1))
+      setTimeout(() => { d.moved = false }, 0)
+    }
   }
 
-  // Switching desktop/mobile changes slide widths: re-center the active one.
-  useEffect(() => {
-    const el = slideEls()[idx]
-    const t = track.current
-    if (el && t) t.scrollLeft = centerOf(el) - t.clientWidth / 2
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mobile])
+  const shift = (offsets[idx] ?? 0) + (dragX ?? 0)
 
   return (
     <section
@@ -162,26 +137,30 @@ export function ProofSection() {
             </div>
 
             <div
-              ref={track}
+              ref={view}
               role="region"
               aria-roledescription="carousel"
               aria-label={t('proof.headline')}
               tabIndex={0}
-              onScroll={onScroll}
               onKeyDown={(e) => {
                 if (e.key === 'ArrowRight') { e.preventDefault(); go(target.current + 1) }
                 if (e.key === 'ArrowLeft') { e.preventDefault(); go(target.current - 1) }
               }}
-              onPointerDown={(e) => { cancelAnimationFrame(anim.current); animating.current = false; if (track.current) track.current.style.scrollSnapType = ''; onPointerDown(e) }}
-              onTouchStart={() => { cancelAnimationFrame(anim.current); animating.current = false; if (track.current) track.current.style.scrollSnapType = '' }}
+              onPointerDown={onPointerDown}
               onPointerMove={onPointerMove}
               onPointerUp={onPointerEnd}
               onPointerCancel={onPointerEnd}
+              style={{ touchAction: 'pan-y' }}
               className={cn(
-                'no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-[7.5vw] py-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-saffron sm:-mx-6 lg:-mx-10 lg:gap-8 lg:px-[15vw]',
-                drag.current.active ? 'cursor-grabbing' : 'cursor-grab snap-x snap-mandatory',
+                '-mx-4 overflow-hidden py-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-saffron sm:-mx-6 lg:-mx-10',
+                dragX !== null ? 'cursor-grabbing' : 'cursor-grab',
               )}
             >
+              <div
+                ref={track}
+                className={cn('flex w-max gap-5 will-change-transform lg:gap-8', dragX === null && 'transition-transform duration-[750ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none')}
+                style={{ transform: `translate3d(${shift}px,0,0)` }}
+              >
               {items.map((it, i) => {
                 const on = i === idx
                 const m = mobile && it.mobile !== false
@@ -194,7 +173,7 @@ export function ProofSection() {
                     aria-label={`${i + 1} / ${items.length}: ${it.title}`}
                     onClick={() => { if (!on && !drag.current.moved) go(i) }}
                     className={cn(
-                      'shrink-0 snap-center transition-[opacity,transform] duration-500 ease-out-expo will-change-transform',
+                      'shrink-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]',
                       m ? 'w-[min(62vw,300px)]' : 'w-[85vw] max-w-[860px] lg:w-[70vw]',
                       on ? 'scale-100 opacity-100' : 'scale-[0.92] cursor-pointer opacity-45 hover:opacity-70',
                     )}
@@ -225,6 +204,7 @@ export function ProofSection() {
                   </div>
                 )
               })}
+              </div>
             </div>
 
             <div className="mt-8 flex justify-center gap-2" role="tablist" aria-label={t('proof.headline')}>
