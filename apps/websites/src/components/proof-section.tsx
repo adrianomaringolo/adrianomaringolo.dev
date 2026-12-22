@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 import { ArrowUpRight } from 'lucide-react'
 import { useState } from 'react'
 
-type ProofItem = { key: string; title: string; kind: string; description: string; url: string }
+type ProofItem = { key: string; title: string; kind: string; description: string; url: string; mobile?: boolean }
 
 const awnings = ['var(--mint)', 'var(--pink)', 'var(--cyan)']
 
@@ -15,6 +15,7 @@ export function ProofSection() {
   const [idx, setIdx] = useState(0)
   const [mobile, setMobile] = useState(false)
   const item = items[idx]
+  const showMobile = mobile && item?.mobile !== false
 
   return (
     <section
@@ -60,7 +61,7 @@ export function ProofSection() {
                     {it.title}
                   </button>
                 ))}
-                <span className="ml-auto inline-flex rounded-lg border-2 border-chalk/20 p-0.5 text-sm font-bold">
+                {item.mobile !== false && <span className="ml-auto inline-flex rounded-lg border-2 border-chalk/20 p-0.5 text-sm font-bold">
                   {[false, true].map((m) => (
                     <button
                       key={String(m)}
@@ -72,7 +73,7 @@ export function ProofSection() {
                       {m ? t('proof.mobile') : t('proof.desktop')}
                     </button>
                   ))}
-                </span>
+                </span>}
               </div>
               <div className="awning" style={{ ['--awn' as string]: awnings[idx % awnings.length] }} aria-hidden />
               <div className="overflow-hidden rounded-b-xl bg-enamel p-2.5 shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]">
@@ -81,12 +82,12 @@ export function ProofSection() {
                 </div>
                 <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block">
                   <img
-                    key={`${item.key}-${mobile}`}
-                    src={`/projects/${item.key}${mobile ? '-m' : ''}.webp`}
+                    key={`${item.key}-${showMobile}`}
+                    src={`/projects/${item.key}${showMobile ? '-m' : ''}.webp`}
                     alt={t('proof.screenshotAlt').replace('{title}', item.title)}
                     className={cn(
-                      'step-in mx-auto w-full rounded-md object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.015]',
-                      mobile ? 'aspect-[9/16] max-w-[280px]' : 'aspect-[2/1]',
+                      'step-in mx-auto w-full rounded-md transition-transform duration-700 ease-out-expo group-hover:scale-[1.015]',
+                      showMobile ? 'h-auto max-h-[70vh] w-auto max-w-full' : 'h-auto',
                     )}
                   />
                 </a>
@@ -109,6 +110,16 @@ export function ProofSection() {
             </div>
           </div>
         )}
+
+        <a
+          href="https://adrianomaringolo.dev/projects"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group mt-16 flex items-center justify-between gap-6 rounded-3xl border-4 border-cream bg-saffron px-7 py-8 text-enamel shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)] transition-transform duration-300 ease-out-expo hover:-translate-y-1 active:scale-[0.99] sm:px-12 sm:py-12"
+        >
+          <span className="sign-type text-[clamp(1.3rem,3.4vw,2.6rem)] leading-tight text-balance">{t('proof.bigCta')}</span>
+          <ArrowUpRight className="h-9 w-9 shrink-0 transition-transform duration-300 ease-out-expo group-hover:translate-x-1 group-hover:-translate-y-1 sm:h-14 sm:w-14" />
+        </a>
       </div>
     </section>
   )

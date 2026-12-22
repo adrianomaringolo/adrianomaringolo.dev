@@ -451,35 +451,71 @@
   },
   "proof": {
     "headline": "Sites that are already live",
-    "subline": "Real projects, real clients. Click through and browse them.",
+    "subline": "Real projects, for clients and my own. Click through and browse them.",
     "items": [
       {
         "key": "yane",
         "title": "Yane Leitão",
         "kind": "Business website",
         "description": "Site for a personal chef specialized in functional food, with a gallery, detailed services and an intake form that qualifies leads.",
-        "url": "https://yaneleitao.com.br"
+        "url": "https://yaneleitao.com.br",
+        "mobile": true
       },
       {
         "key": "golaser",
         "title": "GoLaser Barão Geraldo",
         "kind": "Business website",
         "description": "Site for an aesthetics clinic with over 17 treatment protocols organized in tabs and conversion tracking.",
-        "url": "https://golaserbaraogeraldo.com.br"
+        "url": "https://golaserbaraogeraldo.com.br",
+        "mobile": true
       },
       {
         "key": "gota",
         "title": "Gota de Cura",
         "kind": "Web app",
         "description": "Volunteer project: catalog, ordering system and management panel for a non-profit aromatherapy initiative.",
-        "url": "https://www.gotadecura.com.br"
+        "url": "https://www.gotadecura.com.br",
+        "mobile": true
+      },
+      {
+        "key": "unicorn",
+        "title": "UnicornRush",
+        "kind": "3D game · own product",
+        "description": "Kids running game built with three.js: 22 unicorns and 15 tracks, all drawn in code. Bilingual, reads aloud and works offline as a PWA.",
+        "url": "https://unicorn-rush-ten.vercel.app",
+        "mobile": true
+      },
+      {
+        "key": "portal",
+        "title": "Portal da Morada",
+        "kind": "Management system",
+        "description": "Volunteer project: a PWA and web app that centralizes a community organization's operations, with announcements, schedules, a library and permissions.",
+        "url": "https://portal.morada.org.br/",
+        "mobile": false
+      },
+      {
+        "key": "taskmate",
+        "title": "Taskmate",
+        "kind": "Web app · own product",
+        "description": "Task manager with natural-language capture, board and calendar. No account and no server, it even works offline.",
+        "url": "https://get-taskmate.web.app/produto/",
+        "mobile": true
+      },
+      {
+        "key": "amigo",
+        "title": "Amigo do Bolso",
+        "kind": "Web app · own product",
+        "description": "Free spending-control app for phones: each category raises a blue, yellow or red flag. No spreadsheet.",
+        "url": "https://amigodobolso.dolfyn.com.br/produto",
+        "mobile": true
       }
     ],
     "visit": "Visit site",
     "screenshotAlt": "Home page of the {title} website",
     "cta": "See the full portfolio",
     "desktop": "Desktop",
-    "mobile": "Phone"
+    "mobile": "Phone",
+    "bigCta": "See every project in my portfolio"
   },
   "contact": {
     "headline": "Shall we get your project live?",

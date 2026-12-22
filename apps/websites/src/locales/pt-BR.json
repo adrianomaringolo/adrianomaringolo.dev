@@ -451,35 +451,71 @@
   },
   "proof": {
     "headline": "Sites que já estão no ar",
-    "subline": "Projetos reais, com clientes reais. Clique e navegue neles.",
+    "subline": "Projetos reais, de clientes e meus. Clique e navegue neles.",
     "items": [
       {
         "key": "yane",
         "title": "Yane Leitão",
         "kind": "Site institucional",
         "description": "Site para uma personal chef de alimentação funcional, com galeria, serviços detalhados e formulário de anamnese para qualificar contatos.",
-        "url": "https://yaneleitao.com.br"
+        "url": "https://yaneleitao.com.br",
+        "mobile": true
       },
       {
         "key": "golaser",
         "title": "GoLaser Barão Geraldo",
         "kind": "Site institucional",
         "description": "Site para clínica de estética com mais de 17 protocolos organizados em abas e rastreamento de conversões.",
-        "url": "https://golaserbaraogeraldo.com.br"
+        "url": "https://golaserbaraogeraldo.com.br",
+        "mobile": true
       },
       {
         "key": "gota",
         "title": "Gota de Cura",
         "kind": "Web app",
         "description": "Projeto voluntário: catálogo, sistema de pedidos e painel de gestão para uma iniciativa de aromaterapia sem fins lucrativos.",
-        "url": "https://www.gotadecura.com.br"
+        "url": "https://www.gotadecura.com.br",
+        "mobile": true
+      },
+      {
+        "key": "unicorn",
+        "title": "UnicornRush",
+        "kind": "Jogo 3D · produto próprio",
+        "description": "Jogo infantil de corrida feito com three.js: 22 unicórnios e 15 pistas, tudo desenhado por código. Bilíngue, lê em voz alta e funciona offline como PWA.",
+        "url": "https://unicorn-rush-ten.vercel.app",
+        "mobile": true
+      },
+      {
+        "key": "portal",
+        "title": "Portal da Morada",
+        "kind": "Sistema de gestão",
+        "description": "Projeto voluntário: PWA e web app que centraliza a operação de uma organização comunitária, com comunicados, escalas, biblioteca e permissões.",
+        "url": "https://portal.morada.org.br/",
+        "mobile": false
+      },
+      {
+        "key": "taskmate",
+        "title": "Taskmate",
+        "kind": "Web app · produto próprio",
+        "description": "Gerenciador de tarefas com captura em linguagem natural, quadro e calendário. Sem conta e sem servidor, funciona até sem internet.",
+        "url": "https://get-taskmate.web.app/produto/",
+        "mobile": true
+      },
+      {
+        "key": "amigo",
+        "title": "Amigo do Bolso",
+        "kind": "Web app · produto próprio",
+        "description": "App gratuito de controle de gastos para o celular: cada categoria hasteia uma bandeira azul, amarela ou vermelha. Sem planilha.",
+        "url": "https://amigodobolso.dolfyn.com.br/produto",
+        "mobile": true
       }
     ],
     "visit": "Visitar site",
     "screenshotAlt": "Página inicial do site {title}",
     "cta": "Ver o portfolio completo",
     "desktop": "Computador",
-    "mobile": "Celular"
+    "mobile": "Celular",
+    "bigCta": "Ver todos os projetos no meu portfolio"
   },
   "contact": {
     "headline": "Vamos colocar o seu projeto no ar?",
