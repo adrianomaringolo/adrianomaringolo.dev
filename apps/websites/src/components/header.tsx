@@ -6,13 +6,13 @@ import { cn } from '@/lib/utils'
 import { Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
-// Street numbers: the menu is the list of addresses along the street, top to bottom.
+// Menu entries, in page order.
 const navItems = [
-  { key: 'process', href: '#como-funciona', n: '100' },
-  { key: 'packages', href: '#pacotes', n: '200' },
-  { key: 'work', href: '#projetos', n: '300' },
-  { key: 'faq', href: '#perguntas', n: '400' },
-  { key: 'contact', href: '#contato', n: '500' },
+  { key: 'process', href: '#como-funciona' },
+  { key: 'packages', href: '#pacotes' },
+  { key: 'work', href: '#projetos' },
+  { key: 'faq', href: '#perguntas' },
+  { key: 'contact', href: '#contato' },
 ] as const
 
 export function Header() {
@@ -101,9 +101,8 @@ export function Header() {
             <a
               href={item.href}
               onClick={() => setOpen(false)}
-              className="group flex items-baseline gap-5 py-5 hover:text-saffron"
+              className="group flex items-baseline py-5 hover:text-saffron"
             >
-              <span className="sign-type w-14 text-lg text-saffron sm:text-2xl">{item.n}</span>
               <span className="sign-type text-[clamp(1.5rem,5vw,3rem)] leading-none">{t(`nav.${item.key}`)}</span>
             </a>
           </li>
