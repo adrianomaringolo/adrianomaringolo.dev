@@ -6,8 +6,6 @@ import { ArrowUpRight } from 'lucide-react'
 import { useEffect, useState } from 'react'
 
 const INSTAGRAM_URL = 'https://www.instagram.com/adrianomaringolo.dev/'
-const tones = ['var(--tomato)', 'var(--mint)', 'var(--pink)', 'var(--cyan)']
-
 // Real covers of posts already published, grouped by the topics listed in instagram.topics.
 const covers: { n: string; alt: string }[][] = [
   [
@@ -73,18 +71,14 @@ export function InstagramSection() {
         </div>
 
         <div data-reveal onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-          <div
-            className="relative grid aspect-square place-items-center overflow-hidden rounded-2xl border-4 border-cream shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]"
-            style={{ background: tones[active % tones.length] }}
-            aria-live="polite"
-          >
-            <div key={active} className="step-in relative h-[84%] w-[60%]">
+          <div className="relative grid place-items-center py-4" aria-live="polite">
+            <div key={active} className="step-in relative aspect-[4/5] w-[min(62%,22rem)]">
               {(covers[active] ?? []).map((cover, i, all) => {
                 const pos = (i - front + all.length) % all.length
                 const fan = [
                   { x: 0, r: 0, z: 3 },
-                  { x: 30, r: 6, z: 2 },
-                  { x: -30, r: -6, z: 1 },
+                  { x: 42, r: 6, z: 2 },
+                  { x: -42, r: -6, z: 1 },
                 ][pos]
                 return (
                   <button
@@ -103,9 +97,6 @@ export function InstagramSection() {
                 )
               })}
             </div>
-            <span className="sign-type absolute bottom-3 left-3 rounded-lg bg-enamel px-3 py-1.5 text-sm text-saffron">
-              {topics[active]}
-            </span>
           </div>
           <ul className="mt-4 flex flex-wrap gap-2">
             {topics.map((topic, i) => (
