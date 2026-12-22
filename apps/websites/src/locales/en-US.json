@@ -505,11 +505,11 @@
         "mobile": true
       },
       {
-        "key": "unicorn",
-        "title": "UnicornRush",
-        "kind": "3D game · own product",
-        "description": "Kids running game built with three.js: 22 unicorns and 15 tracks, all drawn in code. Bilingual, reads aloud and works offline as a PWA.",
-        "url": "https://unicorn-rush-ten.vercel.app",
+        "key": "akalma",
+        "title": "Akalma",
+        "kind": "Institutional site · in development",
+        "description": "Integrative therapies website built around the brand's wheel of five elements: interactive home, guided breathing with narration and a direct WhatsApp invitation.",
+        "url": "https://akalmaluz-website.vercel.app",
         "mobile": true
       },
       {
