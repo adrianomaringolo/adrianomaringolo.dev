@@ -17,7 +17,10 @@
     "work": "Projetos",
     "contact": "Contato",
     "cta": "Pedir orçamento",
-    "faq": "Perguntas"
+    "faq": "Perguntas",
+    "open": "Abrir menu",
+    "close": "Fechar menu",
+    "menu": "Menu"
   },
   "hero": {
     "availability": "Agenda aberta para novos projetos",

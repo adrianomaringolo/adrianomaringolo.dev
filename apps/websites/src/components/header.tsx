@@ -3,7 +3,8 @@
 import { LanguageToggle } from '@/components/language-toggle'
 import { useLocale } from '@/hooks/use-locale'
 import { cn } from '@/lib/utils'
-import { useEffect, useState } from 'react'
+import { Menu, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
 
 // Street numbers: the menu is the list of addresses along the street, top to bottom.
 const navItems = [
@@ -17,6 +18,8 @@ const navItems = [
 export function Header() {
   const { t } = useLocale()
   const [solid, setSolid] = useState(false)
+  const [open, setOpen] = useState(false)
+  const buttonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const update = () => setSolid(window.scrollY > window.innerHeight * 5.4)
@@ -25,11 +28,30 @@ export function Header() {
     return () => window.removeEventListener('scroll', update)
   }, [])
 
+  // Close on Escape and lock page scroll while the menu is open.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        buttonRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prev
+    }
+  }, [open])
+
   return (
+    <>
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-300',
-        solid ? 'border-b border-line bg-ground-2/90 backdrop-blur-md' : 'border-b border-transparent',
+        solid || open ? 'border-b border-line bg-ground-2/95 backdrop-blur-md' : 'border-b border-transparent',
       )}
     >
       <a
@@ -44,21 +66,6 @@ export function Header() {
           <span className="hidden font-semibold text-chalk-soft sm:inline">/ websites</span>
         </a>
 
-        <nav className="hidden items-center gap-6 lg:flex" aria-label="Main navigation">
-          {navItems.map((item) => (
-            <a
-              key={item.key}
-              href={item.href}
-              className="group flex items-baseline gap-1.5 text-sm font-bold text-chalk/90 hover:text-chalk"
-            >
-              <span className="tabular rounded bg-chalk/10 px-1.5 py-0.5 text-[11px] font-extrabold text-saffron group-hover:bg-saffron group-hover:text-enamel">
-                {item.n}
-              </span>
-              {t(`nav.${item.key}`)}
-            </a>
-          ))}
-        </nav>
-
         <div className="flex items-center gap-2.5 sm:gap-4">
           <LanguageToggle />
           <a
@@ -67,8 +74,42 @@ export function Header() {
           >
             {t('nav.cta')}
           </a>
+          <button
+            ref={buttonRef}
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            aria-controls="site-menu"
+            aria-label={open ? t('nav.close') : t('nav.open')}
+            className="grid h-10 w-10 place-items-center rounded-xl border-2 border-chalk/25 text-chalk transition-colors hover:border-saffron hover:text-saffron focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-saffron"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
+
     </header>
+    <nav
+      id="site-menu"
+      aria-label="Main navigation"
+      hidden={!open}
+      className="step-in fixed inset-x-0 top-16 z-40 bottom-0 overflow-y-auto border-t border-line bg-ground-2/98 backdrop-blur-md"
+    >
+      <ul className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-10">
+        {navItems.map((item) => (
+          <li key={item.key} className="border-b border-line">
+            <a
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="group flex items-baseline gap-5 py-5 hover:text-saffron"
+            >
+              <span className="sign-type w-14 text-lg text-saffron sm:text-2xl">{item.n}</span>
+              <span className="sign-type text-[clamp(1.5rem,5vw,3rem)] leading-none">{t(`nav.${item.key}`)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    </>
   )
 }
