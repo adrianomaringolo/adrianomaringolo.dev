@@ -79,8 +79,8 @@
     },
     {
       "id": "orcamento",
-      "text": "Quer sair do aluguel? [pause] Fale comigo... e peça o seu orçamento. [long pause]",
-      "legenda": "Quer sair do aluguel? Fale comigo e peça o seu orçamento.",
+      "text": "Quer fazer a sua presença digital sair do aluguel? [pause] Fale comigo... e peça o seu orçamento. [long pause]",
+      "legenda": "Quer fazer a sua presença digital sair do aluguel? Fale comigo e peça o seu orçamento.",
       "hold": 0.5
     }
   ]

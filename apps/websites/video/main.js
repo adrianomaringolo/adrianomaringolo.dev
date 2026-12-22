@@ -1,5 +1,5 @@
 /* global gsap, Cena */
-// Animação "casa própria x aluguel" no estilo da rua do site: hora azul, formas
+// Animação "casa própria x aluguel" (a casa é uma loja em construção) no estilo da rua do site: hora azul, formas
 // low-poly. Tudo é desenhado em SVG aqui e movido por uma timeline GSAP pausada,
 // ancorada nas palavras da narração (TIMELINE).
 
@@ -39,32 +39,51 @@ Cena.start(() => {
       <polygon points="-9,-92 0,-98 9,-92 9,-76 -9,-76" fill="#f3c7a0"/><polygon points="-9,-92 0,-98 9,-92 9,-86 -9,-86" fill="${dark}"/></g>`;
   }
 
+  // Loja em construção, igual à do diorama do site: terreno com tapume, planta,
+  // parede subindo com andaime, toldo listrado, letreiro e vitrine acesa.
   function house(cx) {
-    const y = GY, wl = cx - 180, wr = cx + 180;
+    const y = GY, wl = cx - 200, wr = cx + 200, top = y - 300, d = 70;
+    let awn = '';
+    const n = 10, tw = (400 + 20) / n, bw = (400 + 68) / n;
+    for (let i = 0; i < n; i++) {
+      const c = i % 2 ? K.cream : '#38d9a0';
+      awn += `<polygon points="${wl - 10 + i * tw},${y - 214} ${wl - 10 + (i + 1) * tw},${y - 214} ${wl - 34 + (i + 1) * bw},${y - 158} ${wl - 34 + i * bw},${y - 158}" fill="${c}"/>`;
+    }
+    const prod = (x, yy, c) => `<rect x="${x}" y="${yy}" width="20" height="26" rx="3" fill="${c}"/>`;
+    const win = (x) => `<rect x="${x}" y="${y - 135}" width="100" height="105" rx="3" fill="${LIT}"/>
+        <rect x="${x}" y="${y - 135}" width="100" height="105" rx="3" fill="#fff" opacity=".18"/>
+        <rect x="${x + 6}" y="${y - 84}" width="88" height="5" fill="#b07a2c"/><rect x="${x + 6}" y="${y - 52}" width="88" height="5" fill="#b07a2c"/>
+        ${prod(x + 10, y - 112, K.pink)}${prod(x + 40, y - 112, K.cyan)}${prod(x + 68, y - 112, K.violet)}${prod(x + 14, y - 80, K.tomato)}${prod(x + 46, y - 80, K.mint)}${prod(x + 72, y - 80, K.saffron)}`;
+    const scaf = [-210, -70, 70, 210].map((dx) => `<rect x="${cx + dx - 3}" y="${y - 330}" width="6" height="330" fill="#c9ccf5"/>`).join('')
+      + [100, 200, 300].map((h) => `<rect x="${cx - 226}" y="${y - h - 4}" width="452" height="8" fill="#c08a4a"/><rect x="${cx - 226}" y="${y - h - 14}" width="452" height="4" fill="#c9ccf5"/>`).join('')
+      + `<path d="M${cx - 210},${y} L${cx + 210},${y - 300}" stroke="#c9ccf5" stroke-width="5"/>`;
     return `<g id="house">
-      <g class="h-plot"><polygon points="${cx - 330},${y} ${cx + 290},${y} ${cx + 350},${y + 40} ${cx - 270},${y + 40}" fill="#1c6f5c"/><polygon points="${cx - 330},${y} ${cx - 270},${y + 40} ${cx - 270},${y + 52} ${cx - 330},${y + 12}" fill="#134f42"/></g>
+      <g class="h-plot"><polygon points="${cx - 330},${y} ${cx + 290},${y} ${cx + 350},${y + 40} ${cx - 270},${y + 40}" fill="#7a5a47"/><polygon points="${cx - 330},${y} ${cx - 270},${y + 40} ${cx - 270},${y + 52} ${cx - 330},${y + 12}" fill="#5a4132"/></g>
+      <g class="h-fence"><rect x="${cx - 190}" y="${y - 56}" width="120" height="58" fill="url(#haz)"/><rect x="${cx + 70}" y="${y - 56}" width="120" height="58" fill="url(#haz)"/>
+        <polygon points="${cx - 18},${y + 24} ${cx + 18},${y + 24} ${cx + 8},${y - 26} ${cx - 8},${y - 26}" fill="${K.tomato}"/><rect x="${cx - 22}" y="${y + 24}" width="44" height="7" fill="#7a2f1b"/>
+        <polygon points="${cx + 230},${y + 20} ${cx + 262},${y + 20} ${cx + 253},${y - 20} ${cx + 239},${y - 20}" fill="${K.tomato}"/></g>
       <g class="h-line" fill="none" stroke="${K.cyan}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
-        <path pathLength="1" d="M${wl},${y} V${y - 240} H${wr} V${y}"/>
-        <path pathLength="1" d="M${wl - 22},${y - 240} L${cx},${y - 400} L${wr + 22},${y - 240} Z"/>
-        <path pathLength="1" d="M${wr},${y - 240} L${wr + 80},${y - 270} V${y - 30} L${wr},${y}"/>
-        <path pathLength="1" d="M${cx},${y - 400} L${cx + 80},${y - 430} L${wr + 102},${y - 270}"/>
-        <path pathLength="1" d="M${cx - 40},${y} V${y - 130} H${cx + 40} V${y}"/>
-        <path pathLength="1" d="M${cx - 150},${y - 190} h80 v80 h-80 Z M${cx + 70},${y - 190} h80 v80 h-80 Z"/>
+        <path pathLength="1" d="M${wl},${y} V${top} H${wr} V${y}"/>
+        <path pathLength="1" d="M${wr},${top} L${wr + d},${top - 28} V${y - 28} L${wr},${y} M${wl},${top} L${wl + d},${top - 28} H${wr + d}"/>
+        <path pathLength="1" d="M${cx - 170},${y - 285} h340 v60 h-340 Z"/>
+        <path pathLength="1" d="M${wl - 10},${y - 214} H${wr + 10} L${wr + 34},${y - 158} H${wl - 34} Z"/>
+        <path pathLength="1" d="M${cx - 44},${y} V${y - 140} H${cx + 44} V${y}"/>
+        <path pathLength="1" d="M${cx - 160},${y - 135} h100 v105 h-100 Z M${cx + 60},${y - 135} h100 v105 h-100 Z"/>
       </g>
       <g class="h-fill">
-        <polygon class="h-side" points="${wr},${y - 240} ${wr + 80},${y - 270} ${wr + 80},${y - 30} ${wr},${y}" fill="#d9bf94"/>
-        <rect class="h-wall" x="${wl}" y="${y - 240}" width="360" height="240" fill="${K.cream}"/>
-        <polygon points="${wl},${y - 240} ${wr},${y - 240} ${wr},${y - 150} ${wl},${y - 170}" fill="#fff" opacity=".25"/>
-        <polygon class="h-roof2" points="${cx},${y - 400} ${cx + 80},${y - 430} ${wr + 102},${y - 270} ${wr + 22},${y - 240}" fill="#c9452f"/>
-        <polygon class="h-roof" points="${wl - 22},${y - 240} ${cx},${y - 400} ${wr + 22},${y - 240}" fill="${K.tomato}"/>
-        <polygon points="${cx},${y - 400} ${wr + 22},${y - 240} ${cx},${y - 240}" fill="#000" opacity=".12"/>
-        <rect x="${cx + 90}" y="${y - 440}" width="44" height="80" fill="#9d5b3a"/><rect x="${cx + 84}" y="${y - 450}" width="56" height="14" fill="#7a432a"/>
-        <rect class="h-door" x="${cx - 40}" y="${y - 130}" width="80" height="130" rx="4" fill="${K.mint}"/><circle cx="${cx + 24}" cy="${y - 64}" r="6" fill="#0e0b30"/>
-        <rect class="h-win" x="${cx - 150}" y="${y - 190}" width="80" height="80" rx="4" fill="${LIT}"/><rect class="h-win" x="${cx + 70}" y="${y - 190}" width="80" height="80" rx="4" fill="${LIT}"/>
-        <path d="M${cx - 110},${y - 190} v80 M${cx - 150},${y - 150} h80 M${cx + 110},${y - 190} v80 M${cx + 70},${y - 150} h80" stroke="#b07a2c" stroke-width="5"/>
-        <rect x="${cx - 70}" y="${y}" width="140" height="12" fill="#b9b4f0"/>
+        <polygon points="${wr},${top} ${wr + d},${top - 28} ${wr + d},${y - 28} ${wr},${y}" fill="#cfc6b0"/>
+        <rect x="${wl}" y="${top}" width="400" height="300" fill="#f1ead8"/>
+        <polygon points="${wl},${top} ${wr},${top} ${wr},${top + 100} ${wl},${top + 70}" fill="#fff" opacity=".28"/>
+        <polygon points="${wl},${top} ${wl + d},${top - 28} ${wr + d},${top - 28} ${wr},${top}" fill="#b9b09a"/>
+        <rect x="${cx - 176}" y="${y - 150}" width="352" height="150" fill="#0b0e2e"/>
+        <rect x="${cx - 70}" y="${y}" width="140" height="12" fill="#b9b9f0"/>
       </g>
-      <g class="h-sign"><rect x="${cx - 120}" y="${y - 330}" width="240" height="56" rx="10" fill="#0e0b30" stroke="${K.saffron}" stroke-width="4"/><text x="${cx}" y="${y - 291}" font-size="30" text-anchor="middle" fill="${K.saffron}" style="font-family:Bungee;font-weight:400">SEU NOME</text></g>
+      <g class="h-scaf">${scaf}</g>
+      <g class="h-win">${win(cx - 160)}${win(cx + 60)}
+        <rect x="${cx + 70}" y="${y - 66}" width="80" height="22" rx="11" fill="#0e0b30" stroke="${K.pink}" stroke-width="3"/><text x="${cx + 110}" y="${y - 50}" font-size="13" text-anchor="middle" fill="${K.pink}">ABERTO</text></g>
+      <g class="h-door"><rect x="${cx - 44}" y="${y - 140}" width="88" height="140" rx="3" fill="${K.mint}"/><rect x="${cx - 34}" y="${y - 130}" width="68" height="124" rx="2" fill="${LIT}"/><rect x="${cx - 34}" y="${y - 130}" width="68" height="124" rx="2" fill="#fff" opacity=".18"/><circle cx="${cx + 26}" cy="${y - 64}" r="5" fill="#0e0b30"/></g>
+      <g class="h-awn">${awn}<polygon points="${wl - 34},${y - 158} ${wr + 34},${y - 158} ${wr + 34},${y - 150} ${wl - 34},${y - 150}" fill="#000" opacity=".25"/></g>
+      <g class="h-sign"><rect x="${cx - 170}" y="${y - 285}" width="340" height="60" rx="10" fill="#0e0b30" stroke="${K.saffron}" stroke-width="4"/><text x="${cx}" y="${y - 241}" font-size="34" text-anchor="middle" fill="${K.saffron}" style="font-family:Bungee;font-weight:400">SEU NOME</text></g>
     </g>`;
   }
 
@@ -76,6 +95,7 @@ Cena.start(() => {
   $('#world').innerHTML = `
     <defs>
       <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f0c38"/><stop offset=".6" stop-color="#2b2a8c"/><stop offset="1" stop-color="#4b3ba8"/></linearGradient>
+      <pattern id="haz" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect width="28" height="28" fill="#ffbe2e"/><rect width="14" height="28" fill="#0b0e2e"/></pattern>
       <radialGradient id="glow"><stop offset="0" stop-color="${K.saffron}" stop-opacity=".55"/><stop offset="1" stop-color="${K.saffron}" stop-opacity="0"/></radialGradient>
     </defs>
     <rect width="1920" height="1080" fill="url(#sky)"/>${stars}
@@ -126,7 +146,8 @@ Cena.start(() => {
   gsap.set(hs, { x: -880 });
   gsap.set(['#glowMine'], { x: 0, y: 0 });
   gsap.set('#lock', { x: 1330, y: 200 }); gsap.set('#notice', { x: 1330, y: 640, rotation: -8, svgOrigin: '1330 640' });
-  gsap.set('.h-fill, .h-sign, .h-door, .h-win', { opacity: 0 });
+  gsap.set('.h-fill, .h-sign, .h-door, .h-win, .h-awn, .h-scaf, .h-fence', { opacity: 0 });
+  gsap.set('.h-fill', { svgOrigin: `1330 ${GY}` }); gsap.set('.h-awn', { svgOrigin: `1330 ${GY - 214}` });
   gsap.set('.h-line path', { strokeDasharray: 1, strokeDashoffset: 1 });
   gsap.set('.h-plot', { opacity: 0 });
   gsap.set('#world > g.tag, #shield', { opacity: 0 });
@@ -137,7 +158,7 @@ Cena.start(() => {
   // ── 1 · Abertura ────────────────────────────────────────────────────────
   tl.set('.s-head', { autoAlpha: 1 }, 0);
   tl.to(towerA, { opacity: 0.55, duration: 1.4 }, 0.2);
-  tl.to('.h-plot, .h-fill, .h-sign', { opacity: 0.55, duration: 1.4 }, 0.2);
+  tl.to('.h-plot, .h-fill, .h-sign, .h-awn', { opacity: 0.55, duration: 1.4 }, 0.2);
   tl.to(hs, { x: -880, duration: 0.01 }, 0);
   const wA = (id, n, at) => tl.to($(`.hw:nth-child(${n})`), { autoAlpha: 1, y: 0, duration: 0.7 }, at - 0.1);
   wA('abertura', 1, W('abertura', 'aluguel'));
@@ -219,14 +240,22 @@ Cena.start(() => {
   const cs = copyIn('casa', S('casa') + 0.2);
   tl.set(hs, { x: 0, opacity: 1 }, S('casa') - 0.2);
   tl.fromTo('#house', { opacity: 1 }, { opacity: 1, duration: 0.01 }, 0);
-  tl.set('.h-plot, .h-fill, .h-sign, .h-door, .h-win', { opacity: 0 }, S('casa') - 0.19);
+  tl.set('.h-plot, .h-fill, .h-sign, .h-door, .h-win, .h-awn, .h-scaf, .h-fence', { opacity: 0 }, S('casa') - 0.19);
   tl.to('.h-plot', { opacity: 1, duration: 0.6 }, S('casa') - 0.1);
-  tl.to('.h-line path', { strokeDashoffset: 0, duration: 1.0, stagger: 0.2, ease: 'power1.inOut' }, W('casa', 'planta'));
+  tl.to('.h-fence', { opacity: 1, duration: 0.5 }, S('casa') + 0.1);
+  // planta: o desenho da loja aparece em linhas
+  tl.to('.h-line path', { strokeDashoffset: 0, duration: 0.7, stagger: 0.09, ease: 'power1.inOut' }, W('casa', 'decide'));
   item(cs, 0, W('casa', 'planta') - 0.2);
-  tl.to('.h-fill', { opacity: 1, duration: 0.9 }, W('casa', 'acabamento'));
-  tl.to('.h-win, .h-door', { opacity: 1, duration: 0.4 }, W('casa', 'acabamento') + 0.5);
+  // acabamento: a parede sobe com andaime, entra o toldo, a vitrine acende
+  const rise = W('casa', 'acabamento') - 0.15;
+  tl.to('.h-fence', { opacity: 0, duration: 0.3 }, rise);
+  tl.fromTo('.h-fill', { opacity: 1, scaleY: 0 }, { opacity: 1, scaleY: 1, duration: 0.7, ease: 'power2.out', immediateRender: false }, rise);
+  tl.to('.h-scaf', { opacity: 1, duration: 0.3 }, rise);
+  tl.fromTo('.h-awn', { opacity: 0, scaleY: 0.2 }, { opacity: 1, scaleY: 1, duration: 0.4, ease: 'back.out(1.5)', immediateRender: false }, rise + 0.7);
+  tl.to('.h-line', { opacity: 0, duration: 0.4 }, rise + 0.6);
+  tl.to('.h-scaf', { opacity: 0, duration: 0.4 }, rise + 1.0);
+  tl.to('.h-win, .h-door', { opacity: 1, duration: 0.4 }, rise + 1.1);
   item(cs, 1, W('casa', 'acabamento') - 0.2);
-  tl.to('.h-line', { opacity: 0, duration: 0.6 }, W('casa', 'acabamento') + 0.9);
   tl.fromTo('.h-sign', { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.6, ease: 'back.out(1.6)', immediateRender: false }, W('casa', 'regras') - 0.1);
   item(cs, 2, W('casa', 'regras') - 0.2);
   tl.to('#glowHouse', { opacity: 1, duration: 1.2 }, W('casa', 'sindico'));
