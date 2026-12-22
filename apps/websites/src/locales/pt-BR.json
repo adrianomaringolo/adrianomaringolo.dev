@@ -478,20 +478,20 @@
         "mobile": true
       },
       {
+        "key": "loja",
+        "title": "Loja da Morada",
+        "kind": "Site institucional",
+        "description": "Site da loja beneficente da Morada Espírita, em Campinas: responde \"o que vende, quando abre e onde fica\", com catálogo de Natal em revista e página de divulgação das campanhas.",
+        "url": "https://loja.morada.org.br",
+        "mobile": true
+      },
+      {
         "key": "unicorn",
         "title": "UnicornRush",
         "kind": "Jogo 3D · produto próprio",
         "description": "Jogo infantil de corrida feito com three.js: 22 unicórnios e 15 pistas, tudo desenhado por código. Bilíngue, lê em voz alta e funciona offline como PWA.",
         "url": "https://unicorn-rush-ten.vercel.app",
         "mobile": true
-      },
-      {
-        "key": "portal",
-        "title": "Portal da Morada",
-        "kind": "Sistema de gestão",
-        "description": "Projeto voluntário: PWA e web app que centraliza a operação de uma organização comunitária, com comunicados, escalas, biblioteca e permissões.",
-        "url": "https://portal.morada.org.br/",
-        "mobile": false
       },
       {
         "key": "taskmate",
@@ -504,7 +504,7 @@
       {
         "key": "amigo",
         "title": "Amigo do Bolso",
-        "kind": "Web app · produto próprio",
+        "kind": "Web app · cliente Dolfyn",
         "description": "App gratuito de controle de gastos para o celular: cada categoria hasteia uma bandeira azul, amarela ou vermelha. Sem planilha.",
         "url": "https://amigodobolso.dolfyn.com.br/produto",
         "mobile": true

@@ -478,20 +478,20 @@
         "mobile": true
       },
       {
+        "key": "loja",
+        "title": "Loja da Morada",
+        "kind": "Business website",
+        "description": "Website for the charity shop of Morada Espírita in Campinas, Brazil: it answers \"what do they sell, when are they open and where are they\", with a page-flip Christmas catalog and a campaign page.",
+        "url": "https://loja.morada.org.br",
+        "mobile": true
+      },
+      {
         "key": "unicorn",
         "title": "UnicornRush",
         "kind": "3D game · own product",
         "description": "Kids running game built with three.js: 22 unicorns and 15 tracks, all drawn in code. Bilingual, reads aloud and works offline as a PWA.",
         "url": "https://unicorn-rush-ten.vercel.app",
         "mobile": true
-      },
-      {
-        "key": "portal",
-        "title": "Portal da Morada",
-        "kind": "Management system",
-        "description": "Volunteer project: a PWA and web app that centralizes a community organization's operations, with announcements, schedules, a library and permissions.",
-        "url": "https://portal.morada.org.br/",
-        "mobile": false
       },
       {
         "key": "taskmate",
@@ -504,7 +504,7 @@
       {
         "key": "amigo",
         "title": "Amigo do Bolso",
-        "kind": "Web app · own product",
+        "kind": "Web app · client Dolfyn",
         "description": "Free spending-control app for phones: each category raises a blue, yellow or red flag. No spreadsheet.",
         "url": "https://amigodobolso.dolfyn.com.br/produto",
         "mobile": true
