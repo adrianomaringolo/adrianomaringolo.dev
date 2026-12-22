@@ -470,6 +470,8 @@
     "cta": "Seguir no Instagram"
   },
   "proof": {
+    "prev": "Projeto anterior",
+    "next": "Próximo projeto",
     "headline": "Sites que já estão no ar",
     "subline": "Projetos reais, de clientes e meus. Clique e navegue neles.",
     "items": [

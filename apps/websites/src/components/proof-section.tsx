@@ -2,8 +2,8 @@
 
 import { useLocale } from '@/hooks/use-locale'
 import { cn } from '@/lib/utils'
-import { ArrowUpRight } from 'lucide-react'
-import { useState } from 'react'
+import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 
 type ProofItem = { key: string; title: string; kind: string; description: string; url: string; mobile?: boolean }
 
@@ -15,7 +15,62 @@ export function ProofSection() {
   const [idx, setIdx] = useState(0)
   const [mobile, setMobile] = useState(false)
   const item = items[idx]
-  const showMobile = mobile && item?.mobile !== false
+  const track = useRef<HTMLDivElement>(null)
+  const drag = useRef({ active: false, moved: false, x: 0, left: 0 })
+  const [, force] = useState(0)
+
+  const slideEls = () => Array.from(track.current?.querySelectorAll<HTMLElement>('[data-slide]') ?? [])
+  const centerOf = (el: HTMLElement) => el.offsetLeft + el.offsetWidth / 2
+
+  function go(i: number) {
+    const n = Math.max(0, Math.min(items.length - 1, i))
+    const el = slideEls()[n]
+    const t = track.current
+    if (!el || !t) return
+    setIdx(n)
+    t.scrollTo({ left: centerOf(el) - t.clientWidth / 2, behavior: 'smooth' })
+  }
+
+  function onScroll() {
+    const t = track.current
+    if (!t) return
+    const mid = t.scrollLeft + t.clientWidth / 2
+    let best = 0
+    let dist = Infinity
+    slideEls().forEach((el, i) => {
+      const d = Math.abs(centerOf(el) - mid)
+      if (d < dist) { dist = d; best = i }
+    })
+    setIdx(best)
+  }
+
+  function onPointerDown(e: PointerEvent<HTMLDivElement>) {
+    if (e.pointerType !== 'mouse') return
+    drag.current = { active: true, moved: false, x: e.clientX, left: track.current?.scrollLeft ?? 0 }
+    force((n) => n + 1)
+  }
+  function onPointerMove(e: PointerEvent<HTMLDivElement>) {
+    const d = drag.current
+    if (!d.active || !track.current) return
+    const dx = e.clientX - d.x
+    if (Math.abs(dx) > 5) d.moved = true
+    track.current.scrollLeft = d.left - dx
+  }
+  function onPointerEnd() {
+    if (!drag.current.active) return
+    drag.current.active = false
+    force((n) => n + 1)
+    go(idx)
+    setTimeout(() => { drag.current.moved = false }, 0)
+  }
+
+  // Switching desktop/mobile changes slide widths: re-center the active one.
+  useEffect(() => {
+    const el = slideEls()[idx]
+    const t = track.current
+    if (el && t) t.scrollTo({ left: centerOf(el) - t.clientWidth / 2 })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mobile])
 
   return (
     <section
@@ -43,25 +98,13 @@ export function ProofSection() {
         </div>
 
         {item && (
-          <div data-reveal className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-8">
-              <div className="mb-5 flex flex-wrap items-center gap-2" role="tablist">
-                {items.map((it, i) => (
-                  <button
-                    key={it.key}
-                    type="button"
-                    role="tab"
-                    aria-selected={i === idx}
-                    onClick={() => setIdx(i)}
-                    className={cn(
-                      'rounded-lg border-2 px-3.5 py-1.5 text-sm font-bold transition-colors',
-                      i === idx ? 'border-saffron bg-saffron text-enamel' : 'border-chalk/20 hover:border-chalk/60',
-                    )}
-                  >
-                    {it.title}
-                  </button>
-                ))}
-                {item.mobile !== false && <span className="ml-auto inline-flex rounded-lg border-2 border-chalk/20 p-0.5 text-sm font-bold">
+          <div data-reveal className="mt-12">
+            <div className="mb-5 flex items-center justify-between gap-4">
+              <p className="text-sm font-bold text-chalk-soft" aria-live="polite">
+                {idx + 1} / {items.length}
+              </p>
+              <div className="flex items-center gap-3">
+                <span className="inline-flex rounded-lg border-2 border-chalk/20 p-0.5 text-sm font-bold">
                   {[false, true].map((m) => (
                     <button
                       key={String(m)}
@@ -73,31 +116,105 @@ export function ProofSection() {
                       {m ? t('proof.mobile') : t('proof.desktop')}
                     </button>
                   ))}
-                </span>}
-              </div>
-              <div className="awning" style={{ ['--awn' as string]: awnings[idx % awnings.length] }} aria-hidden />
-              <div className="overflow-hidden rounded-b-xl bg-enamel p-2.5 shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]">
-                <div className="px-2 pb-2">
-                  <span className="truncate text-[12px] font-bold text-chalk-soft">{item.url.replace('https://', '')}</span>
-                </div>
-                <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block">
-                  <img
-                    key={`${item.key}-${showMobile}`}
-                    src={`/projects/${item.key}${showMobile ? '-m' : ''}.webp`}
-                    alt={t('proof.screenshotAlt').replace('{title}', item.title)}
-                    className={cn(
-                      'step-in mx-auto w-full rounded-md transition-transform duration-700 ease-out-expo group-hover:scale-[1.015]',
-                      showMobile ? 'h-auto max-h-[70vh] w-auto max-w-full' : 'h-auto',
-                    )}
-                  />
-                </a>
+                </span>
+                {[-1, 1].map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    aria-label={d < 0 ? t('proof.prev') : t('proof.next')}
+                    onClick={() => go(idx + d)}
+                    disabled={idx + d < 0 || idx + d >= items.length}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-chalk/30 transition-colors hover:border-saffron hover:text-saffron disabled:opacity-30 disabled:hover:border-chalk/30 disabled:hover:text-chalk"
+                  >
+                    {d < 0 ? <ChevronLeft className="h-5 w-5" /> : <ChevronRight className="h-5 w-5" />}
+                  </button>
+                ))}
               </div>
             </div>
 
-            <div key={item.key} className="step-in lg:col-span-4 lg:pt-14">
+            <div
+              ref={track}
+              role="region"
+              aria-roledescription="carousel"
+              aria-label={t('proof.headline')}
+              tabIndex={0}
+              onScroll={onScroll}
+              onKeyDown={(e) => {
+                if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1) }
+                if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1) }
+              }}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={onPointerEnd}
+              onPointerCancel={onPointerEnd}
+              className={cn(
+                'no-scrollbar -mx-4 flex gap-5 overflow-x-auto px-[7.5vw] py-4 outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-saffron sm:-mx-6 lg:-mx-10 lg:gap-8 lg:px-[15vw]',
+                drag.current.active ? 'cursor-grabbing' : 'cursor-grab snap-x snap-mandatory',
+              )}
+            >
+              {items.map((it, i) => {
+                const on = i === idx
+                const m = mobile && it.mobile !== false
+                return (
+                  <div
+                    key={it.key}
+                    data-slide
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label={`${i + 1} / ${items.length}: ${it.title}`}
+                    onClick={() => { if (!on && !drag.current.moved) go(i) }}
+                    className={cn(
+                      'shrink-0 snap-center transition-[opacity,transform] duration-500 ease-out-expo',
+                      m ? 'w-[min(62vw,300px)]' : 'w-[85vw] max-w-[860px] lg:w-[70vw]',
+                      on ? 'scale-100 opacity-100' : 'scale-[0.92] cursor-pointer opacity-45 hover:opacity-70',
+                    )}
+                  >
+                    <div className="awning" style={{ ['--awn' as string]: awnings[i % awnings.length] }} aria-hidden />
+                    <div className="overflow-hidden rounded-b-xl bg-enamel p-2.5 shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]">
+                      <div className="px-2 pb-2">
+                        <span className="block truncate text-[12px] font-bold text-chalk-soft">{it.url.replace('https://', '')}</span>
+                      </div>
+                      <a
+                        href={it.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabIndex={on ? 0 : -1}
+                        draggable={false}
+                        onClick={(e) => { if (!on || drag.current.moved) e.preventDefault() }}
+                        className="group block"
+                      >
+                        <img
+                          src={`/projects/${it.key}${m ? '-m' : ''}.webp`}
+                          alt={t('proof.screenshotAlt').replace('{title}', it.title)}
+                          draggable={false}
+                          loading={i < 2 ? 'eager' : 'lazy'}
+                          className="mx-auto h-auto w-full select-none rounded-md"
+                        />
+                      </a>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+
+            <div className="mt-8 flex justify-center gap-2" role="tablist" aria-label={t('proof.headline')}>
+              {items.map((it, i) => (
+                <button
+                  key={it.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={i === idx}
+                  aria-label={it.title}
+                  onClick={() => go(i)}
+                  className={cn('h-2.5 rounded-full transition-all', i === idx ? 'w-8 bg-saffron' : 'w-2.5 bg-chalk/30 hover:bg-chalk/60')}
+                />
+              ))}
+            </div>
+
+            <div key={item.key} className="step-in mx-auto mt-8 max-w-2xl text-center">
               <p className="text-sm font-bold text-saffron">{item.kind}</p>
               <h3 className="mt-2 text-[1.85rem] leading-tight font-extrabold tracking-[-0.025em]">{item.title}</h3>
-              <p className="mt-4 max-w-[46ch] leading-relaxed text-chalk-soft">{item.description}</p>
+              <p className="mx-auto mt-4 max-w-[52ch] leading-relaxed text-chalk-soft">{item.description}</p>
               <a
                 href={item.url}
                 target="_blank"

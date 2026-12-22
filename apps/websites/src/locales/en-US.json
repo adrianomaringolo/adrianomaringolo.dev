@@ -470,6 +470,8 @@
     "cta": "Follow on Instagram"
   },
   "proof": {
+    "prev": "Previous project",
+    "next": "Next project",
     "headline": "Sites that are already live",
     "subline": "Real projects, for clients and my own. Click through and browse them.",
     "items": [
