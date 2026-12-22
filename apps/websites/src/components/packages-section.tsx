@@ -45,7 +45,7 @@ export function PackagesSection() {
   const { t, tList, raw } = useLocale()
   const included = raw<Item[]>('packages.included.items') ?? []
   const addons = raw<Item[]>('packages.addons.items') ?? []
-  const { segment, setSelectedPackage, selectedAddons, toggleAddon } = useDemo()
+  const { segment, selectedPackage, setSelectedPackage, selectedAddons, toggleAddon } = useDemo()
 
   return (
     <section
@@ -69,7 +69,7 @@ export function PackagesSection() {
 
         <div className="mt-16 grid items-start gap-10 md:grid-cols-3 md:gap-6">
           {packageKeys.map((key) => {
-            const matched = segment.package === key
+            const matched = selectedPackage ? selectedPackage === key : segment.package === key
             const style = shopStyle[key]
             return (
               <article key={key} data-reveal className={cn('relative', style.offset)}>
@@ -100,11 +100,24 @@ export function PackagesSection() {
                     ))}
                   </ul>
 
+                  <button
+                    type="button"
+                    aria-pressed={selectedPackage === key}
+                    onClick={() => setSelectedPackage(selectedPackage === key ? '' : key)}
+                    className={cn(
+                      'mt-6 rounded-xl border-2 px-5 py-2.5 text-[15px] font-extrabold transition-colors',
+                      selectedPackage === key
+                        ? 'border-cream-ink bg-cream-ink text-cream'
+                        : 'border-cream-ink/25 text-cream-ink hover:border-cream-ink',
+                    )}
+                  >
+                    {selectedPackage === key ? t('packages.summary.selected') : t('packages.summary.select')}
+                  </button>
                   <a
                     href="#contato"
                     onClick={() => setSelectedPackage(key)}
                     className={cn(
-                      'group mt-8 inline-flex items-center justify-between gap-2 rounded-xl px-5 py-3 text-[15px] font-extrabold transition-[background-color,transform] duration-200 ease-out-expo active:scale-[0.98]',
+                      'group mt-3 inline-flex items-center justify-between gap-2 rounded-xl px-5 py-3 text-[15px] font-extrabold transition-[background-color,transform] duration-200 ease-out-expo active:scale-[0.98]',
                       matched
                         ? 'bg-enamel text-saffron'
                         : 'bg-cream-ink/10 text-cream-ink hover:bg-cream-ink hover:text-cream',
@@ -160,19 +173,46 @@ export function PackagesSection() {
                   <p className="mt-2 flex-1 text-[15px] leading-relaxed text-chalk-soft">{addon.description}</p>
                   <div className="mt-5 flex items-center justify-between gap-4">
                     <span className="text-sm font-semibold text-chalk-soft">{t('packages.addons.price')}</span>
-                    <a
-                      href="#contato"
-                      onClick={() => toggleAddon(addon.key, true)}
+                    <button
+                      type="button"
+                      aria-pressed={added}
+                      onClick={() => toggleAddon(addon.key)}
                       className="inline-flex items-center gap-1.5 text-[15px] font-extrabold underline decoration-chalk/30 hover:decoration-saffron"
                     >
                       {added ? <Check className="h-4 w-4 text-mint" /> : <Plus className="h-4 w-4" />}
                       {added ? t('packages.addons.added') : t('packages.addons.cta')}
-                    </a>
+                    </button>
                   </div>
                 </li>
               )
             })}
           </ul>
+        </div>
+
+        <div data-reveal className="mt-10 flex flex-wrap items-center justify-between gap-5 rounded-2xl border-2 border-saffron/60 bg-ground p-5 sm:p-6" aria-live="polite">
+          <div>
+            <p className="text-sm font-extrabold text-saffron">{t('packages.summary.title')}</p>
+            {selectedPackage ? (
+              <p className="mt-1 text-lg font-extrabold">
+                {t(`packages.${selectedPackage}.name`)}
+                {selectedAddons.length > 0 && (
+                  <span className="font-semibold text-chalk-soft">
+                    {' + '}
+                    {addons.filter((a) => selectedAddons.includes(a.key)).map((a) => a.title).join(', ')}
+                  </span>
+                )}
+              </p>
+            ) : (
+              <p className="mt-1 text-chalk-soft">{t('packages.summary.empty')}</p>
+            )}
+          </div>
+          <a
+            href="#contato"
+            className="inline-flex items-center gap-2 rounded-xl bg-saffron px-5 py-3 text-[15px] font-extrabold text-enamel transition-transform duration-200 ease-out-expo active:scale-[0.98]"
+          >
+            {t('packages.summary.cta')}
+            <ArrowRight className="h-4 w-4" />
+          </a>
         </div>
       </div>
     </section>

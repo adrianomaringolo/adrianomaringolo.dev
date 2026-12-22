@@ -428,6 +428,14 @@
           "description": "Google Tag Manager set up with the conversions that matter: WhatsApp clicks, form submissions, Google Ads and Meta Pixel."
         }
       ]
+    },
+    "summary": {
+      "title": "Your order",
+      "empty": "Pick a package by clicking a building above.",
+      "addons": "Add-ons",
+      "cta": "Send this order",
+      "select": "Choose",
+      "selected": "Chosen"
     }
   },
   "instagram": {
@@ -469,7 +477,9 @@
     ],
     "visit": "Visit site",
     "screenshotAlt": "Home page of the {title} website",
-    "cta": "See the full portfolio"
+    "cta": "See the full portfolio",
+    "desktop": "Desktop",
+    "mobile": "Phone"
   },
   "contact": {
     "headline": "Shall we get your project live?",

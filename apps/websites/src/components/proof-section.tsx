@@ -3,6 +3,7 @@
 import { useLocale } from '@/hooks/use-locale'
 import { cn } from '@/lib/utils'
 import { ArrowUpRight } from 'lucide-react'
+import { useState } from 'react'
 
 type ProofItem = { key: string; title: string; kind: string; description: string; url: string }
 
@@ -11,6 +12,9 @@ const awnings = ['var(--mint)', 'var(--pink)', 'var(--cyan)']
 export function ProofSection() {
   const { t, raw } = useLocale()
   const items = raw<ProofItem[]>('proof.items') ?? []
+  const [idx, setIdx] = useState(0)
+  const [mobile, setMobile] = useState(false)
+  const item = items[idx]
 
   return (
     <section
@@ -37,54 +41,74 @@ export function ProofSection() {
           </a>
         </div>
 
-        <div className="mt-16 space-y-24">
-          {items.map((item, i) => (
-            <article key={item.key} data-reveal className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        {item && (
+          <div data-reveal className="mt-14 grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-8">
+              <div className="mb-5 flex flex-wrap items-center gap-2" role="tablist">
+                {items.map((it, i) => (
+                  <button
+                    key={it.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={i === idx}
+                    onClick={() => setIdx(i)}
+                    className={cn(
+                      'rounded-lg border-2 px-3.5 py-1.5 text-sm font-bold transition-colors',
+                      i === idx ? 'border-saffron bg-saffron text-enamel' : 'border-chalk/20 hover:border-chalk/60',
+                    )}
+                  >
+                    {it.title}
+                  </button>
+                ))}
+                <span className="ml-auto inline-flex rounded-lg border-2 border-chalk/20 p-0.5 text-sm font-bold">
+                  {[false, true].map((m) => (
+                    <button
+                      key={String(m)}
+                      type="button"
+                      aria-pressed={mobile === m}
+                      onClick={() => setMobile(m)}
+                      className={cn('rounded-md px-3 py-1', mobile === m ? 'bg-chalk text-enamel' : 'text-chalk-soft')}
+                    >
+                      {m ? t('proof.mobile') : t('proof.desktop')}
+                    </button>
+                  ))}
+                </span>
+              </div>
+              <div className="awning" style={{ ['--awn' as string]: awnings[idx % awnings.length] }} aria-hidden />
+              <div className="overflow-hidden rounded-b-xl bg-enamel p-2.5 shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]">
+                <div className="px-2 pb-2">
+                  <span className="truncate text-[12px] font-bold text-chalk-soft">{item.url.replace('https://', '')}</span>
+                </div>
+                <a href={item.url} target="_blank" rel="noopener noreferrer" className="group block">
+                  <img
+                    key={`${item.key}-${mobile}`}
+                    src={`/projects/${item.key}${mobile ? '-m' : ''}.webp`}
+                    alt={t('proof.screenshotAlt').replace('{title}', item.title)}
+                    className={cn(
+                      'step-in mx-auto w-full rounded-md object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.015]',
+                      mobile ? 'aspect-[9/16] max-w-[280px]' : 'aspect-[2/1]',
+                    )}
+                  />
+                </a>
+              </div>
+            </div>
+
+            <div key={item.key} className="step-in lg:col-span-4 lg:pt-14">
+              <p className="text-sm font-bold text-saffron">{item.kind}</p>
+              <h3 className="mt-2 text-[1.85rem] leading-tight font-extrabold tracking-[-0.025em]">{item.title}</h3>
+              <p className="mt-4 max-w-[46ch] leading-relaxed text-chalk-soft">{item.description}</p>
               <a
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={cn('group relative block lg:col-span-8', i % 2 === 1 && 'lg:order-2 lg:col-start-5')}
+                className="mt-6 inline-flex items-center gap-1 text-[15px] font-extrabold underline decoration-chalk/30 hover:decoration-saffron"
               >
-                <div className="awning" style={{ ['--awn' as string]: awnings[i % awnings.length] }} aria-hidden />
-                <div className="overflow-hidden rounded-b-xl bg-enamel p-2.5 shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]">
-                  <div className="flex items-center gap-3 px-2 pb-2">
-                    <span className="truncate text-[12px] font-bold text-chalk-soft">{item.url.replace('https://', '')}</span>
-                  </div>
-                  <img
-                    src={`/projects/${item.key}.webp`}
-                    alt={t('proof.screenshotAlt').replace('{title}', item.title)}
-                    loading="lazy"
-                    className="aspect-[2/1] w-full rounded-md object-cover object-top transition-transform duration-700 ease-out-expo group-hover:scale-[1.015]"
-                  />
-                </div>
-                <div
-                  className={cn(
-                    'absolute -bottom-8 w-[22%] min-w-[92px] overflow-hidden rounded-[1.1rem] border-4 border-cream bg-cream shadow-[0_18px_40px_-12px_oklch(0.04_0.05_275)]',
-                    i % 2 === 1 ? '-left-3 lg:-left-6' : '-right-3 lg:-right-6',
-                  )}
-                >
-                  <img src={`/projects/${item.key}-m.webp`} alt="" loading="lazy" className="aspect-[9/16] w-full rounded-[0.8rem] object-cover object-top" />
-                </div>
+                {t('proof.visit')}
+                <ArrowUpRight className="h-4 w-4" />
               </a>
-
-              <div className={cn('lg:col-span-4', i % 2 === 1 && 'lg:order-1 lg:col-start-1 lg:row-start-1')}>
-                <p className="text-sm font-bold text-saffron">{item.kind}</p>
-                <h3 className="mt-2 text-[1.85rem] leading-tight font-extrabold tracking-[-0.025em]">{item.title}</h3>
-                <p className="mt-4 max-w-[46ch] leading-relaxed text-chalk-soft">{item.description}</p>
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center gap-1 text-[15px] font-extrabold underline decoration-chalk/30 hover:decoration-saffron"
-                >
-                  {t('proof.visit')}
-                  <ArrowUpRight className="h-4 w-4" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   )

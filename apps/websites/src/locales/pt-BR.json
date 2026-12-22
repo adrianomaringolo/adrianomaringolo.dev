@@ -428,6 +428,14 @@
           "description": "Google Tag Manager configurado com as conversões que importam: cliques no WhatsApp, envios de formulário, Google Ads e Meta Pixel."
         }
       ]
+    },
+    "summary": {
+      "title": "Seu pedido",
+      "empty": "Escolha um pacote clicando num prédio acima.",
+      "addons": "Adicionais",
+      "cta": "Enviar esse pedido",
+      "select": "Escolher",
+      "selected": "Escolhido"
     }
   },
   "instagram": {
@@ -469,7 +477,9 @@
     ],
     "visit": "Visitar site",
     "screenshotAlt": "Página inicial do site {title}",
-    "cta": "Ver o portfolio completo"
+    "cta": "Ver o portfolio completo",
+    "desktop": "Computador",
+    "mobile": "Celular"
   },
   "contact": {
     "headline": "Vamos colocar o seu projeto no ar?",
