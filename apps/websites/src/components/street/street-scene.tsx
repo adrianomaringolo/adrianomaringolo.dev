@@ -855,13 +855,35 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
   // step 5: visitors walk to the door and step inside, while the shop glows
   const vr = rng(77)
   const VISITORS = 9
+  const DOOR_X = 1.49
   const visitors: { p: Person; side: number; doorX: number; offset: number; lane: number }[] = []
   for (let i = 0; i < VISITORS; i++) {
     const p = makePerson(vr)
     p.visible = false
     scene.add(p)
-    visitors.push({ p, side: i % 2 ? 1 : -1, doorX: (vr() - 0.5) * 1.6, offset: i / VISITORS, lane: FRONT_Z + 1.25 + vr() * 1.3 })
+    visitors.push({ p, side: i % 2 ? 1 : -1, doorX: DOOR_X + (vr() - 0.5) * 0.3, offset: i / VISITORS, lane: FRONT_Z + 1.25 + vr() * 1.3 })
   }
+  // the shop door: a real door the visitors walk through (opens while someone enters)
+  const doorG = new THREE.Group()
+  doorG.position.set(DOOR_X, 0.2, FRONT_Z + 0.06)
+  const doorFrame = new THREE.Mesh(new THREE.BoxGeometry(1.34, 2.5, 0.1), new THREE.MeshLambertMaterial({ color: '#0b0e2e' }))
+  doorFrame.position.y = 1.25
+  const doorGlow = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 2.34), new THREE.MeshBasicMaterial({ color: '#ffe2a0' }))
+  doorGlow.position.set(0, 1.2, 0.056)
+  const leafPivot = new THREE.Group()
+  leafPivot.position.set(-0.54, 0, 0.07)
+  const leafMat = new THREE.MeshLambertMaterial({ color: '#232a7a', side: THREE.DoubleSide })
+  const leaf = new THREE.Mesh(new THREE.PlaneGeometry(1.08, 2.34), leafMat)
+  leaf.position.set(0.54, 1.2, 0)
+  const leafGlass = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 1.2), new THREE.MeshBasicMaterial({ color: '#ffd98a', side: THREE.DoubleSide }))
+  leafGlass.position.set(0.54, 1.45, 0.006)
+  const handle = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), new THREE.MeshBasicMaterial({ color: '#ffbe2e' }))
+  handle.position.set(0.95, 1.1, 0.04)
+  leafPivot.add(leaf, leafGlass, handle)
+  doorG.add(doorFrame, doorGlow, leafPivot)
+  doorG.visible = false
+  lot.add(doorG)
+  let doorAngle = 0
   const beam = new THREE.Sprite(
     new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: '#ffd27a', opacity: 0 }),
   )
@@ -1021,6 +1043,7 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
     }
     shopBoard.scale.setScalar(Math.max(0.001, signOn) * (1 + 0.035 * spot * (pulse - 0.88) / 0.12))
     const crowd = Math.floor(VISITORS * smooth(3.2, 3.7, b) + 0.001)
+    let doorWant = 0
     visitors.forEach((v, i) => {
       v.p.visible = i < crowd
       if (!v.p.visible) return
@@ -1030,24 +1053,24 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
       const along = clamp(u / 0.72)
       const x = lerp(startX, v.doorX, along)
       let z = v.lane
-      let scale = 1
       let moving = 1
       let yaw = v.side > 0 ? -Math.PI / 2 : Math.PI / 2
       if (u > 0.72) {
-        const t2 = clamp((u - 0.72) / 0.18)
-        z = lerp(v.lane, FRONT_Z + 0.35, t2)
+        const t2 = clamp((u - 0.72) / 0.2)
+        z = lerp(v.lane, FRONT_Z + 0.12, t2)
         yaw = Math.PI
-        if (u > 0.9) {
-          scale = Math.max(0.001, 1 - (u - 0.9) / 0.1)
-          z = FRONT_Z + 0.2
-        }
+        if (u > 0.92) v.p.visible = false // stepped through the door
+        if (u > 0.8 && u < 0.95) doorWant = 1
       }
       if (reduced) moving = 0
       v.p.position.set(x, 0.2, z)
       v.p.rotation.y = yaw
-      v.p.scale.setScalar(scale * 0.95)
+      v.p.scale.setScalar(0.95)
       walkPose(v.p, time * 7 + i, moving)
     })
+    doorG.visible = glow > 0.4
+    doorAngle += ((doorWant ? 1.25 : 0) - doorAngle) * (reduced ? 1 : 0.12)
+    leafPivot.rotation.y = -doorAngle
 
     // street life
     if (!reduced) {
