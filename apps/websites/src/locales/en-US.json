@@ -451,6 +451,11 @@
           "key": "video",
           "title": "Corporate video",
           "description": "A short animated video, with narration, to introduce your business on your site and social networks."
+        },
+        {
+          "key": "brand",
+          "title": "Brand guidelines",
+          "description": "Your visual identity organized into a simple guide: logo, colors, fonts and usage rules, so everything looks consistent."
         }
       ]
     },

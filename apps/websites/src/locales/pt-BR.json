@@ -451,6 +451,11 @@
           "key": "video",
           "title": "Vídeo institucional",
           "description": "Vídeo curto e animado, com narração, para apresentar sua empresa no site e nas redes sociais."
+        },
+        {
+          "key": "brand",
+          "title": "Manual da marca",
+          "description": "Organizo a identidade visual do seu negócio num guia simples: logo, cores, fontes e regras de uso, para tudo ter a mesma cara."
         }
       ]
     },

@@ -11,6 +11,7 @@ import {
   Megaphone,
   MessageSquareText,
   Newspaper,
+  Palette,
   Plus,
   Search,
   Server,
@@ -32,7 +33,7 @@ const shopStyle = {
 
 type Item = { key: string; title: string; description: string }
 
-const addonIcons: Record<string, LucideIcon> = { blog: Newspaper, crm: Contact, launch: Megaphone, tracking: Target, video: Video }
+const addonIcons: Record<string, LucideIcon> = { blog: Newspaper, crm: Contact, launch: Megaphone, tracking: Target, video: Video, brand: Palette }
 const includedIcons: Record<string, LucideIcon> = {
   responsive: Smartphone,
   seo: Search,
