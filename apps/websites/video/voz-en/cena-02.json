@@ -1,0 +1,85 @@
+{
+  "text": "Social media is a condo. You use the ready-made structure... but you follow the management's rules. ",
+  "words": [
+    {
+      "w": "Social",
+      "start": 0,
+      "end": 0.4
+    },
+    {
+      "w": "media",
+      "start": 0.467,
+      "end": 0.8
+    },
+    {
+      "w": "is",
+      "start": 0.88,
+      "end": 1.04
+    },
+    {
+      "w": "a",
+      "start": 1.08,
+      "end": 1.12
+    },
+    {
+      "w": "condo.",
+      "start": 1.213,
+      "end": 2.04
+    },
+    {
+      "w": "You",
+      "start": 2.13,
+      "end": 2.4
+    },
+    {
+      "w": "use",
+      "start": 2.46,
+      "end": 2.64
+    },
+    {
+      "w": "the",
+      "start": 2.68,
+      "end": 2.8
+    },
+    {
+      "w": "ready-made",
+      "start": 2.84,
+      "end": 3.36
+    },
+    {
+      "w": "structure",
+      "start": 3.408,
+      "end": 4.48
+    },
+    {
+      "w": "but",
+      "start": 4.52,
+      "end": 4.64
+    },
+    {
+      "w": "you",
+      "start": 4.68,
+      "end": 4.8
+    },
+    {
+      "w": "follow",
+      "start": 4.857,
+      "end": 5.2
+    },
+    {
+      "w": "the",
+      "start": 5.26,
+      "end": 5.44
+    },
+    {
+      "w": "management's",
+      "start": 5.491,
+      "end": 6.08
+    },
+    {
+      "w": "rules.",
+      "start": 6.147,
+      "end": 6.56
+    }
+  ]
+}

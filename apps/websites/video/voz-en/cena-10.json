@@ -1,0 +1,95 @@
+{
+  "text": "Want your digital presence to move out of the rental? Talk to me... and ask for your quote. ",
+  "words": [
+    {
+      "w": "Want",
+      "start": 0,
+      "end": 0.16
+    },
+    {
+      "w": "your",
+      "start": 0.192,
+      "end": 0.32
+    },
+    {
+      "w": "digital",
+      "start": 0.37,
+      "end": 0.72
+    },
+    {
+      "w": "presence",
+      "start": 0.782,
+      "end": 1.28
+    },
+    {
+      "w": "to",
+      "start": 1.333,
+      "end": 1.44
+    },
+    {
+      "w": "move",
+      "start": 1.488,
+      "end": 1.68
+    },
+    {
+      "w": "out",
+      "start": 1.74,
+      "end": 1.92
+    },
+    {
+      "w": "of",
+      "start": 1.973,
+      "end": 2.08
+    },
+    {
+      "w": "the",
+      "start": 2.1,
+      "end": 2.16
+    },
+    {
+      "w": "rental?",
+      "start": 2.217,
+      "end": 2.72
+    },
+    {
+      "w": "Talk",
+      "start": 4.176,
+      "end": 4.24
+    },
+    {
+      "w": "to",
+      "start": 4.293,
+      "end": 4.4
+    },
+    {
+      "w": "me",
+      "start": 4.48,
+      "end": 5.68
+    },
+    {
+      "w": "and",
+      "start": 5.72,
+      "end": 5.84
+    },
+    {
+      "w": "ask",
+      "start": 5.92,
+      "end": 6.16
+    },
+    {
+      "w": "for",
+      "start": 6.2,
+      "end": 6.32
+    },
+    {
+      "w": "your",
+      "start": 6.352,
+      "end": 6.48
+    },
+    {
+      "w": "quote.",
+      "start": 6.56,
+      "end": 7.04
+    }
+  ]
+}

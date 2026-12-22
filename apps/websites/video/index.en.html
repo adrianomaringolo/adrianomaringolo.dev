@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Your website is a home. Social media is rent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500..800&family=Bungee&display=block" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<!--
+  Animação no estilo da rua do site (hora azul, low-poly), sincronizada com a
+  narração: uma timeline GSAP pausada (build/timeline.js) que o render.mjs
+  posiciona quadro a quadro. ?t=12.5 abre parado; ?play toca com áudio;
+  ?captions=0 sem legenda queimada.
+-->
+<div id="stage">
+  <svg id="world" viewBox="0 0 1920 1080" width="1920" height="1080"></svg>
+
+  <section class="s-head"><h1 class="head-title"><span class="hw">Rent</span> <span class="hw">or</span> <span class="hw"><em>a home</em></span> <span class="hw"><em>of your own?</em></span></h1></section>
+
+  <section class="copy" data-c="condominio"><p class="kicker">Social media</p><h2>It's a condo</h2><ul><li>Ready-made structure</li><li>Management's rules</li><li>Rented space</li></ul></section>
+  <section class="copy" data-c="despejo"><p class="kicker bad">The risk</p><h2>You can be evicted</h2><ul><li>Account blocked</li><li>Reach cut off</li><li>New rule, no warning</li></ul></section>
+  <section class="copy" data-c="movimento"><p class="kicker">The upside</p><h2>The condo has foot traffic</h2><ul><li>People pass by all day</li><li>They discover you for the first time</li></ul></section>
+  <section class="copy" data-c="muda"><p class="kicker bad">And there's more</p><h2>The traffic is borrowed</h2><ul><li>Today: the hot building</li><li>Tomorrow: empty</li></ul></section>
+  <section class="copy" data-c="casa"><p class="kicker good">Your website</p><h2>A home of your own</h2><ul><li>The blueprint</li><li>The finish</li><li>The rules</li></ul></section>
+  <section class="copy" data-c="seguranca"><p class="kicker good">Security</p><h2>Nobody kicks you out</h2><ul><li>Your domain</li><li>Your contacts</li><li>Your content</li></ul></section>
+  <section class="copy" data-c="jogada"><p class="kicker good">The smart move</p><h2>Social media to website</h2><ul><li>Social media attracts visitors</li><li>The site welcomes, shows and closes</li></ul></section>
+
+  <section class="s-end">
+    <p class="end-name">Build a home of your own.</p>
+  </section>
+  <section class="s-cta">
+    <p class="cta-title">Want your <em>digital presence</em> to move out of the rental?</p>
+    <p class="cta-btn"><span>Request a quote</span><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+    <p class="end-url">websites.adrianomaringolo.dev</p>
+  </section>
+  <p class="end-credit">made by adrianomaringolo.dev</p>
+
+  <div class="captions"><p class="cap"></p></div>
+</div>
+
+<script>window.BUILD_DIR = 'build-en';</script>
+<script src="vendor/gsap.min.js"></script>
+<script src="lib/cena.js"></script>
+<script src="build-en/timeline.js"></script>
+<script src="build-en/icons.js"></script>
+<script src="i18n.en.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

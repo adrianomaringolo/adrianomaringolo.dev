@@ -1,0 +1,100 @@
+{
+  "text": "But the condo has foot traffic. It's where people pass by all day... and where they first discover you. ",
+  "words": [
+    {
+      "w": "But",
+      "start": 0,
+      "end": 0.08
+    },
+    {
+      "w": "the",
+      "start": 0.12,
+      "end": 0.24
+    },
+    {
+      "w": "condo",
+      "start": 0.32,
+      "end": 0.72
+    },
+    {
+      "w": "has",
+      "start": 0.78,
+      "end": 0.96
+    },
+    {
+      "w": "foot",
+      "start": 1.008,
+      "end": 1.2
+    },
+    {
+      "w": "traffic.",
+      "start": 1.26,
+      "end": 1.76
+    },
+    {
+      "w": "It's",
+      "start": 1.92,
+      "end": 2.32
+    },
+    {
+      "w": "where",
+      "start": 2.333,
+      "end": 2.4
+    },
+    {
+      "w": "people",
+      "start": 2.469,
+      "end": 2.88
+    },
+    {
+      "w": "pass",
+      "start": 2.944,
+      "end": 3.2
+    },
+    {
+      "w": "by",
+      "start": 3.307,
+      "end": 3.52
+    },
+    {
+      "w": "all",
+      "start": 3.56,
+      "end": 3.68
+    },
+    {
+      "w": "day",
+      "start": 3.78,
+      "end": 4.72
+    },
+    {
+      "w": "and",
+      "start": 4.74,
+      "end": 4.8
+    },
+    {
+      "w": "where",
+      "start": 4.84,
+      "end": 5.04
+    },
+    {
+      "w": "they",
+      "start": 5.072,
+      "end": 5.2
+    },
+    {
+      "w": "first",
+      "start": 5.267,
+      "end": 5.6
+    },
+    {
+      "w": "discover",
+      "start": 5.671,
+      "end": 6.24
+    },
+    {
+      "w": "you.",
+      "start": 6.3,
+      "end": 6.56
+    }
+  ]
+}

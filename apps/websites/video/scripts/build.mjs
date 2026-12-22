@@ -14,7 +14,7 @@
 import fs from 'fs';
 import path from 'path';
 import { spawnSync } from 'child_process';
-import { ROOT, REPO, BUILD, OUT, VOZ, cfg, NOME, cena, resolve, probe } from './env.mjs';
+import { ROOT, REPO, BUILD, OUT, VOZ, LANG, cfg, NOME, cena, resolve, probe } from './env.mjs';
 
 fs.mkdirSync(BUILD, { recursive: true });
 fs.mkdirSync(OUT, { recursive: true });
@@ -91,7 +91,7 @@ const ts = (s) => {
   const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, sec = (s % 60).toFixed(3).padStart(6, '0');
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${sec}`;
 };
-fs.writeFileSync(path.join(OUT, `${NOME}.pt-BR.vtt`),
+fs.writeFileSync(path.join(OUT, `${NOME}.${LANG}.vtt`),
   'WEBVTT\n\n' + cues.map((c, i) => `${i + 1}\n${ts(c.start)} --> ${ts(c.end)}\n${c.words.map((w) => w.w).join(' ')}\n`).join('\n'));
 
 // ── Ícones Lucide, do node_modules do projeto (lucide-static ou lucide-react) ─

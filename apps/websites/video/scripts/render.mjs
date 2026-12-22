@@ -16,7 +16,7 @@ import fs from 'fs';
 import path from 'path';
 import { spawn, spawnSync } from 'child_process';
 import { pathToFileURL } from 'url';
-import { ROOT, OUT, BUILD, NOME, LARGURA, ALTURA, opt, flag } from './env.mjs';
+import { ROOT, INDEX, OUT, BUILD, NOME, LARGURA, ALTURA, opt, flag } from './env.mjs';
 
 const { chromium } = await import('playwright').catch(() => import('@playwright/test'));
 
@@ -25,7 +25,7 @@ const clean = flag('--clean');
 const fps = parseInt(opt('--fps') || '30', 10);
 const snapArg = opt('--snap');
 
-const url = pathToFileURL(path.join(ROOT, 'index.html')).href + (clean ? '?captions=0' : '');
+const url = pathToFileURL(INDEX).href + (clean ? '?captions=0' : '');
 const browser = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
 const page = await browser.newPage({ viewport: { width: LARGURA, height: ALTURA }, deviceScaleFactor: 1 });
 page.on('pageerror', (e) => { console.error('Erro na página:', e.message); process.exitCode = 1; });
@@ -102,7 +102,7 @@ if (opt('--poster')) {
   const png = path.join(BUILD, 'poster.png');
   const p = await chromium.launch().catch(() => chromium.launch({ channel: 'chrome' }));
   const pg = await p.newPage({ viewport: { width: LARGURA, height: ALTURA } });
-  await pg.goto(pathToFileURL(path.join(ROOT, 'index.html')).href + '?captions=0', { waitUntil: 'networkidle' });
+  await pg.goto(pathToFileURL(INDEX).href + '?captions=0', { waitUntil: 'networkidle' });
   await pg.evaluate(() => window.__ready);
   await pg.evaluate((t) => window.__seek(t), parseFloat(opt('--poster')));
   await pg.screenshot({ path: png });

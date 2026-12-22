@@ -1,0 +1,88 @@
+{
+  "nome": "casa-propria-en",
+  "formato": "16:9",
+  "model": "eleven_v3",
+  "voice_id": "nPczCjzI2devNBz1zQrb",
+  "voice_name": "Brian (en-US, narrator)",
+  "voice_settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.2,
+    "use_speaker_boost": true
+  },
+  "sotaque": "",
+  "nota": "eleven_v3 ignora voice_settings.speed: o ritmo vem das tags ([warmly], [calmly]), das reticências e do respiro entre as cenas (gap + hold). Tags e reticências não vão para a legenda; o campo legenda tem a pontuação de leitura (mesmas palavras, na mesma ordem). Toda fala termina com [pause] ou [long pause] para a última palavra não sair cortada. Depois do voice.mjs, rode falas.mjs --auto.",
+  "gap": 1.0,
+  "lead": 1.0,
+  "tail": 4.4,
+  "music": {
+    "file": "/Users/adrianogomes/Projects/personal/adrianomaringolo.dev/instagram-reels/music/better-times-are-coming.mp3",
+    "volume": 0.13,
+    "start": 0,
+    "duck": "threshold=0.05:ratio=2.5:attack=80:release=700"
+  },
+  "icones": [],
+  "cenas": [
+    {
+      "id": "abertura",
+      "text": "Think about your business online... Does it live in a rented space, or in a home that's yours? [pause]",
+      "legenda": "Think about your business online. Does it live in a rented space, or in a home that's yours?",
+      "hold": 0.5
+    },
+    {
+      "id": "condominio",
+      "text": "Social media is a condo. You use the ready-made structure... but you follow the management's rules. [pause]",
+      "legenda": "Social media is a condo. You use the ready-made structure, but you follow the management's rules.",
+      "hold": 0.5
+    },
+    {
+      "id": "despejo",
+      "text": "And you can be evicted. Account blocked, reach cut off, a new rule with no warning. [pause]",
+      "legenda": "And you can be evicted. Account blocked, reach cut off, a new rule with no warning.",
+      "hold": 0.5
+    },
+    {
+      "id": "movimento",
+      "text": "But the condo has foot traffic. It's where people pass by all day... and where they first discover you. [pause]",
+      "legenda": "But the condo has foot traffic. It's where people pass by all day, and where they first discover you.",
+      "hold": 0.4
+    },
+    {
+      "id": "muda",
+      "text": "Except that traffic is borrowed. Today's hot building... can be empty tomorrow. [pause]",
+      "legenda": "Except that traffic is borrowed. Today's hot building can be empty tomorrow.",
+      "hold": 0.5
+    },
+    {
+      "id": "casa",
+      "text": "Your website is a home of your own. You decide the blueprint, the finish, and the rules. No landlord. [pause]",
+      "legenda": "Your website is a home of your own. You decide the blueprint, the finish, and the rules. No landlord.",
+      "hold": 0.6
+    },
+    {
+      "id": "seguranca",
+      "text": "Your domain. Your contacts. Your content. Nobody can kick you out. [pause]",
+      "legenda": "Your domain. Your contacts. Your content. Nobody can kick you out.",
+      "hold": 0.5
+    },
+    {
+      "id": "jogada",
+      "text": "The smart move is to use the condo to bring people to your home. Social media attracts the visitor... the website welcomes them, shows your work and closes the deal. [pause]",
+      "legenda": "The smart move is to use the condo to bring people to your home. Social media attracts the visitor, the website welcomes them, shows your work and closes the deal.",
+      "hold": 0.6
+    },
+    {
+      "id": "fecho",
+      "text": "Rent the space if you like... but build a home of your own. [long pause]",
+      "legenda": "Rent the space if you like, but build a home of your own.",
+      "hold": 0.3
+    },
+    {
+      "id": "orcamento",
+      "text": "Want your digital presence to move out of the rental? [pause] Talk to me... and ask for your quote. [long pause]",
+      "legenda": "Want your digital presence to move out of the rental? Talk to me and ask for your quote.",
+      "hold": 0.5
+    }
+  ],
+  "idioma": "en"
+}

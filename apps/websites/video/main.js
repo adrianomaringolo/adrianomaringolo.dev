@@ -5,7 +5,14 @@
 
 Cena.start(() => {
   const c = Cena(window.TIMELINE);
-  const { tl, $, $$, W, S, E, copyIn, item } = c;
+  const { tl, $, $$, S, E, copyIn, item } = c;
+  // textos do desenho e palavras-âncora por idioma (window.I18N vem de i18n.<lang>.js)
+  const X = Object.assign({
+    cues: {}, board: 'REGRAS DO CONDOMÍNIO', chart: 'ALCANCE', notice: 'BLOQUEADA',
+    tags: ['seunegocio.com.br', 'meus contatos', 'meu conteúdo'], lblTower: 'atrai a visita', lblHouse: 'recebe e fecha',
+    sign: 'SEU NOME', open: 'ABERTO',
+  }, window.I18N || {});
+  const W = (id, w, n) => c.W(id, X.cues[w] ?? w, n);
 
   const GY = 830; // chão
   const K = { saffron: '#ffc44a', mint: '#4fe0a5', pink: '#ff7eb6', cyan: '#6fd6f5', violet: '#8a6bff', tomato: '#ff6a4a', cream: '#fbeacb' };
@@ -80,10 +87,10 @@ Cena.start(() => {
       </g>
       <g class="h-scaf">${scaf}</g>
       <g class="h-win">${win(cx - 160)}${win(cx + 60)}
-        <rect x="${cx + 70}" y="${y - 66}" width="80" height="22" rx="11" fill="#0e0b30" stroke="${K.pink}" stroke-width="3"/><text x="${cx + 110}" y="${y - 50}" font-size="13" text-anchor="middle" fill="${K.pink}">ABERTO</text></g>
+        <rect x="${cx + 70}" y="${y - 66}" width="80" height="22" rx="11" fill="#0e0b30" stroke="${K.pink}" stroke-width="3"/><text x="${cx + 110}" y="${y - 50}" font-size="13" text-anchor="middle" fill="${K.pink}">${X.open}</text></g>
       <g class="h-door"><rect x="${cx - 44}" y="${y - 140}" width="88" height="140" rx="3" fill="${K.mint}"/><rect x="${cx - 34}" y="${y - 130}" width="68" height="124" rx="2" fill="${LIT}"/><rect x="${cx - 34}" y="${y - 130}" width="68" height="124" rx="2" fill="#fff" opacity=".18"/><circle cx="${cx + 26}" cy="${y - 64}" r="5" fill="#0e0b30"/></g>
       <g class="h-awn">${awn}<polygon points="${wl - 34},${y - 158} ${wr + 34},${y - 158} ${wr + 34},${y - 150} ${wl - 34},${y - 150}" fill="#000" opacity=".25"/></g>
-      <g class="h-sign"><rect x="${cx - 170}" y="${y - 285}" width="340" height="60" rx="10" fill="#0e0b30" stroke="${K.saffron}" stroke-width="4"/><text x="${cx}" y="${y - 241}" font-size="34" text-anchor="middle" fill="${K.saffron}" style="font-family:Bungee;font-weight:400">SEU NOME</text></g>
+      <g class="h-sign"><rect x="${cx - 170}" y="${y - 285}" width="340" height="60" rx="10" fill="#0e0b30" stroke="${K.saffron}" stroke-width="4"/><text x="${cx}" y="${y - 241}" font-size="34" text-anchor="middle" fill="${K.saffron}" style="font-family:Bungee;font-weight:400">${X.sign}</text></g>
     </g>`;
   }
 
@@ -111,22 +118,22 @@ Cena.start(() => {
 
     <g id="board" opacity="0"><rect x="880" y="${GY - 230}" width="10" height="230" fill="#7a5a3a"/><rect x="1090" y="${GY - 230}" width="10" height="230" fill="#7a5a3a"/>
       <rect x="840" y="${GY - 330}" width="300" height="190" rx="12" fill="#f6efe0"/><rect x="840" y="${GY - 330}" width="300" height="46" rx="12" fill="${K.tomato}"/>
-      <text x="990" y="${GY - 297}" font-size="23" text-anchor="middle" fill="#fff">REGRAS DO CONDOMÍNIO</text>
+      <text x="990" y="${GY - 297}" font-size="23" text-anchor="middle" fill="#fff">${X.board}</text>
       <g fill="#2a2670"><rect x="866" y="${GY - 266}" width="240" height="10" rx="5"/><rect x="866" y="${GY - 240}" width="200" height="10" rx="5"/><rect x="866" y="${GY - 214}" width="226" height="10" rx="5"/><rect x="866" y="${GY - 188}" width="170" height="10" rx="5"/></g></g>
 
     <g id="chart" opacity="0"><rect x="840" y="330" width="280" height="200" rx="14" fill="#0e0b30" stroke="${K.cyan}" stroke-width="4"/>
-      <text x="980" y="368" font-size="24" text-anchor="middle" fill="${K.cyan}">ALCANCE</text>
+      <text x="980" y="368" font-size="24" text-anchor="middle" fill="${K.cyan}">${X.chart}</text>
       ${[0, 1, 2, 3, 4].map((i) => `<rect class="bar" data-i="${i}" x="${868 + i * 48}" y="${490 - (60 + i * 18)}" width="32" height="${60 + i * 18}" rx="4" fill="${K.mint}" />`).join('')}</g>
 
     <g id="lock" opacity="0"><path d="M-22,-8 v-22 a22,22 0 0 1 44,0 v22" fill="none" stroke="#ffd98a" stroke-width="9"/><rect x="-34" y="-10" width="68" height="54" rx="9" fill="${K.tomato}" stroke="#fff" stroke-width="4"/><circle cx="0" cy="16" r="7" fill="#fff"/></g>
-    <g id="notice" opacity="0"><rect x="-150" y="-44" width="300" height="88" rx="10" fill="none" stroke="${K.tomato}" stroke-width="8"/><text x="0" y="12" font-size="42" text-anchor="middle" fill="${K.tomato}" style="font-family:Bungee;font-weight:400">BLOQUEADA</text></g>
+    <g id="notice" opacity="0"><rect x="-150" y="-44" width="300" height="88" rx="10" fill="none" stroke="${K.tomato}" stroke-width="8"/><text x="0" y="12" font-size="42" text-anchor="middle" fill="${K.tomato}" style="font-family:Bungee;font-weight:400">${X.notice}</text></g>
 
     <g id="people">${people}</g>
 
     <g id="shield" opacity="0"><path d="M0,-90 L78,-62 V10 C78,62 40,88 0,106 C-40,88 -78,62 -78,10 V-62 Z" fill="${K.mint}" stroke="#fff" stroke-width="7"/><path d="M-34,6 L-8,34 L38,-24" fill="none" stroke="#0e0b30" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/></g>
-    ${['seunegocio.com.br', 'meus contatos', 'meu conteúdo'].map((t, i) => `<g class="tag" opacity="0" data-i="${i}"><rect x="-150" y="-30" width="300" height="60" rx="30" fill="#0e0b30" stroke="${[K.saffron, K.pink, K.cyan][i]}" stroke-width="5"/><text x="0" y="9" font-size="27" text-anchor="middle" fill="#fff">${t}</text></g>`).join('')}
-    <g id="lblTower" opacity="0"><rect x="-140" y="-34" width="280" height="68" rx="34" fill="${K.violet}"/><text x="0" y="9" font-size="30" text-anchor="middle" fill="#fff">atrai a visita</text></g>
-    <g id="lblHouse" opacity="0"><rect x="-170" y="-34" width="340" height="68" rx="34" fill="${K.mint}"/><text x="0" y="9" font-size="30" text-anchor="middle" fill="#0e0b30">recebe e fecha</text></g>
+    ${X.tags.map((t, i) => `<g class="tag" opacity="0" data-i="${i}"><rect x="-150" y="-30" width="300" height="60" rx="30" fill="#0e0b30" stroke="${[K.saffron, K.pink, K.cyan][i]}" stroke-width="5"/><text x="0" y="9" font-size="27" text-anchor="middle" fill="#fff">${t}</text></g>`).join('')}
+    <g id="lblTower" opacity="0"><rect x="-140" y="-34" width="280" height="68" rx="34" fill="${K.violet}"/><text x="0" y="9" font-size="30" text-anchor="middle" fill="#fff">${X.lblTower}</text></g>
+    <g id="lblHouse" opacity="0"><rect x="-170" y="-34" width="340" height="68" rx="34" fill="${K.mint}"/><text x="0" y="9" font-size="30" text-anchor="middle" fill="#0e0b30">${X.lblHouse}</text></g>
   `;
 
   // ── referências ─────────────────────────────────────────────────────────

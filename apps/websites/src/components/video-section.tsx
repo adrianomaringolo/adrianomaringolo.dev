@@ -5,7 +5,8 @@ import { ArrowRight, Play } from 'lucide-react'
 import { useRef, useState } from 'react'
 
 export function VideoSection() {
-  const { t } = useLocale()
+  const { t, locale } = useLocale()
+  const base = locale === 'en-US' ? 'casa-propria-en' : 'casa-propria'
   const ref = useRef<HTMLVideoElement>(null)
   const [started, setStarted] = useState(false)
 
@@ -37,15 +38,16 @@ export function VideoSection() {
           <div className="relative overflow-hidden rounded-b-2xl bg-enamel p-2.5 shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]">
             <div className="relative aspect-video overflow-hidden rounded-lg bg-black">
               <video
+                key={base}
                 ref={ref}
                 preload="none"
                 playsInline
-                poster="/video/casa-propria-poster.webp"
+                poster={`/video/${base}-poster.webp`}
                 className="h-full w-full"
                 aria-label={t('video.headline')}
               >
-                <source src="/video/casa-propria-hd.mp4" type="video/mp4" media="(min-width: 1100px)" />
-                <source src="/video/casa-propria-web.mp4" type="video/mp4" />
+                <source src={`/video/${base}-hd.mp4`} type="video/mp4" media="(min-width: 1100px)" />
+                <source src={`/video/${base}-web.mp4`} type="video/mp4" />
                 <track kind="captions" />
               </video>
               {!started && (

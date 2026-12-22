@@ -121,7 +121,7 @@ window.Cena.start = function start(build) {
   window.__ready.then(() => {
     const params = new URLSearchParams(location.search);
     if (params.has('play')) {
-      const audio = new Audio('build/audio.m4a');
+      const audio = new Audio((window.BUILD_DIR || 'build') + '/audio.m4a');
       const t0 = parseFloat(params.get('t') || '0');
       audio.currentTime = t0;
       audio.play().catch(() => {});

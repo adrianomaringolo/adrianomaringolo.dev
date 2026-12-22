@@ -7,11 +7,16 @@ import { fileURLToPath } from 'url';
 
 export const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const REPO = path.join(ROOT, '..');
-export const BUILD = path.join(ROOT, 'build');
+// Idioma: VIDEO_LANG=en usa narracao.en.json, index.en.html, voz-en/ e build-en/
+// (o português é o padrão e segue com os nomes de sempre).
+export const LANG = process.env.VIDEO_LANG || 'pt-BR';
+const SUF = LANG === 'pt-BR' ? '' : `-${LANG.split('-')[0]}`;
+export const INDEX = path.join(ROOT, LANG === 'pt-BR' ? 'index.html' : `index.${LANG.split('-')[0]}.html`);
+export const BUILD = path.join(ROOT, `build${SUF}`);
 export const OUT = path.join(ROOT, 'output');
-export const VOZ = path.join(ROOT, 'voz');
+export const VOZ = path.join(ROOT, `voz${SUF}`);
 
-export const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'narracao.json'), 'utf8'));
+export const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, LANG === 'pt-BR' ? 'narracao.json' : `narracao.${LANG.split('-')[0]}.json`), 'utf8'));
 export const NOME = cfg.nome || path.basename(REPO);
 export const [LARGURA, ALTURA] = cfg.formato === '9:16' ? [1080, 1920] : [1920, 1080];
 
