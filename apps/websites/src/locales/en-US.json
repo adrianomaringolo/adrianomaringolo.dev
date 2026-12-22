@@ -446,6 +446,11 @@
           "key": "tracking",
           "title": "Conversion tracking",
           "description": "Google Tag Manager set up with the conversions that matter: WhatsApp clicks, form submissions, Google Ads and Meta Pixel."
+        },
+        {
+          "key": "video",
+          "title": "Corporate video",
+          "description": "A short animated video, with narration, to introduce your business on your site and social networks."
         }
       ]
     },

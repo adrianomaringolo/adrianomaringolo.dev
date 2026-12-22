@@ -17,6 +17,7 @@ import {
   Smartphone,
   Sparkles,
   Target,
+  Video,
   type LucideIcon,
 } from 'lucide-react'
 
@@ -31,7 +32,7 @@ const shopStyle = {
 
 type Item = { key: string; title: string; description: string }
 
-const addonIcons: Record<string, LucideIcon> = { blog: Newspaper, crm: Contact, launch: Megaphone, tracking: Target }
+const addonIcons: Record<string, LucideIcon> = { blog: Newspaper, crm: Contact, launch: Megaphone, tracking: Target, video: Video }
 const includedIcons: Record<string, LucideIcon> = {
   responsive: Smartphone,
   seo: Search,
@@ -162,7 +163,7 @@ export function PackagesSection() {
             <h3 className="sign-type text-[clamp(1.2rem,2.4vw,1.8rem)]">{t('packages.addons.title')}</h3>
             <p className="max-w-[44ch] text-chalk-soft">{t('packages.addons.subline')}</p>
           </div>
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {addons.map((addon) => {
               const Icon = addonIcons[addon.key] ?? Plus
               const added = selectedAddons.includes(addon.key)

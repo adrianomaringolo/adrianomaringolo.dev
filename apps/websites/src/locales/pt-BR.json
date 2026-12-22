@@ -446,6 +446,11 @@
           "key": "tracking",
           "title": "Rastreamento de conversões",
           "description": "Google Tag Manager configurado com as conversões que importam: cliques no WhatsApp, envios de formulário, Google Ads e Meta Pixel."
+        },
+        {
+          "key": "video",
+          "title": "Vídeo institucional",
+          "description": "Vídeo curto e animado, com narração, para apresentar sua empresa no site e nas redes sociais."
         }
       ]
     },
