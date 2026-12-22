@@ -6,6 +6,10 @@ export interface SceneInput {
   placeholder: string
   accent: string
   open: string
+  /** Names of the neighbouring shops, in street order. */
+  shops: string[]
+  plan: string
+  stamp: string
   version: number
 }
 
@@ -14,13 +18,16 @@ export const sceneInput: SceneInput = {
   placeholder: 'SEU NEGÓCIO AQUI',
   accent: '#38d9a0',
   open: 'ABERTO',
+  shops: ['PADARIA', 'FARMÁCIA', 'FLORES', 'BARBEARIA', 'PAPELARIA', 'MERCADO'],
+  plan: 'PLANTA',
+  stamp: 'VALIDADO',
   version: 0,
 }
 
 export function setSceneInput(patch: Partial<Omit<SceneInput, 'version'>>) {
   let changed = false
   for (const key of Object.keys(patch) as (keyof typeof patch)[]) {
-    if (patch[key] !== undefined && sceneInput[key] !== patch[key]) {
+    if (patch[key] !== undefined && String(sceneInput[key]) !== String(patch[key])) {
       ;(sceneInput as unknown as Record<string, unknown>)[key] = patch[key]
       changed = true
     }

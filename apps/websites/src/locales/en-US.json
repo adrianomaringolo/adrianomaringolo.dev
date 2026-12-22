@@ -586,6 +586,9 @@
   },
   "street": {
     "placeholder": "YOUR BUSINESS HERE",
+    "shops": ["BAKERY", "PHARMACY", "FLOWERS", "BARBER", "STATIONERY", "MARKET"],
+    "plan": "BLUEPRINT",
+    "stamp": "APPROVED",
     "open": "OPEN",
     "progress": "Build progress",
     "stepsLabel": "Project steps",

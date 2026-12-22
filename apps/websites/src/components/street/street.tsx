@@ -12,7 +12,7 @@ const StreetScene = dynamic(() => import('./street-scene'), { ssr: false })
 // Mounts the WebGL street behind the hero and the build stage, keeps its signs in sync with
 // what the visitor typed, and falls back to a flat illustration when WebGL is not an option.
 export function Street() {
-  const { t } = useLocale()
+  const { t, tList } = useLocale()
   const { name, segmentKey } = useDemo()
   const [fallback, setFallback] = useState(false)
   const onFallback = useCallback(() => setFallback(true), [])
@@ -23,8 +23,11 @@ export function Street() {
       accent: segmentAccent[segmentKey] ?? '#38d9a0',
       placeholder: t('street.placeholder'),
       open: t('street.open'),
+      shops: tList('street.shops'),
+      plan: t('street.plan'),
+      stamp: t('street.stamp'),
     })
-  }, [name, segmentKey, t])
+  }, [name, segmentKey, t, tList])
 
   return (
     <div className="street-canvas" role="img" aria-label={t('street.streetLabel')}>

@@ -370,6 +370,8 @@ function makeShop(def: ShopDef, index: number, glowTex: THREE.Texture, fontReady
   )
   board.position.set(0, 4.35, FRONT_Z + 0.04)
   group.add(board)
+  group.userData.sign = sign
+  group.userData.def = def
 
   // warm spill on the sidewalk
   const spill = new THREE.Mesh(
@@ -392,7 +394,7 @@ function makeShop(def: ShopDef, index: number, glowTex: THREE.Texture, fontReady
 
 
 // Floor plan drawn like a blueprint; `phase` adds the client's sticky notes (1) and the approval stamp (2).
-function blueprintTexture(phase: number, labels: { note: string; stamp: string }, fontOk: boolean) {
+function blueprintTexture(phase: number, labels: { note: string; stamp: string; plan: string }, fontOk: boolean) {
   const W = 1024
   const H = 700
   return canvasTexture(W, H, (g) => {
@@ -492,7 +494,7 @@ function blueprintTexture(phase: number, labels: { note: string; stamp: string }
     g.strokeRect(730, 470, 260, 190)
     g.font = `26px ${fontOk ? BUNGEE : '"Arial Black", sans-serif'}`
     g.textAlign = 'left'
-    g.fillText('PLANTA', 748, 512)
+    g.fillText(labels.plan, 748, 512)
     g.font = '20px sans-serif'
     g.fillText('rev. A', 748, 548)
     if (phase >= 1) {
@@ -1009,7 +1011,7 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
     visitors.push({ p, side: i % 2 ? 1 : -1, doorX: DOOR_X + (vr() - 0.5) * 0.3, offset: i / VISITORS, lane: FRONT_Z + 1.25 + vr() * 1.3 })
   }
   // step 3: planning. A blueprint floats over the lot and a ghost wireframe previews the building.
-  const bpLabels = { note: '', stamp: 'VALIDADO' }
+  const bpLabels = { note: '', stamp: sceneInput.stamp, plan: sceneInput.plan }
   const bpMat = new THREE.MeshBasicMaterial({ map: blueprintTexture(0, bpLabels, fontReady), side: THREE.DoubleSide, transparent: true })
   const blueprint = new THREE.Mesh(new THREE.PlaneGeometry(6.6, 4.5), bpMat)
   blueprint.position.set(0, 6.9, 1.9)
@@ -1028,7 +1030,7 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
   ghostGroup.add(ghost, ghostDoor)
   ghostGroup.visible = false
   lot.add(ghostGroup)
-  const bpPhases = [bpMat.map as THREE.Texture, blueprintTexture(1, bpLabels, fontReady), blueprintTexture(2, bpLabels, fontReady)]
+  let bpPhases = [bpMat.map as THREE.Texture, blueprintTexture(1, bpLabels, fontReady), blueprintTexture(2, bpLabels, fontReady)]
   let bpPhase = 0
 
   // the shop door: a real door the visitors walk through (opens while someone enters)
@@ -1085,6 +1087,7 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
   const hemi = scene.children.find((c) => (c as THREE.HemisphereLight).isHemisphereLight) as THREE.HemisphereLight
   const fontDraw = { ready: fontReady }
   let lastVersion = -1
+  let bpBuilt = ''
   const redrawSigns = () => {
     const label = sceneInput.name.trim() || sceneInput.placeholder
     drawSign(billboardSign.g, 900, 360, label, '#0b0e2e', sceneInput.name.trim() ? sceneInput.accent : '#ffbe2e', '#ffbe2e', fontDraw.ready)
@@ -1108,6 +1111,24 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
     g.textBaseline = 'middle'
     g.fillText(sceneInput.open, 128, 50)
     openNeon.tex.needsUpdate = true
+    // neighbouring shop names follow the language
+    shopGroups.forEach((g, k) => {
+      const sg = g.userData.sign as { g: CanvasRenderingContext2D; tex: THREE.Texture }
+      const def = g.userData.def as ShopDef
+      drawSign(sg.g, 640, 150, sceneInput.shops[k] ?? def.name, '#0b0e2e', def.awning[0], def.awning[0], fontDraw.ready)
+      sg.tex.needsUpdate = true
+    })
+    // blueprint labels follow the language
+    const bpKey = `${sceneInput.plan}|${sceneInput.stamp}|${fontDraw.ready}`
+    if (bpKey !== bpBuilt) {
+      bpBuilt = bpKey
+      bpLabels.plan = sceneInput.plan
+      bpLabels.stamp = sceneInput.stamp
+      bpPhases.forEach((t) => t.dispose())
+      bpPhases = [0, 1, 2].map((ph) => blueprintTexture(ph, bpLabels, fontDraw.ready))
+      bpMat.map = bpPhases[bpPhase]
+      bpMat.needsUpdate = true
+    }
     // awning colour follows the segment
     lotAwningMat.map = stripedAwning(sceneInput.accent, '#fff4dc')
     lotAwningMat.needsUpdate = true
