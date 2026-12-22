@@ -8,11 +8,38 @@ import { useEffect, useState } from 'react'
 const INSTAGRAM_URL = 'https://www.instagram.com/adrianomaringolo.dev/'
 const tones = ['var(--tomato)', 'var(--mint)', 'var(--pink)', 'var(--cyan)']
 
+// Real covers of posts already published, grouped by the topics listed in instagram.topics.
+const covers: { n: string; alt: string }[][] = [
+  [
+    { n: '13', alt: 'Post "Quanto custa fazer um site?"' },
+    { n: '41', alt: 'Post "Wix ou site sob medida?"' },
+    { n: '30', alt: 'Post "Um botão de WhatsApp vale mais que dez animações"' },
+  ],
+  [
+    { n: '48', alt: 'Post "O que é desenvolvimento de software?"' },
+    { n: '49', alt: 'Post "Como a gente cria software, por dentro"' },
+    { n: '50', alt: 'Post "O que é código?"' },
+  ],
+  [
+    { n: '14', alt: 'Post "Seu site é uma casa. A rede social, um aluguel"' },
+    { n: '18', alt: 'Post "O que é presença digital?"' },
+    { n: '56', alt: 'Post "Instagram é vitrine. Seu site é a loja."' },
+  ],
+  [
+    { n: '37', alt: 'Post "O ChatGPT recomenda o seu negócio?"' },
+    { n: '04', alt: 'Post "IA para humanos"' },
+    { n: '32', alt: 'Post "A IA constrói. Quem decide é você"' },
+  ],
+]
+
 export function InstagramSection() {
   const { t, tList } = useLocale()
   const topics = tList('instagram.topics')
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [front, setFront] = useState(0)
+
+  useEffect(() => setFront(0), [active])
 
   // The feed tile advances on its own until the visitor touches it; off for reduced motion.
   useEffect(() => {
@@ -47,12 +74,38 @@ export function InstagramSection() {
 
         <div data-reveal onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
           <div
-            key={active}
-            className="step-in sign-type grid aspect-square place-items-center rounded-2xl border-4 border-cream p-8 text-center text-[clamp(1.6rem,4vw,2.8rem)] leading-tight text-enamel shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]"
+            className="relative grid aspect-square place-items-center overflow-hidden rounded-2xl border-4 border-cream shadow-[0_28px_50px_-24px_oklch(0.04_0.05_275)]"
             style={{ background: tones[active % tones.length] }}
             aria-live="polite"
           >
-            {topics[active]}
+            <div key={active} className="step-in relative h-[84%] w-[60%]">
+              {(covers[active] ?? []).map((cover, i, all) => {
+                const pos = (i - front + all.length) % all.length
+                const fan = [
+                  { x: 0, r: 0, z: 3 },
+                  { x: 30, r: 6, z: 2 },
+                  { x: -30, r: -6, z: 1 },
+                ][pos]
+                return (
+                  <button
+                    key={cover.n}
+                    type="button"
+                    onClick={() => {
+                      setFront(i)
+                      setPaused(true)
+                    }}
+                    aria-label={cover.alt}
+                    className="absolute inset-0 overflow-hidden rounded-xl border-2 border-cream bg-cream shadow-[0_18px_36px_-14px_oklch(0.04_0.05_275)] transition-transform duration-500 ease-out-expo hover:-translate-y-1"
+                    style={{ transform: `translateX(${fan.x}%) rotate(${fan.r}deg)`, zIndex: fan.z }}
+                  >
+                    <img src={`/instagram/post-${cover.n}.webp`} alt={cover.alt} loading="lazy" className="h-full w-full object-cover" />
+                  </button>
+                )
+              })}
+            </div>
+            <span className="sign-type absolute bottom-3 left-3 rounded-lg bg-enamel px-3 py-1.5 text-sm text-saffron">
+              {topics[active]}
+            </span>
           </div>
           <ul className="mt-4 flex flex-wrap gap-2">
             {topics.map((topic, i) => (
