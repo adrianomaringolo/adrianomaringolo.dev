@@ -22,7 +22,7 @@ export function Header() {
   const buttonRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const update = () => setSolid(window.scrollY > window.innerHeight * 5.4)
+    const update = () => setSolid(window.scrollY > window.innerHeight * 6.4)
     update()
     window.addEventListener('scroll', update, { passive: true })
     return () => window.removeEventListener('scroll', update)

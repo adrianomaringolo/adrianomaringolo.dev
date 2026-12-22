@@ -389,6 +389,145 @@ function makeShop(def: ShopDef, index: number, glowTex: THREE.Texture, fontReady
   return group
 }
 
+
+/* ------------------------- people and trees ------------------------- */
+
+const SKIN = ['#f2c9a0', '#d9a27a', '#b9805a', '#8d5a3c', '#5e3a26']
+const HAIR = ['#1b1330', '#3a2418', '#7a4a22', '#c9a24a', '#d8d4e6', '#a3322e']
+const CLOTH = ['#ff7eb6', '#4fd1ff', '#ffbe2e', '#38d9a0', '#9a8cff', '#ff7a58', '#f4efe2']
+const PANTS = ['#2b2c6e', '#3b3f8f', '#4a2f3a', '#1d2a4d']
+
+const torsoGeo = new THREE.CapsuleGeometry(0.27, 0.55, 3, 8)
+const limbGeo = new THREE.CapsuleGeometry(0.075, 0.5, 2, 6)
+const legGeo = new THREE.CapsuleGeometry(0.1, 0.62, 2, 6)
+const headGeo = new THREE.SphereGeometry(0.22, 12, 10)
+const hairGeo = new THREE.SphereGeometry(0.235, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.55)
+const shoeGeo = new THREE.BoxGeometry(0.18, 0.09, 0.3)
+const bagGeo = new THREE.BoxGeometry(0.28, 0.3, 0.12)
+
+type Person = THREE.Group & { userData: { legL: THREE.Object3D; legR: THREE.Object3D; armL: THREE.Object3D; armR: THREE.Object3D; bob: number } }
+
+// A small low-poly person: torso, swinging arms and legs, head with hair, shoes, sometimes a bag.
+function makePerson(r: () => number): Person {
+  const pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)]
+  const g = new THREE.Group() as Person
+  const skin = new THREE.MeshLambertMaterial({ color: pick(SKIN) })
+  const cloth = new THREE.MeshLambertMaterial({ color: pick(CLOTH) })
+  const pants = new THREE.MeshLambertMaterial({ color: pick(PANTS) })
+  const hairM = new THREE.MeshLambertMaterial({ color: pick(HAIR) })
+  const shoe = new THREE.MeshLambertMaterial({ color: '#0b0e2e' })
+  const k = 0.9 + r() * 0.25
+  g.scale.setScalar(k)
+
+  const torso = new THREE.Mesh(torsoGeo, cloth)
+  torso.position.y = 1.38
+  g.add(torso)
+  const head = new THREE.Mesh(headGeo, skin)
+  head.position.y = 2.0
+  const hair = new THREE.Mesh(hairGeo, hairM)
+  hair.position.y = 2.03
+  hair.rotation.x = -0.15
+  g.add(head, hair)
+  if (r() > 0.55) {
+    const ponytail = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), hairM)
+    ponytail.position.set(0, 1.98, -0.2)
+    g.add(ponytail)
+  }
+
+  const mkLimb = (geo: THREE.BufferGeometry, mat: THREE.Material, x: number, y: number, len: number, shoeOn = false) => {
+    const pivot = new THREE.Group()
+    pivot.position.set(x, y, 0)
+    const m = new THREE.Mesh(geo, mat)
+    m.position.y = -len / 2
+    pivot.add(m)
+    if (shoeOn) {
+      const sh = new THREE.Mesh(shoeGeo, shoe)
+      sh.position.set(0, -len - 0.02, 0.05)
+      pivot.add(sh)
+    }
+    g.add(pivot)
+    return pivot
+  }
+  const legL = mkLimb(legGeo, pants, -0.12, 0.95, 0.72, true)
+  const legR = mkLimb(legGeo, pants, 0.12, 0.95, 0.72, true)
+  const armL = mkLimb(limbGeo, cloth, -0.34, 1.62, 0.56)
+  const armR = mkLimb(limbGeo, cloth, 0.34, 1.62, 0.56)
+  for (const a of [armL, armR]) {
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(0.075, 6, 6), skin)
+    hand.position.y = -0.62
+    a.add(hand)
+  }
+  if (r() > 0.6) {
+    const bag = new THREE.Mesh(bagGeo, new THREE.MeshLambertMaterial({ color: pick(CLOTH) }))
+    bag.position.set(0.38, 0.95, 0.02)
+    g.add(bag)
+  }
+  g.userData = { legL, legR, armL, armR, bob: r() * 6 }
+  return g
+}
+
+function walkPose(p: Person, t: number, moving: number) {
+  const s = Math.sin(t) * 0.7 * moving
+  p.userData.legL.rotation.x = s
+  p.userData.legR.rotation.x = -s
+  p.userData.armL.rotation.x = -s * 0.8
+  p.userData.armR.rotation.x = s * 0.8
+}
+
+const GREENS = ['#2fbf8e', '#27a37a', '#41d1a0', '#1f8f6a']
+
+// Low-poly tree: tapered trunk with two branches and a canopy of several jittered blobs.
+function makeTree(r: () => number, pine = false): THREE.Group {
+  const g = new THREE.Group()
+  const bark = new THREE.MeshLambertMaterial({ color: '#4a2f3a', flatShading: true })
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.19, 1.9, 7), bark)
+  trunk.position.y = 0.95
+  g.add(trunk)
+  // sidewalk tree pit
+  const pit = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.62, 0.12, 10), new THREE.MeshLambertMaterial({ color: '#58427a' }))
+  pit.position.y = 0.06
+  g.add(pit)
+  if (pine) {
+    for (let i = 0; i < 4; i++) {
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(1.25 - i * 0.24, 1.15, 8),
+        new THREE.MeshLambertMaterial({ color: GREENS[i % GREENS.length], flatShading: true }),
+      )
+      cone.position.y = 1.9 + i * 0.7
+      cone.rotation.y = r() * 3
+      g.add(cone)
+    }
+    return g
+  }
+  for (const [bx, bz] of [
+    [0.5, 0.1],
+    [-0.45, -0.15],
+  ]) {
+    const branch = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.07, 0.9, 5), bark)
+    branch.position.set(bx * 0.5, 1.9, bz * 0.5)
+    branch.rotation.z = bx > 0 ? -0.9 : 0.9
+    g.add(branch)
+  }
+  const blobs: [number, number, number, number][] = [
+    [0, 3.0, 0, 1.15],
+    [0.85, 2.55, 0.2, 0.85],
+    [-0.85, 2.6, -0.1, 0.9],
+    [0.15, 3.65, 0.1, 0.8],
+    [0.1, 2.5, 0.75, 0.75],
+  ]
+  blobs.forEach(([x, y, z, rad], i) => {
+    const m = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(rad, 1),
+      new THREE.MeshLambertMaterial({ color: GREENS[(i + Math.floor(r() * 3)) % GREENS.length], flatShading: true }),
+    )
+    m.position.set(x, y, z)
+    m.rotation.set(r() * 3, r() * 3, 0)
+    m.scale.set(1, 0.9 + r() * 0.2, 1)
+    g.add(m)
+  })
+  return g
+}
+
 /* ------------------------------ the scene ------------------------------ */
 
 type Rig = {
@@ -548,29 +687,28 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
   carBody.position.set(-40, 0, 15.5)
   scene.add(carBody)
 
-  const people: THREE.Group[] = []
-  const peopleColors = ['#ff7eb6', '#4fd1ff', '#ffbe2e', '#38d9a0']
-  const placePeople = [-16.5, -9.6, 7, 16.8]
-  placePeople.forEach((x, i) => {
-    const p = new THREE.Group()
-    const bodyM = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.9, 4, 8), new THREE.MeshLambertMaterial({ color: peopleColors[i] }))
-    bodyM.position.y = 0.95
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 10, 10), new THREE.MeshLambertMaterial({ color: '#f2c9a0' }))
-    head.position.y = 1.8
-    p.add(bodyM, head)
-    p.position.set(x, 0.2, FRONT_Z + 1.9 + (i % 2) * 0.6)
+  // pedestrians on the sidewalk
+  const pr = rng(11)
+  const people: { p: Person; x0: number; dir: number; speed: number }[] = []
+  ;[-17, -11.5, -6.2, 5.6, 12, 17.5].forEach((x, i) => {
+    const p = makePerson(pr)
+    p.position.set(x, 0.2, FRONT_Z + 1.5 + (i % 3) * 0.55)
+    p.rotation.y = i % 2 ? Math.PI / 2 : -Math.PI / 2
     scene.add(p)
-    people.push(p)
+    people.push({ p, x0: x, dir: i % 2 ? 1 : -1, speed: 0.25 + pr() * 0.2 })
   })
 
-  // trees
-  for (const x of [-9.6 - 0.1, 9.9]) {
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.14, 1.6, 6), new THREE.MeshLambertMaterial({ color: '#4a2f3a' }))
-    trunk.position.set(x, 1.0, FRONT_Z + 2.6)
-    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(1.15, 0), new THREE.MeshLambertMaterial({ color: '#2fbf8e' }))
-    crown.position.set(x, 2.5, FRONT_Z + 2.6)
-    scene.add(trunk, crown)
-  }
+  // trees along the curb
+  const tr = rng(23)
+  const trees: THREE.Group[] = []
+  ;[-13.6, -4.7, 4.9, 13.4, 20].forEach((x, i) => {
+    const t = makeTree(tr, i === 4)
+    t.position.set(x, 0.2, FRONT_Z + 3.0)
+    t.rotation.y = tr() * 6
+    t.scale.setScalar(0.9 + tr() * 0.25)
+    scene.add(t)
+    trees.push(t)
+  })
 
   /* ---- the lot, and the shop that grows on it ---- */
   const lotX = 0
@@ -714,6 +852,47 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
   scaffold.visible = false
   lot.add(scaffold)
 
+  // step 5: visitors walk to the door and step inside, while the shop glows
+  const vr = rng(77)
+  const VISITORS = 9
+  const visitors: { p: Person; side: number; doorX: number; offset: number; lane: number }[] = []
+  for (let i = 0; i < VISITORS; i++) {
+    const p = makePerson(vr)
+    p.visible = false
+    scene.add(p)
+    visitors.push({ p, side: i % 2 ? 1 : -1, doorX: (vr() - 0.5) * 1.6, offset: i / VISITORS, lane: FRONT_Z + 1.25 + vr() * 1.3 })
+  }
+  const beam = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, color: '#ffd27a', opacity: 0 }),
+  )
+  beam.scale.set(18, 15, 1)
+  beam.position.set(0, 4.2, FRONT_Z + 0.9)
+  lot.add(beam)
+  const shopLight = new THREE.PointLight('#ffcf7a', 0, 16, 1.6)
+  shopLight.position.set(0, 2.6, FRONT_Z + 2.4)
+  lot.add(shopLight)
+  const sparkGeo = new THREE.BufferGeometry()
+  const sparkBase: number[] = []
+  for (let i = 0; i < 46; i++) {
+    const ang = vr() * Math.PI * 2
+    const rad = 2.4 + vr() * 3.2
+    sparkBase.push(Math.cos(ang) * rad, 3 + vr() * 5, FRONT_Z + 0.8 + Math.sin(ang) * 1.2)
+  }
+  sparkGeo.setAttribute('position', new THREE.Float32BufferAttribute(sparkBase.slice(), 3))
+  const sparks = new THREE.Points(sparkGeo, new THREE.PointsMaterial({ color: '#fff1b8', size: 0.28, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending }))
+  lot.add(sparks)
+  const otherFronts: THREE.MeshLambertMaterial[] = []
+  const otherInteriors: THREE.MeshBasicMaterial[] = []
+  shopGroups.forEach((g) => {
+    g.traverse((o) => {
+      const m = o as THREE.Mesh
+      if (!m.isMesh) return
+      if (Array.isArray(m.material) && m.material.length === 6) otherFronts.push(m.material[4] as THREE.MeshLambertMaterial)
+      else if ((m.material as THREE.MeshBasicMaterial).map && m.geometry.type === 'PlaneGeometry' && m.position.y === 1.7 && m.position.z === FRONT_Z + 0.02)
+        otherInteriors.push(m.material as THREE.MeshBasicMaterial)
+    })
+  })
+  const hemi = scene.children.find((c) => (c as THREE.HemisphereLight).isHemisphereLight) as THREE.HemisphereLight
   const fontDraw = { ready: fontReady }
   let lastVersion = -1
   const redrawSigns = () => {
@@ -781,7 +960,7 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
       redrawSigns()
     }
     const scroll = readStreetScroll()
-    const b = clamp(scroll.build, 0, 3)
+    const b = clamp(scroll.build, 0, 4)
 
     // lot stages
     const fenceOn = 1 - smooth(1.55, 1.95, b)
@@ -822,20 +1001,74 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
     openMesh.visible = glow > 0.4
     ;(openMesh.material as THREE.MeshBasicMaterial).opacity = glow * (reduced ? 1 : 0.8 + 0.2 * Math.sin(time * 5))
 
+    // step 5: the shop glows, the rest of the street dims, visitors go inside
+    const spot = smooth(3.15, 3.85, b)
+    const pulse = reduced ? 1 : 0.88 + 0.12 * Math.sin(time * 2.4)
+    if (hemi) hemi.intensity = 1.25 - 0.7 * spot
+    moon.intensity = 1.15 - 0.7 * spot
+    otherFronts.forEach((m) => (m.emissiveIntensity = 1 - 0.7 * spot))
+    otherInteriors.forEach((m) => m.color.setScalar(1 - 0.55 * spot))
+    lotFront.emissiveIntensity = glow * (1 + 0.9 * spot)
+    ;(spillLot.material as THREE.MeshBasicMaterial).opacity = (0.55 + 0.35 * spot * pulse) * glow
+    beam.material.opacity = 0.85 * spot * pulse
+    shopLight.intensity = 70 * spot * pulse
+    sparks.material.opacity = 0.9 * spot
+    sparks.rotation.y = reduced ? 0 : Math.sin(time * 0.4) * 0.15
+    if (!reduced) {
+      const sp = sparkGeo.attributes.position as THREE.BufferAttribute
+      for (let i = 0; i < sp.count; i++) sp.setY(i, sparkBase[i * 3 + 1] + Math.sin(time * 1.3 + i) * 0.35)
+      sp.needsUpdate = true
+    }
+    shopBoard.scale.setScalar(Math.max(0.001, signOn) * (1 + 0.035 * spot * (pulse - 0.88) / 0.12))
+    const crowd = Math.floor(VISITORS * smooth(3.2, 3.7, b) + 0.001)
+    visitors.forEach((v, i) => {
+      v.p.visible = i < crowd
+      if (!v.p.visible) return
+      const cycle = 13
+      const u = ((time + v.offset * cycle) % cycle) / cycle
+      const startX = v.side * 15
+      const along = clamp(u / 0.72)
+      const x = lerp(startX, v.doorX, along)
+      let z = v.lane
+      let scale = 1
+      let moving = 1
+      let yaw = v.side > 0 ? -Math.PI / 2 : Math.PI / 2
+      if (u > 0.72) {
+        const t2 = clamp((u - 0.72) / 0.18)
+        z = lerp(v.lane, FRONT_Z + 0.35, t2)
+        yaw = Math.PI
+        if (u > 0.9) {
+          scale = Math.max(0.001, 1 - (u - 0.9) / 0.1)
+          z = FRONT_Z + 0.2
+        }
+      }
+      if (reduced) moving = 0
+      v.p.position.set(x, 0.2, z)
+      v.p.rotation.y = yaw
+      v.p.scale.setScalar(scale * 0.95)
+      walkPose(v.p, time * 7 + i, moving)
+    })
+
     // street life
     if (!reduced) {
       carBody.position.x = ((time * 3.2 + 40) % 100) - 50
       lamps.forEach((s, i) => (s.material.opacity = 0.9 + 0.1 * Math.sin(time * 2.1 + i)))
-      people.forEach((p, i) => (p.position.y = 0.2 + Math.abs(Math.sin(time * 1.6 + i)) * 0.04))
+      people.forEach(({ p, x0, dir, speed }, i) => {
+        const x = x0 + Math.sin(time * speed * 0.35 + i) * 1.8 * dir
+        p.position.x = x
+        p.rotation.y = Math.cos(time * speed * 0.35 + i) * dir > 0 ? Math.PI / 2 : -Math.PI / 2
+        walkPose(p, time * 5 + i * 2, 0.8)
+      })
+      trees.forEach((t, i) => (t.rotation.z = Math.sin(time * 0.8 + i * 1.7) * 0.012))
     }
 
     // camera
     const d = heroDistance()
-    const through = smooth(0, 1, b / 3)
+    const through = smooth(0, 1, Math.min(b, 3) / 3)
     // On wide screens the headline sign sits left, so the lot is nudged to the right of centre.
     const shift = aspect > 1.25 ? -5.5 : 0
     const wide = new THREE.Vector3(shift, 7.8, d)
-    const close = new THREE.Vector3(lerp(0, 3.6, through), lerp(5.4, 6.8, through), d * lerp(0.56, 0.6, through))
+    const close = new THREE.Vector3(lerp(0, 3.6, through), lerp(5.4, 6.8, through), d * lerp(0.56, 0.6, through) * (1 + 0.16 * spot))
     const mixToClose = smooth(0, 0.6, scroll.enter)
     pos.lerpVectors(wide, close, mixToClose)
     lookTarget.set(lerp(shift, 0.4, mixToClose), lerp(5.3, 4.1, mixToClose), 0)

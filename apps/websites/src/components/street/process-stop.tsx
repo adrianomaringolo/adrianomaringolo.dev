@@ -26,14 +26,14 @@ export function ProcessStop() {
     }
   }, [])
 
-  const index = Math.min(3, Math.max(0, Math.round(build)))
+  const index = Math.min(4, Math.max(0, Math.round(build)))
   const current = steps[index]
   const pkg = segment.package
   const url = `${slugify(displayName)}.com.br`
   const works = Math.min(1, Math.max(0, (build - 1.1) / 1.6))
 
   return (
-    <section id="como-funciona" aria-labelledby="process-heading" className="relative z-10 h-[500svh]">
+    <section id="como-funciona" aria-labelledby="process-heading" className="relative z-10 h-[600svh]">
       <div className="sticky top-0 flex h-svh items-end px-4 pt-24 pb-5 sm:px-6 lg:items-center lg:px-10 lg:pb-0">
         <div className="mx-auto w-full max-w-7xl">
           <div className="enamel w-full p-5 sm:p-7 lg:max-w-[27rem]">
@@ -96,15 +96,19 @@ export function ProcessStop() {
                 )}
 
                 {index === 3 && (
+                  <div className="mt-4 rounded-xl bg-ground-2 p-4">
+                    <p className="flex items-center gap-2 text-sm font-extrabold text-mint">
+                      <Check className="h-4 w-4" />
+                      {t('stage.launched')}
+                    </p>
+                    <p className="mt-1 break-all font-extrabold text-chalk">{url}</p>
+                    <p className="mt-1 text-sm text-chalk-soft">{t('stage.launchedDetail')}</p>
+                  </div>
+                )}
+
+                {index === 4 && (
                   <div className="mt-4 space-y-4">
-                    <div className="rounded-xl bg-ground-2 p-4">
-                      <p className="flex items-center gap-2 text-sm font-extrabold text-mint">
-                        <Check className="h-4 w-4" />
-                        {t('stage.launched')}
-                      </p>
-                      <p className="mt-1 break-all font-extrabold text-chalk">{url}</p>
-                      <p className="mt-1 text-sm text-chalk-soft">{t('stage.launchedDetail')}</p>
-                    </div>
+                    <p className="break-all font-extrabold text-saffron">{url}</p>
                     <p className="text-sm leading-relaxed text-chalk-soft">{t('stage.closing')}</p>
                     <a
                       href="#contato"
