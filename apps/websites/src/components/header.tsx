@@ -60,19 +60,20 @@ export function Header() {
       >
         {t('common.skipToContent')}
       </a>
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-10">
-        <a href="#top" className="flex items-baseline gap-2 text-[15px] font-extrabold tracking-tight whitespace-nowrap">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3.5 sm:gap-6 sm:px-6 lg:px-10">
+        <a href="#top" className="flex items-baseline gap-2 text-sm font-extrabold tracking-tight whitespace-nowrap sm:text-[15px]">
           Adriano Maringolo
           <span className="hidden font-semibold text-chalk-soft sm:inline">/ websites</span>
         </a>
 
-        <div className="flex items-center gap-2.5 sm:gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           <LanguageToggle />
           <a
             href="#contato"
-            className="rounded-xl bg-saffron px-3.5 py-2 text-sm font-extrabold whitespace-nowrap text-enamel transition-[transform,background-color] duration-200 ease-out-expo hover:bg-[oklch(0.88_0.17_82)] active:scale-[0.97] sm:px-4"
+            className="rounded-xl bg-saffron px-3 py-2 text-[13px] font-extrabold sm:text-sm whitespace-nowrap text-enamel transition-[transform,background-color] duration-200 ease-out-expo hover:bg-[oklch(0.88_0.17_82)] active:scale-[0.97] sm:px-4"
           >
-            {t('nav.cta')}
+            <span className="sm:hidden">{t('nav.ctaShort')}</span>
+            <span className="hidden sm:inline">{t('nav.cta')}</span>
           </a>
           <button
             ref={buttonRef}

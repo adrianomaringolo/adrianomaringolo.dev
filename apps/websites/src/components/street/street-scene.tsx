@@ -1148,6 +1148,11 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
 
   /* ---- camera rig ---- */
   let aspect = 1
+  let viewW = 1
+  let viewH = 1
+  let viewLift = 0
+  let cardEl: Element | null = null
+  let cardTop = 0.5
   const target = new THREE.Vector3(0, 4.6, 0)
   const pos = new THREE.Vector3(0, 8, 30)
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
@@ -1301,8 +1306,24 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
     // On wide screens the headline sign sits left, so the lot is nudged to the right of centre.
     const shift = aspect > 1.25 ? -5.5 : 0
     const wide = new THREE.Vector3(shift, 7.8, d)
-    const close = new THREE.Vector3(lerp(0, 3.6, through), lerp(5.4, 6.8, through), d * lerp(0.56, 0.6, through) * (1 + 0.16 * spot))
     const mixToClose = smooth(0, 0.6, scroll.enter)
+    // Portrait: the step card covers the lower half, so pull back a little and lift the picture into the free band above it.
+    const portrait = aspect < 0.9 ? 1 : 0
+    const pull = 1 + 0.3 * portrait * mixToClose
+    const close = new THREE.Vector3(lerp(0, 3.6, through), lerp(5.4, 6.8, through), d * lerp(0.56, 0.6, through) * (1 + 0.16 * spot) * pull)
+    if (portrait) {
+      cardEl ??= document.querySelector('#como-funciona .enamel')
+      const top = cardEl ? clamp(cardEl.getBoundingClientRect().top / Math.max(window.innerHeight, 1), 0.3, 0.75) : 0.5
+      cardTop += (top - cardTop) * (reduced ? 1 : 0.15)
+    }
+    // The taller the card (later steps), the higher the shop has to sit to stay in view.
+    const lift = Math.round(viewH * (0.1 + Math.max(0, 0.5 - cardTop) * 2) * portrait * mixToClose)
+    if (lift !== viewLift) {
+      viewLift = lift
+      if (lift > 0) camera.setViewOffset(viewW, viewH, 0, lift, viewW, viewH)
+      else camera.clearViewOffset()
+      camera.updateProjectionMatrix()
+    }
     pos.lerpVectors(wide, close, mixToClose)
     lookTarget.set(lerp(shift, 0.4, mixToClose), lerp(5.3, 4.1, mixToClose), 0)
     const k = reduced ? 1 : 1 - Math.pow(0.0015, dt)
@@ -1318,6 +1339,10 @@ function buildStreet(canvas: HTMLCanvasElement, reduced: boolean, light: boolean
 
   const resize = (w: number, h: number) => {
     aspect = w / Math.max(h, 1)
+    viewW = w
+    viewH = h
+    viewLift = 0
+    camera.clearViewOffset()
     camera.aspect = aspect
     camera.fov = aspect < 1 ? 46 : 34
     camera.updateProjectionMatrix()

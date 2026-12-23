@@ -50,7 +50,7 @@ export function InstagramSection() {
     <section
       id="instagram"
       aria-labelledby="instagram-heading"
-      className="relative z-10 bg-[oklch(0.14_0.06_272)] px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
+      className="relative z-10 overflow-x-clip bg-[oklch(0.14_0.06_272)] px-4 py-20 sm:px-6 lg:px-10 lg:py-28"
     >
       <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)]">
         <div data-reveal>
