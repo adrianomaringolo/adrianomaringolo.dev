@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Casa própria · maquete</title>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/", "https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/+esm": "/video-opus/lib/opentype.mjs" } }</script>
+<style>
+  @font-face { font-family: Bungee; src: url(fontes/Bungee-Regular.ttf); }
+  @font-face { font-family: Figtree; src: url(fontes/Figtree.ttf); font-weight: 300 900; }
+  * { margin: 0; box-sizing: border-box; }
+  body { width: 1920px; height: 1080px; overflow: hidden; background: #1f1950; font-family: Figtree, sans-serif; position: relative; }
+  #tela { width: 1920px; height: 1080px; display: block; }
+  #legenda { position: absolute; left: 50%; bottom: 58px; display: none; white-space: nowrap; padding: 15px 34px 17px; border-radius: 18px; background: rgb(31 25 80 / 0.9); color: #fff1d6; font-size: 42px; line-height: 1.15; }
+  #legenda b { font-weight: 700; }
+  #cta { position: absolute; left: 118px; top: 0; bottom: 0; width: 960px; display: none; color: #fff1d6; }
+  #cta::before { content: ''; position: absolute; left: -118px; top: 0; width: 1250px; height: 1080px; background: linear-gradient(90deg, rgb(27 20 82 / 0.94) 35%, rgb(27 20 82 / 0)); }
+  #cta h1 { position: absolute; top: 236px; font: 400 78px/1.1 Bungee; text-shadow: 0 6px 34px rgb(20 14 60 / 0.75); }
+  #cta h1 span { display: inline-block; }
+  #cta em { font-style: normal; color: #ffb521; position: relative; display: inline-block; white-space: nowrap; }
+  #cta .risco { position: absolute; left: 0; right: 0; bottom: -2px; height: 9px; border-radius: 5px; background: #f0492c; transform-origin: left; }
+  #cta .baixo { position: absolute; top: 672px; left: 0; }
+  .botao { display: inline-block; transform-origin: left center; background: #ffb521; color: #1f1950; font-weight: 800; font-size: 46px; padding: 24px 44px 26px; border-radius: 22px; border: 6px solid #fff1d6; }
+  .site { margin-top: 34px; font-weight: 700; font-size: 38px; text-shadow: 0 3px 18px rgb(20 14 60 / 0.8); }
+  .marca { position: absolute; top: 112px; height: 58px; }
+</style>
+</head>
+<body>
+<canvas id="tela" width="1920" height="1080"></canvas>
+<div id="legenda"></div>
+<div id="cta">
+  <img class="marca" src="fontes/logo-horizontal-negativo.svg" alt="" />
+  <h1></h1>
+  <div class="baixo"><div class="botao"></div><div class="site">websites.adrianomaringolo.dev</div></div>
+</div>
+<script type="module" src="src/filme.mjs"></script>
+</body>
+</html>

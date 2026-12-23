@@ -1,0 +1,16 @@
+{
+  "nome": "casa-propria-opus-en",
+  "voz": { "id": "nPczCjzI2devNBz1zQrb", "nome": "Brian", "modelo": "eleven_v3" },
+  "trilha": { "arquivo": "../../../instagram-reels/music/better-times-are-coming.mp3", "volume": 0.16 },
+  "cenas": [
+    { "id": "abertura",  "respiro": 0.9, "fala": "[warmly] Where does your business live online? [pause] If it's only on social media... it's renting." },
+    { "id": "condominio","respiro": 0.7, "fala": "Social media is an apartment building. Everything is ready for you, and people walk by all day long." },
+    { "id": "regras",    "respiro": 2.5, "fala": "[serious] But management runs the place. They change the rules without warning, cut your reach, and one day... they lock your door." },
+    { "id": "despejo",   "respiro": 1.0, "fala": "[calmly] That's when you find out the traffic was never yours. It was borrowed." },
+    { "id": "casa",      "respiro": 1.0, "fala": "[warmly] Your website is a home of your own. You choose the land, the blueprint, the colors, and you put your name on the front.", "pausas": { "land,": 0.45, "blueprint,": 0.75, "colors,": 0.55 } },
+    { "id": "seguranca", "respiro": 2.4, "fala": "[confident] The domain is yours. The contacts are yours. The content is yours. And nobody can evict you.", "pausas": { "yours.": 0.25, "yours.#2": 0.3, "yours.#3": 0.3 } },
+    { "id": "jogada",    "respiro": 1.0, "fala": "[warmly] You don't have to leave the building. Use the traffic over there, to bring people over here." },
+    { "id": "fecho",     "respiro": 0.9, "fala": "Rent the space... but build a home of your own." },
+    { "id": "orcamento", "respiro": 4.0, "fala": "Want your digital presence to move out of the rental? [pause] Talk to me, and get your quote." }
+  ]
+}

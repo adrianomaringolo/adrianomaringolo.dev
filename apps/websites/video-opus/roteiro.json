@@ -1,0 +1,69 @@
+{
+  "nome": "casa-propria-opus",
+  "voz": {
+    "id": "dX7gRq1dIvLTgUaWpEFn",
+    "nome": "Rafael Valente",
+    "modelo": "eleven_v3"
+  },
+  "trilha": {
+    "arquivo": "../../../instagram-reels/music/better-times-are-coming.mp3",
+    "volume": 0.16
+  },
+  "cenas": [
+    {
+      "id": "abertura",
+      "respiro": 0.888,
+      "fala": "[warmly] Onde mora o seu negócio na internet? [pause] Se for só na rede social... ele mora de aluguel."
+    },
+    {
+      "id": "condominio",
+      "respiro": 0.687,
+      "fala": "A rede social é um condomínio. A estrutura já vem pronta, e passa gente o dia inteiro."
+    },
+    {
+      "id": "regras",
+      "respiro": 2.483,
+      "fala": "[serious] Só que quem manda é a administração. Ela muda as regras sem avisar, corta o seu alcance, e um dia... tranca a sua porta."
+    },
+    {
+      "id": "despejo",
+      "respiro": 0.993,
+      "fala": "[calmly] Aí você descobre que o movimento nunca foi seu. Era emprestado."
+    },
+    {
+      "id": "casa",
+      "respiro": 0.984,
+      "fala": "[warmly] O seu site é a casa própria. Você escolhe o terreno, a planta, as cores, e coloca o seu nome na fachada.",
+      "pausas": {
+        "terreno,": 0.45,
+        "planta,": 0.75,
+        "cores,": 0.55
+      }
+    },
+    {
+      "id": "seguranca",
+      "respiro": 2.397,
+      "fala": "[confident] O domínio é seu. Os contatos são seus. O conteúdo é seu. E ninguém despeja você.",
+      "pausas": {
+        "seu.": 0.25,
+        "seus.": 0.3,
+        "seu.#2": 0.3
+      }
+    },
+    {
+      "id": "jogada",
+      "respiro": 1.581,
+      "fala": "[warmly] Não precisa sair do condomínio. Use o movimento de lá, para trazer gente para cá."
+    },
+    {
+      "id": "fecho",
+      "respiro": 0.893,
+      "fala": "Alugue o espaço... mas construa a sua casa."
+    },
+    {
+      "id": "orcamento",
+      "respiro": 4.07,
+      "fala": "Quer fazer a sua presença digital sair do aluguel? [pause] Fale comigo, e peça o seu orçamento."
+    }
+  ]
+}

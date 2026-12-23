@@ -3,3 +3,8 @@
 /video/build*/
 /video/output/
 /video/.env
+
+# vídeo em maquete 3D (versão Opus 5.6): gerados
+/video-opus/build*/
+/video-opus/output/
+/video-opus/voz/**/take-*
